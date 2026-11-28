@@ -8,7 +8,7 @@ import { getStore, published } from "@/lib/store";
 export const metadata = { title: "Regulations" };
 
 export default function RegulationsPage() {
-  const board = published(getStore().board);
+  const board = published(getStore().board).filter((entry) => !["board-azone", "board-pigs"].includes(entry.id));
   return (
     <>
       <SiteBanner />
@@ -32,6 +32,14 @@ export default function RegulationsPage() {
           <Link href="/checklist" className="text-[#C75B12]">Checklist →</Link>
           <Link href="/bag-limits" className="text-[#C75B12]">Bag limits →</Link>
         </div>
+        <aside aria-label="Official California reporting and validation guidance" className="mb-8 grid gap-3 border border-[#D8CDB4] bg-[#FBF8F0] p-5 font-serif text-[16px] leading-relaxed text-[#3B3526]">
+          <p>
+            <strong>Harvest reporting:</strong> Report a successful bear, elk or pronghorn harvest immediately. For deer, report a successful harvest within 30 days or by January 31, whichever comes first. Check <a className="underline underline-offset-2" href="https://wildlife.ca.gov/Licensing/Hunting/Tag-Reporting">CDFW’s Hunting Tag Reporting table</a> for species-specific rules, including unsuccessful hunts, and the official reporting portal.
+          </p>
+          <p>
+            <strong>Wild pig:</strong> A California hunting license and wild pig validation are generally required. See <a className="underline underline-offset-2" href="https://wildlife.ca.gov/hunting/wild-pig">CDFW’s Wild Pig Hunting guidance</a> for current requirements.
+          </p>
+        </aside>
         <div className="grid gap-3">
           {board.map((b) => (
             <div key={b.id} className="grid grid-cols-[4px_1fr] gap-4 border border-[#D8CDB4] bg-[#FBF8F0] p-5">
