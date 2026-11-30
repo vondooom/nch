@@ -555,7 +555,7 @@
     "sourceUrl": "https://cpw.widen.net/s/wg99zczlrf/colorado-turkey-hunting-brochure",
     "sourceQuote": "Season dates: Sept. 1–Oct. 4: west of I-25 and GMU 140 | Sept. 1–Oct. 23: east of I-25, except GMU 140 | Sales agents only: Use code T-E-000-U2-R | Fall and late OTC license sales begin: June 18 at 9 a.m. MT",
     "checkedDate": "2026-11-23",
-    "notes": "Valid units are listed in the brochure. Youth with an unfilled fall license can also hunt Nov. 21 to 29, 2026. Spring 2027 turkey is in the 2027 brochure, not published yet."
+    "notes": "Valid units are listed in the brochure. Youth with an unfilled fall license can also hunt Nov. 21 to 29, 2026. Spring 2027 over-the-counter turkey is hunt code TM000U1R in Chapter W-3."
   },
   {
     "id": "co-deer-otc-whitetail-2026",
@@ -676,5 +676,28 @@
     "sourceQuote": "Unit 128 — Plains | Dates: Oct. 14–Nov. 22 | Sex: Bulls only | License agents only: E-M-128-U5-R | Unit 128 is OTC bull elk only Oct. 15-Nov. 23",
     "checkedDate": "2026-11-23",
     "notes": "The brochure text says Oct. 14 to Nov. 22 but the map label says Oct. 15 to Nov. 23; recorded the text dates. Most land is private."
+  },
+  {
+    "id": "co-turkey-spring-otc-2027",
+    "state": "CO",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Over-the-Counter (TM000U1R)",
+    "zone": "OTC GMUs in Chapter W-3, including private land portions of 91, 92, 101, 102, 103, 107, 109, 124, 125, 127, 129, 132, 139",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-10",
+        "close": "2027-05-31",
+        "note": null
+      }
+    ],
+    "bagLimit": null,
+    "possessionLimit": null,
+    "agency": "CPW",
+    "sourceTitle": "Chapter W-3, Furbearers and Small Game, as approved 11/04/2026",
+    "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/flqpf6jglh/ch-w3-as-apprpved-nov-2026.pdf",
+    "sourceQuote": "TM000U1R 04/10/2027 04/11/2026 05/31/2027 05/31/2026 Unlimited | The additional bearded turkey must be harvested with an over-the-counter license. | private land portions of 91, 92, 101, 102, 103, 107, 109, 124, 125, 127, 129, 132, 139.",
+    "checkedDate": "2026-11-30",
+    "notes": "Unlimited licenses. The same table row also prints 2026 dates 04/11/2026 to 05/31/2026. The rule says the spring limit is two bearded turkeys for a person who has a limited spring license: one on the limited license in the limited area, and the additional bearded turkey with an over-the-counter license. No separate OTC-only bag is printed, so bagLimit is null. Limited spring licenses are mostly 04/10/2027 to 05/31/2027 and are draw-only, so they are not recorded."
   }
 ]

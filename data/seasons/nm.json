@@ -326,6 +326,52 @@
     "sourceUrl": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
     "sourceQuote": "Fall OTC License Hunts | Sept. 1–30 (bow only) and Nov. 1–30 (shotgun, bow or crossbow) | STATEWIDE: Except the closed areas listed below. | The bag limit is any one turkey.",
     "checkedDate": "2026-11-23",
-    "notes": "Closed: parts of Units 2A, 2B, 2C; Units 6B, 8, 14, 18, 19, 25, 26, 27, 28, 30, 31, 33, 38, 49, 50, 53; and several WMAs, Sugarite Canyon State Park and Valle Vidal. Booklet's spring OTC dates (Apr 15 to May 15) are spring 2026; spring 2027 not published yet."
+    "notes": "Closed: parts of Units 2A, 2B, 2C; Units 6B, 8, 14, 18, 19, 25, 26, 27, 28, 30, 31, 33, 38, 49, 50, 53; and several WMAs, Sugarite Canyon State Park and Valle Vidal. Spring 2027 over-the-counter turkey is in 19.31.16 NMAC, effective April 1, 2027."
+  },
+  {
+    "id": "nm-turkey-spring-otc-2027",
+    "state": "NM",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Over-the-Counter",
+    "zone": "Statewide except listed closed GMUs and areas",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-15",
+        "close": "2027-05-15",
+        "note": null
+      }
+    ],
+    "bagLimit": "2 turkeys with visible beards",
+    "possessionLimit": null,
+    "agency": "NMDOW",
+    "sourceTitle": "19.31.16 NMAC, Turkey (agency copy, effective April 1, 2027)",
+    "sourceUrl": "https://wildlife.dgf.nm.gov/download/turkey_19-31-16-underline-and-strikethrough/?wpdmdl=54858",
+    "sourceQuote": "4/15-5/15 | 2 turkeys with visible beards",
+    "checkedDate": "2026-11-30",
+    "notes": "General dates 4/15-5/15 are a standing rule for the 2027-28 through 2030-31 seasons and do not print a year. Year 2027 is the first spring after the April 1, 2027 effective date. Closed to over-the-counter turkey: parts of GMUs 2A, 2B and 2C; GMUs 6B, 8, 19, 25, 26, 27, 28, 30 and 31; Bernardo WMA, Jackson Lake WMA, La Joya WMA, Marquez/LBar WMA, Prairie Chicken WMAs, Red Rock WMA, Valle Vidal and W.S. Huey WMA. Entry permit hunts are draw-only and are not recorded. The agency copy prints the same dates and bag as the NM Register text."
+  },
+  {
+    "id": "nm-turkey-spring-youth-otc-2027",
+    "state": "NM",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Over-the-Counter, Youth Only",
+    "zone": "Statewide except listed closed GMUs and areas",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-09",
+        "close": "2027-04-11",
+        "note": "youth only"
+      }
+    ],
+    "bagLimit": "2 turkeys with visible beards",
+    "possessionLimit": null,
+    "agency": "NMDOW",
+    "sourceTitle": "19.31.16 NMAC, Turkey (agency copy, effective April 1, 2027)",
+    "sourceUrl": "https://wildlife.dgf.nm.gov/download/turkey_19-31-16-underline-and-strikethrough/?wpdmdl=54858",
+    "sourceQuote": "Statewide except as listed above, youth only | 4/9-11/2027 | 2 turkeys with visible beards",
+    "checkedDate": "2026-11-30",
+    "notes": "The youth row prints the year 2027. The same closed GMUs and areas apply as the general over-the-counter spring season. Entry permit hunts are draw-only and are not recorded."
   }
 ]
