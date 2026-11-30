@@ -366,7 +366,7 @@
     "sourceUrl": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
     "sourceQuote": "General Turkey License: Over-the-Counter valid in General Hunting Areas (see map). | License Sep. 01 - Jan. 01 Sep. 11 - Jan. 01 Either-sex Wild Turkey. Not valid in Region 4.",
     "checkedDate": "2026-11-23",
-    "notes": "Regional over-the-counter turkey licenses (Regions 1, 2, 4, 6, 7) have the same fall dates. The 2026 booklet's spring season (Apr 15 to May 31) is spring 2026; spring 2027 is not published yet."
+    "notes": "Regional over-the-counter turkey licenses (Regions 1, 2, 4, 6, 7) have the same fall dates. Spring 2027 general turkey dates are in the Dec. 4, 2025 commission memo. The 2027 booklet is not out."
   },
   {
     "id": "mt-deer-general-2026",
@@ -428,5 +428,33 @@
     "sourceQuote": "Deer & Elk | archery ................................Sep. 5–Oct. 18 | general ............................Oct. 24–Nov. 29",
     "checkedDate": "2026-11-23",
     "notes": "Legal elk vary by hunting district; shoulder seasons are separate. Backcountry HDs 150, 280 and 316 open Sep. 15 to Nov. 29 (archery Sep. 5 to 14, none in HD 316). Nonresident general licenses go through a drawing. FWP's hunting district tables also print a heritage muzzleloader season, Dec 12 to Dec 20, 2026 (only muzzleloaders that meet FWP's Muzzleloader Heritage Season lawful weapons rules); the statewide dates summary does not list it, so it is not a period here. See the Montana deer and elk by district page."
+  },
+  {
+    "id": "mt-turkey-spring-general-2027",
+    "state": "MT",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, General Turkey License (over-the-counter)",
+    "zone": "General Hunting Areas",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-15",
+        "close": "2027-05-31",
+        "note": "residents on all lands and nonresidents on private land not in a hunting access program"
+      },
+      {
+        "open": "2027-04-25",
+        "close": "2027-05-31",
+        "note": "nonresidents on public land or hunting access program land"
+      }
+    ],
+    "bagLimit": "Male Wild Turkey. Shotgun/Archery only.",
+    "possessionLimit": null,
+    "agency": "Montana FWP",
+    "sourceTitle": "Upland Game Bird and Turkey, Season 2027 date conventions (Fish and Wildlife Commission, Dec. 4, 2025)",
+    "sourceUrl": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2025/december-4/wildlife/upland-game-bird/ugb--turkey_proposal-and-information-sheet_10.28.pdf",
+    "sourceQuote": "Turkey spring 4/15 – 5/31",
+    "checkedDate": "2026-11-30",
+    "notes": "The 2027 booklet is not out. The memo prints Season 2027 turkey spring as 4/15 to 5/31 and does not print a bag or the nonresident split. The 2027 upland game bird and turkey proposal prints 1 license per hunter and \"Male Wild Turkey. Shotgun/Archery only.\" for the general turkey license, with Apr. 15 - May 31 and Apr. 25 - May 31 and no year. Column headers assign the earlier dates to residents on all lands and nonresidents on private land that is not part of a hunting access program, and the later dates to nonresidents on public land or hunting access program land. Years assigned as 2027 from the memo. Proposal: https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-upgbrd-turkey-proposal.pdf"
   }
 ]
