@@ -464,7 +464,30 @@
     "sourceUrl": "https://www.wildlife.nh.gov/hunting-nh/dates-and-seasons",
     "sourceQuote": "Spring Gobbler Season | May 1-May 31 annually",
     "checkedDate": "2026-11-23",
-    "notes": "The Dates and Seasons page states the spring season runs May 1-31 annually, so 2027 is assigned from that rule. The 2027 youth turkey weekend is not yet published (the page still shows April 25-26, 2026). Bag from the Turkey Hunting page."
+    "notes": "The Dates and Seasons page states the spring season runs May 1-31 annually, so 2027 is assigned from that rule. The 2027 youth weekend is in the Hunting and Trapping Digest. Bag from the Turkey Hunting page."
+  },
+  {
+    "id": "nh-turkey-youth-2027",
+    "state": "NH",
+    "species": "turkey",
+    "seasonName": "Youth turkey hunt",
+    "zone": "One turkey statewide; other turkey in WMUs H1, H2, J2, K, L or M",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-24",
+        "close": "2027-04-25",
+        "note": null
+      }
+    ],
+    "bagLimit": "Combined limit: 1 or 2 (male or bearded)",
+    "possessionLimit": null,
+    "agency": "NH Fish and Game",
+    "sourceTitle": "NH Fish and Game, New Hampshire Hunting & Trapping Digest on eRegulations: Turkey Hunting Seasons",
+    "sourceUrl": "https://www.eregulations.com/newhampshire/hunting/turkey-hunting-seasons",
+    "sourceQuote": "Youth Hunt | April 24–25, 2027 | One Turkey — Statewide | Other Turkey — WMUs H1, H2, J2, K, L or M | Combined limit: 1 or 2 (male or bearded)",
+    "checkedDate": "2026-12-07",
+    "notes": "The digest prints the same combined limit and the same unit split on the spring row (May 1-May 31, 2027). The agency turkey page returned 403 on Dec. 7, 2026, so this record uses the digest only."
   },
   {
     "id": "nh-deer-archery-a-2026",

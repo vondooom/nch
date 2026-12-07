@@ -498,10 +498,6 @@ export const unlistedBigGame: Record<string, { species: string; line: string; li
       line: "The January and February 2027 pheasant segment will appear in the 2027 guide and is not listed here.",
     },
     {
-      species: "Turkey",
-      line: "Spring turkey 2027 is not published yet, so it is not listed here.",
-    },
-    {
       species: "Dove",
       line: "No dove season is listed in the sources used here.",
     },
@@ -538,10 +534,6 @@ export const unlistedBigGame: Record<string, { species: string; line: string; li
     {
       species: "Deer",
       line: "Special antlerless permits in WMUs L and M are not listed here.",
-    },
-    {
-      species: "Turkey",
-      line: "The 2027 youth turkey weekend is not published yet, so it is not listed here.",
     },
     {
       species: "Dove",

@@ -492,6 +492,29 @@
     "notes": "Fall firearms bag is separate from the fall archery bag. The 2026 guide page prints month and day only; year 2026 from the 2026 guide. "
   },
   {
+    "id": "ct-turkey-spring-2027",
+    "state": "CT",
+    "species": "turkey",
+    "seasonName": "Spring turkey season",
+    "zone": "State Land, Private Land, and Landowner",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-28",
+        "close": "2027-05-29",
+        "note": null
+      }
+    ],
+    "bagLimit": "5 bearded birds (on private land, state land, or a combination of both)",
+    "possessionLimit": null,
+    "agency": "CT DEEP",
+    "sourceTitle": "CT DEEP, 2027 Connecticut Hunting and Trapping Guide: Wild Turkey Hunting",
+    "sourceUrl": "https://portal.ct.gov/deep/hunting/2027-connecticut-hunting-and-trapping-guide/wild-turkey-hunting",
+    "sourceQuote": "2027 spring turkey season | Season Dates | April 28 - May 29 | State Land, Private Land, and Landowner | Bag Limit | 5 bearded birds (on private land, state land, or a combination of both).",
+    "checkedDate": "2026-12-07",
+    "notes": "Junior Turkey Hunter Training Days on this page are Saturday, April 17, through Saturday, April 24, 2027 (excluding Sunday on state land). Those are training days, not a separate season, so they are not recorded. The Junior Hunter Training Days page describes an adult mentor and still lists spring turkey training as April 18 through April 25, 2026."
+  },
+  {
     "id": "ct-deer-archery-private-2026",
     "state": "CT",
     "species": "deer",
