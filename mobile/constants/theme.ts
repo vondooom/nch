@@ -1,78 +1,155 @@
-// NorCalHunt · brand tokens
+// NorCalHunt · design tokens (Build 8)
 //
-// One dark palette, tuned for a blind at 5:40 AM: a deep marsh charcoal that
-// doesn't glow, mallard amber for the things you need to find fast (score,
-// shoot time, the bearing back to the truck), and cream type with enough
-// contrast to read through a fogged pair of glasses. The amber/orange family
-// comes straight from the website (#C75B12 / #E8A05C on #1C2B1A), pushed
-// brighter so it carries on a black screen.
+// Calm and clean, built for people who aren't phone people: a warm off-white
+// page, soft cards with a tan hairline, deep marsh green for the one thing you
+// should tap, wheat/tan for accents, and big dark-ink type.
 //
-// Like Pear, this is a build-time palette: screens call StyleSheet.create at
-// module scope, so these values are snapshotted at import.
+// Token NAMES from the old dark theme are kept (bg, ink, accent, onAccent…) and
+// remapped, so every screen that reads them picks up the new look. New code
+// should prefer the semantic names (primary, surface, tan…) added below.
+//
+// Build-time palette: screens call StyleSheet.create at module scope, so these
+// values are snapshotted at import.
 
-import { Platform, TextStyle } from "react-native";
+import { Platform, TextStyle, ViewStyle } from "react-native";
+
+const palette = {
+  paper: "#F7F4EC",       // page
+  card: "#FFFDF8",        // cards
+  cardWarm: "#FBF9F3",
+  sand: "#F1ECE0",        // inset fields, wells
+  sandDeep: "#E9E1CF",
+  line: "#E6DCC8",        // soft tan hairline
+  lineStrong: "#D8CBB0",
+  ink: "#2B2A26",
+  inkBody: "#36342E",
+  inkMuted: "#6E675A",
+  inkFaint: "#968E7C",
+  marsh: "#5E7148",       // primary
+  marshDeep: "#2F4A2C",   // hero blocks
+  marshSoft: "#ECEFE3",
+  tan: "#B08A5E",
+  wheat: "#D9B77E",
+  wheatSoft: "#F5ECDB",
+  good: "#4F7A3A",
+  goodSoft: "#E6EFDD",
+  warn: "#A86A12",
+  warnSoft: "#F7EBD3",
+  danger: "#B4432F",
+  dangerSoft: "#F6E2DC",
+  water: "#A8C8CE",
+  waterDeep: "#7FA6AE",
+  tule: "#9DAF82",
+} as const;
 
 export const colors = {
   // surfaces
-  bg: "#0d1410",            // deep marsh — page background
-  bgElevated: "#152019",    // raised card
-  bgSunken: "#0a100c",      // inset fields, HUD wells
-  bgOverlay: "rgba(5,9,7,0.86)",
+  bg: palette.paper,              // page background
+  bgElevated: palette.card,       // card
+  bgSunken: palette.sand,         // inset fields, wells
+  bgOverlay: "rgba(43,42,38,0.38)",
 
   // text
-  ink: "#ece6d2",           // warm cream — body text
-  inkStrong: "#f7f2e4",     // headings, big numerals
-  inkMuted: "#a39d86",      // secondary copy
-  inkFaint: "#6f705f",      // captions, timestamps
+  ink: palette.inkBody,           // body text
+  inkStrong: palette.ink,         // headings, big numerals
+  inkMuted: palette.inkMuted,     // secondary copy
+  inkFaint: palette.inkFaint,     // captions, timestamps
 
-  // accents
-  accent: "#e09f3e",        // mallard gold — primary accent
-  accentDeep: "#d97706",    // amber — pressed, emphasis, progress fills
-  accentSoft: "#2a2112",    // amber tint surface
-  onAccent: "#120d04",      // type on an amber fill
-  rust: "#c75b12",          // website primary — section markers
+  // accents (old names)
+  accent: palette.marsh,          // primary accent — marsh green
+  accentDeep: palette.marshDeep,  // pressed, emphasis, progress fills
+  accentSoft: palette.marshSoft,  // green tint surface
+  onAccent: "#FFFFFF",            // type on a green fill
+  rust: palette.tan,              // section markers
+
+  // semantic (new names)
+  primary: palette.marsh,
+  primaryDark: palette.marshDeep,
+  primarySoft: palette.marshSoft,
+  onPrimary: "#FFFFFF",
+  surface: palette.card,
+  surfaceWarm: palette.cardWarm,
+  tan: palette.tan,
+  wheat: palette.wheat,
+  wheatSoft: palette.wheatSoft,
+  onDark: "#F7F4EC",              // type on the dark green hero
+  onDarkMuted: "rgba(247,244,236,0.72)",
 
   // signal
-  good: "#7fb069",          // in-range, legal window open
-  goodSoft: "#17251a",
-  warn: "#f2b134",          // approaching a limit
-  danger: "#e5533d",        // over a limit, shoot light not yet
-  dangerSoft: "#2c1510",
-  water: "#2f5d62",         // ponds on the tactical map
-  waterDeep: "#1d3b3f",
-  tule: "#3c5a3a",          // tule / vegetation edges
-  trail: "#f2b134",
+  good: palette.good,
+  goodSoft: palette.goodSoft,
+  warn: palette.warn,
+  warnSoft: palette.warnSoft,
+  danger: palette.danger,
+  dangerSoft: palette.dangerSoft,
+  water: palette.water,
+  waterDeep: palette.waterDeep,
+  tule: palette.tule,
+  trail: palette.tan,
 
   // structural
-  border: "#26332a",
-  borderStrong: "#3a4b3e",
-  hairline: "#1b261f",
+  border: palette.line,
+  borderStrong: palette.lineStrong,
+  hairline: "#EEE7D8",
 } as const;
 
-export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
-export const radius = { sm: 6, md: 10, lg: 14, xl: 20, pill: 999 } as const;
+export const radius = { sm: 8, md: 12, lg: 18, xl: 20, xxl: 28, pill: 999 } as const;
 
-// Barlow Condensed is the website's heading face. Body copy stays on the
-// platform sans — it renders crisper at small sizes on a dimmed screen.
+// Platform sans throughout — it's what people read every day, and it stays
+// crisp at large sizes. Weight does the work instead of a display face.
+const sans = Platform.select({
+  web: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  default: undefined,
+});
+
+export const font = {
+  regular: { fontFamily: sans, fontWeight: "400" },
+  medium: { fontFamily: sans, fontWeight: "500" },
+  semibold: { fontFamily: sans, fontWeight: "600" },
+  bold: { fontFamily: sans, fontWeight: "700" },
+} as const satisfies Record<string, TextStyle>;
+
+/** Kept for older call sites. Prefer spreading `font.bold` / `font.semibold`. */
 export const fonts = {
-  heading: "BarlowCondensed_700Bold",
-  headingSemi: "BarlowCondensed_600SemiBold",
+  heading: sans,
+  headingSemi: sans,
+  body: sans,
   mono: Platform.select({ ios: "Menlo", android: "monospace", default: "ui-monospace, Menlo, Consolas, monospace" }),
 } as const;
 
-export const type: Record<"eyebrow" | "h1" | "h2" | "h3" | "body" | "caption" | "numeral", TextStyle> = {
-  eyebrow: {
-    fontFamily: fonts.headingSemi,
-    fontSize: 13,
-    letterSpacing: 2.2,
-    textTransform: "uppercase",
-    color: colors.accent,
-  },
-  h1: { fontFamily: fonts.heading, fontSize: 34, color: colors.inkStrong, textTransform: "uppercase", letterSpacing: 0.5 },
-  h2: { fontFamily: fonts.heading, fontSize: 24, color: colors.inkStrong, textTransform: "uppercase", letterSpacing: 0.4 },
-  h3: { fontFamily: fonts.headingSemi, fontSize: 18, color: colors.inkStrong, letterSpacing: 0.3 },
-  body: { fontSize: 15, lineHeight: 22, color: colors.ink },
-  caption: { fontSize: 12, lineHeight: 16, color: colors.inkMuted },
-  numeral: { fontFamily: fonts.heading, color: colors.inkStrong, fontVariant: ["tabular-nums"] },
+export const type: Record<
+  "display" | "eyebrow" | "h1" | "h2" | "h3" | "title" | "body" | "bodyLarge" | "label" | "caption" | "numeral",
+  TextStyle
+> = {
+  display: { ...font.bold, fontSize: 56, lineHeight: 60, color: colors.primary, fontVariant: ["tabular-nums"] },
+  eyebrow: { ...font.semibold, fontSize: 14, lineHeight: 19, color: colors.inkMuted },
+  h1: { ...font.bold, fontSize: 32, lineHeight: 38, color: colors.inkStrong, letterSpacing: -0.3 },
+  h2: { ...font.bold, fontSize: 24, lineHeight: 30, color: colors.inkStrong, letterSpacing: -0.2 },
+  h3: { ...font.semibold, fontSize: 19, lineHeight: 25, color: colors.inkStrong },
+  title: { ...font.semibold, fontSize: 17, lineHeight: 22, color: colors.inkStrong },
+  body: { ...font.regular, fontSize: 16, lineHeight: 23, color: colors.ink },
+  bodyLarge: { ...font.regular, fontSize: 17, lineHeight: 25, color: colors.ink },
+  label: { ...font.semibold, fontSize: 14, lineHeight: 18, color: colors.inkMuted },
+  caption: { ...font.regular, fontSize: 13, lineHeight: 18, color: colors.inkMuted },
+  numeral: { ...font.bold, color: colors.inkStrong, fontVariant: ["tabular-nums"] },
 };
+
+/** Soft card lift. Border does most of the work; the shadow is barely there. */
+export const shadow: Record<"card" | "raised" | "none", ViewStyle> = {
+  none: {},
+  card: Platform.select<ViewStyle>({
+    ios: { shadowColor: "#5B4A2E", shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 } },
+    android: { elevation: 1 },
+    default: { boxShadow: "0 2px 10px rgba(91,74,46,0.06)" } as ViewStyle,
+  })!,
+  raised: Platform.select<ViewStyle>({
+    ios: { shadowColor: "#2F4A2C", shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+    android: { elevation: 4 },
+    default: { boxShadow: "0 6px 16px rgba(47,74,44,0.18)" } as ViewStyle,
+  })!,
+};
+
+/** Minimum comfortable touch target. */
+export const touch = { min: 48, big: 58 } as const;
