@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
-import { Bar, Button, Card, Chip, Header, Screen, SectionLabel, Sheet } from "@/components/ui";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
+import { Bar, Button, Card, Chip, goBack, Header, Screen, SectionLabel, Sheet } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { REFUGE_BY_ID, REFUGES } from "@/lib/refuges";
 import { LatLon } from "@/lib/geo";
@@ -25,7 +25,6 @@ import {
   ZONES,
 } from "@/lib/regs";
 import { ALL_DISPATCHES, Dispatch } from "@/lib/dispatches";
-import { ConnectSection } from "@/components/ConnectSection";
 
 type Place = { id: string; label: string; at: LatLon };
 type Filter = "all" | "waterfowl" | "issue" | "story";
@@ -95,15 +94,15 @@ export default function FieldDeskScreen() {
   let state: "before" | "open" | "after";
   if (t < today.open.getTime()) {
     state = "before";
-    headline = "SHOOT LIGHT IN";
+    headline = "Shoot light in";
     countdown = formatCountdown(today.open.getTime() - t);
   } else if (t < today.close.getTime()) {
     state = "open";
-    headline = "LEGAL SHOOT WINDOW OPEN — SUNSET IN";
+    headline = "Legal shoot window open — sunset in";
     countdown = formatCountdown(today.close.getTime() - t);
   } else {
     state = "after";
-    headline = "SHOOT LIGHT IN";
+    headline = "Shoot light in";
     countdown = formatCountdown(tomorrow.open.getTime() - t);
   }
   const dayProgress = (t - today.open.getTime()) / (today.close.getTime() - today.open.getTime());
@@ -116,7 +115,7 @@ export default function FieldDeskScreen() {
 
   return (
     <Screen>
-      <Header eyebrow="Shoot Times & Field Desk" title="Field Desk" />
+      <Header eyebrow="Shoot times, seasons, regs & dispatches" title="Field Desk" onBack={() => goBack("/")} />
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
         <Chip label="My GPS" icon="locate" active={placeId === "gps"} onPress={locateMe} />
@@ -208,7 +207,6 @@ export default function FieldDeskScreen() {
         <Text style={[type.caption, { marginTop: spacing.sm }]}>Field reference from the NorCalHunt desk — the CDFW Waterfowl Regulations booklet is the law.</Text>
       </Card>
 
-      <ConnectSection />
 
       <SectionLabel>NorCalHunt dispatches</SectionLabel>
       <View style={[styles.chipRow, { flexWrap: "wrap" }]}>
@@ -312,24 +310,24 @@ const styles = StyleSheet.create({
   chipRow: { flexDirection: "row", gap: spacing.sm, paddingBottom: spacing.md },
   clock: { alignItems: "center", paddingVertical: spacing.xl },
   clockOpen: { borderColor: colors.good, backgroundColor: colors.goodSoft },
-  clockClosed: { borderColor: colors.accentDeep, backgroundColor: colors.accentSoft },
-  countdown: { ...type.numeral, fontSize: 64, lineHeight: 70, letterSpacing: 2, marginVertical: spacing.xs },
+  clockClosed: { borderColor: colors.accentSoft, backgroundColor: colors.accentSoft },
+  countdown: { ...type.numeral, fontSize: 64, lineHeight: 70, letterSpacing: 0.2, marginVertical: spacing.xs },
   progress: { flexDirection: "row", width: "100%", marginTop: spacing.md },
   progressLabels: { flexDirection: "row", justifyContent: "space-between", width: "100%", marginTop: 4 },
   twoCol: { flexDirection: "row", gap: spacing.md },
   dayDate: { ...type.caption, marginBottom: spacing.sm },
-  dayLabel: { color: colors.inkFaint, fontSize: 10, letterSpacing: 1, textTransform: "uppercase", marginTop: 6 },
+  dayLabel: { color: colors.inkFaint, fontSize: 12, letterSpacing: 0.2, marginTop: 6 },
   dayBig: { ...type.numeral, fontSize: 26, color: colors.inkStrong },
   dayMid: { ...type.numeral, fontSize: 18, color: colors.inkMuted },
   zoneStatus: { marginTop: spacing.xs, marginBottom: spacing.sm },
   gameLine: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 3 },
   gameDot: { width: 8, height: 8, borderRadius: 4 },
-  gameName: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 16, width: 56 },
+  gameName: { color: colors.ink, ...font.semibold, fontSize: 16, width: 56 },
   gameText: { flex: 1, fontSize: 15 },
   seasonRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
-  seasonLabel: { color: colors.inkStrong, fontFamily: fonts.headingSemi, fontSize: 16 },
+  seasonLabel: { color: colors.inkStrong, ...font.semibold, fontSize: 16 },
   statusPill: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
-  statusText: { fontFamily: fonts.headingSemi, fontSize: 11, letterSpacing: 1 },
+  statusText: { ...font.semibold, fontSize: 13, letterSpacing: 0.2 },
   refRow: { flexDirection: "row", gap: spacing.md, paddingVertical: 7, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
   refLabel: { width: 130, color: colors.inkMuted, fontSize: 13 },
   refValue: { flex: 1, color: colors.ink, fontSize: 14 },
@@ -337,6 +335,6 @@ const styles = StyleSheet.create({
   dispatch: { flexDirection: "row", gap: spacing.md, padding: spacing.md },
   thumb: { width: 76, height: 76, borderRadius: radius.md, backgroundColor: colors.bgSunken },
   thumbBlank: { alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: colors.border },
-  dispatchMeta: { color: colors.accent, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 2 },
+  dispatchMeta: { color: colors.accent, fontSize: 13, letterSpacing: 0.2, marginBottom: 2 },
   hero: { width: "100%", aspectRatio: 3 / 2, borderRadius: 12, marginBottom: spacing.lg, backgroundColor: colors.bgElevated },
 });

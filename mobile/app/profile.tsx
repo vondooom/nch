@@ -115,7 +115,7 @@ export default function ProfileScreen() {
 
   return (
     <Screen>
-      <BackHeader eyebrow="Connect" title="My profile" />
+      <BackHeader eyebrow="Friends" title="My profile" />
       {state !== "ready" ? <ConnectGate state={state} /> : null}
 
       <Card>
@@ -177,7 +177,7 @@ export default function ProfileScreen() {
           label="Share my handle"
           icon="share-outline"
           variant="ghost"
-          onPress={() => void Share.share({ message: `I'm @${profile.handle} on NorCalHunt. Field Desk → Connect → Find hunters.` }).catch(() => {})}
+          onPress={() => void Share.share({ message: `I'm @${profile.handle} on NorCalHunt. Friends → Find hunters.` }).catch(() => {})}
           style={{ marginTop: spacing.sm }}
         />
       ) : null}
@@ -202,7 +202,7 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  label: { color: colors.inkFaint, fontSize: 11, letterSpacing: 1, textTransform: "uppercase", marginBottom: 4, marginTop: spacing.md },
+  label: { color: colors.inkFaint, fontSize: 13, letterSpacing: 0.2, marginBottom: 4, marginTop: spacing.md },
   input: {
     backgroundColor: colors.bgSunken,
     borderRadius: radius.md,

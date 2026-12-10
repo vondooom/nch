@@ -3,7 +3,7 @@ import { Image, Pressable, Share, StyleSheet, Text, TextInput, View } from "reac
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import * as Location from "expo-location";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
 import { Bar, Button, Card, Chip, Header, Screen, SectionLabel, Stat } from "@/components/ui";
 import {
   bagStatus,
@@ -134,7 +134,8 @@ const LEVEL_COLOR: Record<LimitLevel, string> = {
 };
 
 export default function TrackerScreen() {
-  const params = useLocalSearchParams<{ tab?: string }>();
+  // `at` is a nonce so "+ Log a Hunt" on Home re-opens the form even when tab=log is already in the URL.
+  const params = useLocalSearchParams<{ tab?: string; at?: string }>();
   const [tab, setTab] = useState<Tab>(TABS.includes(params.tab as Tab) ? (params.tab as Tab) : "log");
   const [typesOpen, setTypesOpen] = useState(false);
   const { types } = useUserTypes();
@@ -143,7 +144,7 @@ export default function TrackerScreen() {
   // Deep links from the Index strip ("/tracker?tab=draws").
   useEffect(() => {
     if (params.tab && TABS.includes(params.tab as Tab)) setTab(params.tab as Tab);
-  }, [params.tab]);
+  }, [params.tab, params.at]);
   const [hunts, setHunts] = useState<HuntLog[]>([]);
   const [storedSpots, setStoredSpots] = useState<Spot[]>([]);
   const [teamCode, setTeamCode] = useState("BUTTE-7");
@@ -351,7 +352,7 @@ export default function TrackerScreen() {
   return (
     <Screen>
       <Header
-        eyebrow={`Duck Tracker · ${seasonOf(isoDay(new Date()))} season`}
+        eyebrow={`${seasonOf(isoDay(new Date()))} season`}
         title="Logbook"
         right={
           <Pressable onPress={() => setTypesOpen(true)} style={styles.typesBtn} accessibilityLabel="How I hunt" hitSlop={6}>
@@ -1565,14 +1566,14 @@ function HBars({ rows, highlightFirst }: { rows: { label: string; value: number;
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  segment: { flexDirection: "row", backgroundColor: colors.bgSunken, borderRadius: radius.md, padding: 4, marginBottom: spacing.md, borderWidth: 1, borderColor: colors.border },
-  segBtn: { flex: 1, flexDirection: "row", gap: 5, alignItems: "center", justifyContent: "center", paddingVertical: 9, borderRadius: radius.sm },
+  segment: { flexDirection: "row", flexWrap: "wrap", backgroundColor: colors.bgSunken, borderRadius: radius.lg, padding: 4, gap: 4, marginBottom: spacing.md },
+  segBtn: { flex: 1, flexDirection: "row", gap: 5, alignItems: "center", justifyContent: "center", minHeight: 44, paddingVertical: 9, paddingHorizontal: 6, borderRadius: radius.md },
   segBtnOn: { backgroundColor: colors.accent },
-  segBtnEmph: { borderWidth: 1, borderColor: colors.accentDeep },
-  typesBtn: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: 170, paddingHorizontal: 10, paddingVertical: 7, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong },
-  typesBtnText: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 13, letterSpacing: 0.4, flexShrink: 1 },
+  segBtnEmph: { backgroundColor: colors.surface },
+  typesBtn: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: 170, paddingHorizontal: 10, paddingVertical: 7, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
+  typesBtnText: { color: colors.ink, ...font.semibold, fontSize: 13, letterSpacing: 0.2, flexShrink: 1 },
   hair: { height: StyleSheet.hairlineWidth, backgroundColor: colors.hairline, marginVertical: spacing.sm },
-  segText: { color: colors.inkMuted, fontFamily: fonts.headingSemi, fontSize: 14, letterSpacing: 0.4 },
+  segText: { color: colors.inkMuted, ...font.semibold, fontSize: 14, letterSpacing: 0.2 },
   notice: {
     flexDirection: "row",
     gap: spacing.sm,
@@ -1580,13 +1581,13 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: colors.accentDeep,
+    borderColor: colors.accentSoft,
     marginBottom: spacing.md,
   },
   chipRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
   twoCol: { flexDirection: "row", gap: spacing.sm },
   field: { marginBottom: spacing.sm },
-  fieldLabel: { ...type.caption, textTransform: "uppercase", letterSpacing: 1, fontSize: 10, marginBottom: 4 },
+  fieldLabel: { ...type.caption, letterSpacing: 0.2, fontSize: 12, marginBottom: 4 },
   input: {
     backgroundColor: colors.bgSunken,
     borderRadius: radius.md,
@@ -1600,7 +1601,7 @@ const styles = StyleSheet.create({
   addRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md },
   bandRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 4 },
   birdTotal: { ...type.numeral, color: colors.accent, fontSize: 18 },
-  groupLabel: { ...type.eyebrow, color: colors.inkMuted, fontSize: 11, marginTop: spacing.sm, marginBottom: 2 },
+  groupLabel: { ...type.eyebrow, color: colors.inkMuted, fontSize: 13, marginTop: spacing.sm, marginBottom: 2 },
   counterRow: { flexDirection: "row", alignItems: "center", paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
   counterName: { flex: 1, color: colors.inkMuted, fontSize: 15 },
   counterBtnSm: { width: 34, height: 32 },
@@ -1610,14 +1611,14 @@ const styles = StyleSheet.create({
   duckTotal: { ...type.numeral, fontSize: 16, color: colors.accent },
   sexRow: { flexDirection: "row", gap: spacing.md, marginTop: 2 },
   sexCell: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  sexLabel: { ...type.caption, width: 44, textTransform: "uppercase", letterSpacing: 1, fontSize: 11 },
+  sexLabel: { ...type.caption, width: 44, letterSpacing: 0.2, fontSize: 13 },
   editBanner: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   accountRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.xs },
   privacyLine: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginVertical: spacing.sm },
   photo: { width: "100%", aspectRatio: 4 / 3, borderRadius: radius.md, backgroundColor: colors.bgSunken, marginBottom: spacing.sm },
   photoBtns: { flexDirection: "row", gap: spacing.sm },
   thumb: { width: 44, height: 44, borderRadius: radius.sm, backgroundColor: colors.bgSunken },
-  counterBtn: { width: 40, height: 36, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.borderStrong, alignItems: "center", justifyContent: "center" },
+  counterBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bgSunken, alignItems: "center", justifyContent: "center" },
   counterPlus: { backgroundColor: colors.accent, borderColor: colors.accent },
   counterVal: { ...type.numeral, width: 40, textAlign: "center", fontSize: 22, color: colors.inkFaint },
   limitRow: { marginTop: spacing.md },
@@ -1631,8 +1632,8 @@ const styles = StyleSheet.create({
   logMeta: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap", marginVertical: 6 },
   teamBadge: { borderWidth: 1, borderColor: colors.accentDeep, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 1 },
   demoBadge: { borderWidth: 1, borderColor: colors.warn, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 1 },
-  demoBadgeText: { color: colors.warn, fontFamily: fonts.headingSemi, fontSize: 12, letterSpacing: 1 },
-  teamBadgeText: { color: colors.accent, fontFamily: fonts.headingSemi, fontSize: 12, letterSpacing: 1 },
+  demoBadgeText: { color: colors.warn, ...font.semibold, fontSize: 12, letterSpacing: 0.2 },
+  teamBadgeText: { color: colors.accent, ...font.semibold, fontSize: 12, letterSpacing: 0.2 },
   statsRow: { flexDirection: "row", gap: spacing.sm },
   hbarRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   hbarLabel: { width: 112, color: colors.ink, fontSize: 13 },

@@ -28,7 +28,7 @@ export default function FeedScreen() {
 
   return (
     <Screen>
-      <BackHeader eyebrow="Connect" title="Friends feed" />
+      <BackHeader eyebrow="Friends" title="Friends feed" />
       {state !== "ready" ? (
         <ConnectGate state={state} />
       ) : (

@@ -55,7 +55,7 @@ export default function RequestsScreen() {
 
   return (
     <Screen>
-      <BackHeader eyebrow="Connect" title="Requests" />
+      <BackHeader eyebrow="Friends" title="Requests" />
       {state !== "ready" ? (
         <ConnectGate state={state} />
       ) : !lists ? (
@@ -128,5 +128,5 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
   acts: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   act: { padding: 4 },
-  friend: { color: colors.good, fontSize: 11, letterSpacing: 1, textTransform: "uppercase" },
+  friend: { color: colors.good, fontSize: 13, letterSpacing: 0.2 },
 });

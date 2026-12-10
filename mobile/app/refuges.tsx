@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { router, useFocusEffect } from "expo-router";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
-import { Bar, Button, Card, Chip, Header, Screen, SectionLabel, Sheet } from "@/components/ui";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
+import { Bar, Button, Card, Chip, goBack, Header, Screen, SectionLabel, Sheet } from "@/components/ui";
 import { WindDial } from "@/components/WindDial";
 import { AGENCY_LABEL, ENTRY_TYPE_SOURCE_URL, HARVEST_SOURCE_LABEL, HARVEST_SOURCE_URL, REFUGES, Refuge } from "@/lib/refuges";
 import { INDEX_WEEK } from "@/lib/harvestWeeks";
@@ -16,7 +16,6 @@ import { KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { useWeather } from "@/lib/useWeather";
 import { RefugeWeather } from "@/lib/weather";
 import { HuntLog, huntSpotKey, loadHunts, loadSpots, mergeSpots, Spot, spotFavId, total } from "@/lib/huntLog";
-import { TypeStrip } from "@/components/TypeStrip";
 
 type Sort = "score" | "name" | "north" | "wind";
 type AgencyFilter = "all" | Refuge["agency"];
@@ -43,7 +42,11 @@ const itemText = (i: Item) =>
     ? `${i.row.refuge.name} ${i.row.refuge.short} ${i.row.refuge.county} ${i.row.refuge.region} ${AGENCY_LABEL[i.row.refuge.agency]} ${ZONE_BY_ID[i.row.refuge.zoneId].name}`
     : `${i.spot.spot.name} ${i.spot.spot.kind === "club" ? "club" : "free roam"} ${i.spot.spot.blinds.join(" ")} ${i.spot.near?.refuge.short ?? ""}`;
 
-export default function HuntIndexScreen() {
+// The full Hunt Index: every refuge and logbook spot, scored, filterable.
+// Home shows the headline score and the best refuges; this is the whole list.
+// `?open=<refugeId>` opens that refuge's detail sheet (Home → Best refuges).
+export default function RefugesScreen() {
+  const params = useLocalSearchParams<{ open?: string }>();
   const { map, loading, error, updatedAt, refresh } = useWeather();
   const [favorites, setFavorites] = useState<string[]>([]);
   const [mine, setMine] = useState(false);
@@ -51,13 +54,17 @@ export default function HuntIndexScreen() {
   const [sort, setSort] = useState<Sort>("score");
   const [agency, setAgency] = useState<AgencyFilter>("all");
   const [zone, setZone] = useState<ZoneFilter>("all");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(params.open && REFUGES.some((r) => r.id === params.open) ? params.open : null);
   const [hunts, setHunts] = useState<HuntLog[]>([]);
   const [storedSpots, setStoredSpots] = useState<Spot[]>([]);
   const [privacyHidden, setPrivacyHidden] = useState(true);
   const scrollRef = useRef<ScrollView>(null);
   const scrollY = useRef(0);
   const searchY = useRef(0);
+
+  useEffect(() => {
+    if (params.open && REFUGES.some((r) => r.id === params.open)) setOpenId(params.open);
+  }, [params.open]);
 
   useEffect(() => {
     readJSON<boolean>(KEYS.privacyDismissed, false).then((d) => setPrivacyHidden(d));
@@ -174,16 +181,15 @@ export default function HuntIndexScreen() {
   return (
     <Screen scrollRef={scrollRef} onScroll={(e) => (scrollY.current = e.nativeEvent.contentOffset.y)}>
       <Header
-        eyebrow={`NorCalHunt Index · ${today.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}`}
-        title="Hunt Index"
+        eyebrow={`Hunt Index · ${today.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}`}
+        title="Refuges"
+        onBack={() => goBack("/")}
         right={
           <Pressable onPress={refresh} style={styles.refresh} accessibilityLabel="Refresh live weather" hitSlop={8}>
             {loading ? <ActivityIndicator color={colors.accent} /> : <Ionicons name="refresh" size={22} color={colors.accent} />}
           </Pressable>
         }
       />
-
-      <TypeStrip hunts={hunts} />
 
       {!privacyHidden ? (
         <View style={styles.privacy} accessibilityRole="summary">
@@ -407,7 +413,7 @@ function ScoreBlock({ index, big }: { index: IndexResult; big?: boolean }) {
   return (
     <View style={styles.scoreBlock}>
       <Text style={[styles.score, big && { fontSize: 52 }, { color: c }]}>{index.total}</Text>
-      <Text style={styles.scoreOf}>/100</Text>
+      <Text style={styles.scoreOf}>/ 100</Text>
       <View style={[styles.badge, { borderColor: c }]}>
         <Text style={[styles.badgeText, { color: c }]}>{index.rating}</Text>
       </View>
@@ -676,10 +682,10 @@ const signed = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   link: { color: colors.accent, textDecorationLine: "underline" },
-  refresh: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, width: 46, height: 46, alignItems: "center", justifyContent: "center" },
+  refresh: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, width: 48, height: 48, alignItems: "center", justifyContent: "center" },
   liveRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: -8, marginBottom: spacing.md },
   liveDot: { width: 8, height: 8, borderRadius: 4 },
-  topPick: { borderColor: colors.accentDeep, backgroundColor: colors.accentSoft },
+  topPick: { borderColor: colors.accentSoft, backgroundColor: colors.accentSoft },
   topRow: { flexDirection: "row", gap: spacing.md, alignItems: "center", marginTop: 4 },
   filters: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
   search: {
@@ -711,30 +717,30 @@ const styles = StyleSheet.create({
   blindTag: { flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 2 },
   blindTagText: { color: colors.inkMuted, fontSize: 12 },
   nearRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.md, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.hairline },
-  nearScore: { fontFamily: fonts.heading, fontSize: 22, fontVariant: ["tabular-nums"] },
+  nearScore: { ...font.bold, fontSize: 22, fontVariant: ["tabular-nums"] },
   cardHead: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   cardBody: { flexDirection: "row", gap: spacing.lg, marginTop: spacing.md, alignItems: "center" },
   scoreBlock: { alignItems: "center", minWidth: 78 },
-  score: { fontFamily: fonts.heading, fontSize: 40, lineHeight: 44, fontVariant: ["tabular-nums"] },
-  scoreOf: { color: colors.inkFaint, fontSize: 11, marginTop: -4 },
+  score: { ...font.bold, fontSize: 40, lineHeight: 44, fontVariant: ["tabular-nums"] },
+  scoreOf: { color: colors.tan, fontSize: 13, marginTop: -2, ...font.semibold },
   badge: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, marginTop: 4 },
-  badgeText: { fontFamily: fonts.headingSemi, fontSize: 12, letterSpacing: 0.8, textTransform: "uppercase" },
+  badgeText: { ...font.semibold, fontSize: 12, letterSpacing: 0.2 },
   metrics: { flex: 1, gap: 5 },
   metric: { flexDirection: "row", alignItems: "center", gap: 6 },
-  metricLabel: { color: colors.inkFaint, fontSize: 10, letterSpacing: 1, textTransform: "uppercase", width: 40 },
+  metricLabel: { color: colors.inkFaint, fontSize: 12, width: 46 },
   metricValue: { color: colors.ink, fontSize: 13, fontVariant: ["tabular-nums"], flex: 1 },
   miniBars: { flexDirection: "row", gap: 4, marginTop: spacing.md },
   miniBar: { flex: 1, flexDirection: "row" },
   footnote: { marginTop: spacing.md },
   seasonLine: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 4 },
   seasonDot: { width: 8, height: 8, borderRadius: 4 },
-  seasonGame: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 16, width: 56 },
+  seasonGame: { color: colors.ink, ...font.semibold, fontSize: 16, width: 56 },
   seasonText: { flex: 1, fontSize: 15 },
   detailHead: { flexDirection: "row", gap: spacing.lg, alignItems: "center", marginBottom: spacing.md },
-  callCard: { backgroundColor: colors.accentSoft, borderColor: colors.accentDeep },
+  callCard: { backgroundColor: colors.accentSoft, borderColor: colors.accentSoft },
   subRow: { marginBottom: spacing.md },
   subHead: { flexDirection: "row", justifyContent: "space-between", marginBottom: 4 },
-  subLabel: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 16 },
+  subLabel: { color: colors.ink, ...font.semibold, fontSize: 16 },
   subScore: { ...type.numeral, fontSize: 18, color: colors.accent },
   subMax: { color: colors.inkFaint, fontSize: 13 },
   windRow: { flexDirection: "row", alignItems: "center", gap: spacing.lg },

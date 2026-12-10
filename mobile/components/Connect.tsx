@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Chip, Header } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cardinal } from "@/lib/geo";
@@ -12,7 +12,7 @@ import { VISIBILITIES, Visibility, VISIBILITY_LABEL } from "@/lib/profile";
 import { CONNECT_OFF_LINE, CONNECT_OFF_SUB, CONNECT_SIGN_IN, connectState, ConnectState, HunterProfile, hunterName } from "@/lib/social";
 import { typesLabel } from "@/lib/userTypes";
 
-// Shared bits for the Connect screens (Field Desk → Connect, and the stack
+// Shared bits for the Connect screens (Friends tab, and the stack
 // screens under app/): the coming-soon state, hunter rows, a redacted hunt
 // card, the visibility picker.
 
@@ -23,18 +23,8 @@ export function useConnectState(): { state: ConnectState; userId: string | null;
 
 /** Header for a pushed Connect screen, with a back button. */
 export function BackHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
-  const back = () => (router.canGoBack() ? router.back() : router.replace("/intel"));
-  return (
-    <Header
-      eyebrow={eyebrow}
-      title={title}
-      right={
-        <Pressable onPress={back} style={styles.back} accessibilityLabel="Back" hitSlop={8}>
-          <Ionicons name="arrow-back" size={22} color={colors.accent} />
-        </Pressable>
-      }
-    />
-  );
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/friends"));
+  return <Header eyebrow={eyebrow} title={title} onBack={back} />;
 }
 
 /** The no-server / signed-out state. Never fakes other hunters. */
@@ -139,7 +129,7 @@ export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfil
       ) : (
         <View style={styles.redacted}>
           <Ionicons name="eye-off-outline" size={12} color={colors.inkFaint} />
-          <Text style={[type.caption, { fontSize: 11 }]}>Spot, blind and notes stay in their groups.</Text>
+          <Text style={[type.caption, { fontSize: 13 }]}>Spot, blind and notes stay in their groups.</Text>
         </View>
       )}
       <VisibilityBadge v={v.visibility} />
@@ -183,21 +173,20 @@ export function VisibilityPicker({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  back: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, width: 46, height: 46, alignItems: "center", justifyContent: "center" },
-  off: { borderColor: colors.accentDeep, backgroundColor: colors.accentSoft },
+  off: { borderColor: colors.accentSoft, backgroundColor: colors.accentSoft },
   offHead: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginBottom: spacing.xs },
   errRow: { flexDirection: "row", alignItems: "center", gap: 6, marginVertical: spacing.sm },
   hunterRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm },
-  avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.bgSunken, borderWidth: 1, borderColor: colors.borderStrong, alignItems: "center", justifyContent: "center" },
-  avatarText: { color: colors.accent, fontFamily: fonts.heading, fontSize: 18 },
+  avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.bgSunken, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
+  avatarText: { color: colors.accent, ...font.bold, fontSize: 18 },
   huntCard: { gap: 4 },
   huntHead: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  huntDate: { color: colors.accent, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase" },
+  huntDate: { color: colors.accent, fontSize: 13, letterSpacing: 0.2 },
   birds: { alignItems: "center", minWidth: 48 },
   birdsNum: { ...type.numeral, fontSize: 28, color: colors.accent },
-  birdsLabel: { ...type.caption, fontSize: 10, textTransform: "uppercase", letterSpacing: 1 },
+  birdsLabel: { ...type.caption, fontSize: 12, letterSpacing: 0.2 },
   redacted: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
   badge: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", marginTop: 4, borderWidth: 1, borderColor: colors.border, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
-  badgeText: { color: colors.inkMuted, fontSize: 11, fontFamily: fonts.headingSemi, letterSpacing: 0.5 },
+  badgeText: { color: colors.inkMuted, fontSize: 13, ...font.semibold, letterSpacing: 0.2 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
 });

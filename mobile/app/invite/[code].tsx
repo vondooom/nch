@@ -78,7 +78,7 @@ export default function AcceptInviteScreen() {
     setJoined(ROLE_LABEL[role] ?? role);
   }
 
-  const done = () => router.replace("/intel");
+  const done = () => router.replace("/friends");
 
   return (
     <Screen>
@@ -144,7 +144,7 @@ export default function AcceptInviteScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  label: { color: colors.inkFaint, fontSize: 11, letterSpacing: 1, textTransform: "uppercase" },
+  label: { color: colors.inkFaint, fontSize: 13, letterSpacing: 0.2 },
   code: { color: colors.accent, fontFamily: fonts.mono, fontSize: 22, letterSpacing: 3, marginTop: 2 },
   ok: { borderColor: colors.good, backgroundColor: colors.goodSoft },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.sm },

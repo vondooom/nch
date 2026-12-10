@@ -394,7 +394,7 @@ export const inviteLink = (code: string) => `${INVITE_PREFIX}${code}`;
 
 export function inviteShareText(groupName: string, role: GroupRole, code: string, expiresAt: string): string {
   const until = new Date(expiresAt).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  return `Join ${groupName} on NorCalHunt as ${role}: ${inviteLink(code)}\nLink not opening? NorCalHunt → Field Desk → Connect → Have a code, and type ${code}. Good till ${until}.`;
+  return `Join ${groupName} on NorCalHunt as ${role}: ${inviteLink(code)}\nLink not opening? NorCalHunt → Friends → Have an invite code, and type ${code}. Good till ${until}.`;
 }
 
 export type GroupInvite = {

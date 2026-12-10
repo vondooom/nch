@@ -2,7 +2,7 @@ import { ReactNode, useCallback, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
 import { Card } from "@/components/ui";
 import { HeatBadge } from "@/components/GroupSections";
 import { HowIHuntOnboarding } from "@/components/HowIHunt";
@@ -204,7 +204,7 @@ export function TypeStrip({ hunts }: { hunts: HuntLog[] }) {
             <>
               <Link label="Draws" icon="ticket" onPress={() => go("draws")} />
               <Link label="Board & share" icon="trophy" onPress={() => go("board")} />
-              <Link label="Regs & shoot days" icon="book" onPress={() => router.navigate("/intel")} />
+              <Link label="Regs & shoot days" icon="book" onPress={() => router.navigate("/field-desk")} />
             </>
           }
         >
@@ -270,8 +270,8 @@ const styles = StyleSheet.create({
   card: { paddingVertical: spacing.md, gap: 3 },
   head: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 2 },
   links: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginTop: spacing.sm },
-  link: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong },
-  linkText: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 13, letterSpacing: 0.4 },
+  link: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
+  linkText: { color: colors.ink, ...font.semibold, fontSize: 13, letterSpacing: 0.2 },
   hotRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   hotItem: { flexDirection: "row", alignItems: "center", gap: 4 },
 });

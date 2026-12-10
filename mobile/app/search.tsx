@@ -41,7 +41,7 @@ export default function SearchScreen() {
 
   return (
     <Screen>
-      <BackHeader eyebrow="Connect" title="Find hunters" />
+      <BackHeader eyebrow="Friends" title="Find hunters" />
       {state !== "ready" ? (
         <ConnectGate state={state} />
       ) : (
