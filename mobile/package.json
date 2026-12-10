@@ -10,6 +10,7 @@
     "web:export": "expo export --platform web --clear",
     "typecheck": "tsc --noEmit",
     "check:social": "node scripts/check-social.cjs",
+    "check:trips": "node scripts/check-trips.cjs",
     "data:dispatches": "node scripts/build-dispatches.mjs"
   },
   "dependencies": {
