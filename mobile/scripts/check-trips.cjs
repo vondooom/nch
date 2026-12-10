@@ -609,6 +609,34 @@ const noLeak = (v, secrets) => {
     for (const f of [...src.matchAll(/rpc\("([a-z_]+)"/g)].map((m) => m[1])) assert.ok(code.includes(`function public.${f}(`), `rpc ${f} not in the migration`);
   });
 
+  console.log("Trip screens + deep link (static)");
+  const appDir = path.join(root, "app");
+  const readApp = (f) => fs.readFileSync(path.join(appDir, f), "utf8");
+  await check("norcalhunt://trip/<code> has a route (app/trip/[code].tsx) registered in the root stack", () => {
+    assert.ok(fs.existsSync(path.join(appDir, "trip", "[code].tsx")));
+    assert.match(readApp("_layout.tsx"), /name="trip\/\[code\]"/);
+    for (const r of ["trips/index", "trips/new", "trips/[id]"]) assert.ok(readApp("_layout.tsx").includes(`name="${r}"`), `${r} not in the stack`);
+    const json = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8"));
+    assert.equal(json.expo.scheme, "norcalhunt");
+  });
+  await check("invite preview screen only reads the preview — no meet point, pins, notes, checklist or names", () => {
+    const src = readApp("trip/[code].tsx");
+    assert.match(src, /previewTripCode\(/);
+    assert.match(src, /joinTripByCode\(/);
+    for (const banned of ["meetPoint", ".pins", ".notes", ".items", ".updates", ".members", "getTrip("]) assert.ok(!src.includes(banned), `preview screen touches ${banned}`);
+  });
+  await check("trip detail renders only what viewTripAs() grants a member", () => {
+    const src = readApp("trips/[id].tsx");
+    assert.match(src, /viewTripAs\(trip, \{ userId: me \}\)/);
+    assert.match(src, /view\.access !== "member"/);
+  });
+  await check("share text carries the link, never the meet point or notes", () => {
+    const t = core.createTrip({ type: "hunt", name: "Opener", startAt: "2026-12-12T13:00:00Z", meetPoint: { label: "Gate 4 lot", lat: 39.4, lng: -122.1 }, notes: "secret hole" }, { userId: "u1", name: "Al" }).trip;
+    const txt = core.tripShareText(t);
+    assert.ok(txt.includes(core.tripLink(t.code)));
+    for (const banned of ["Gate 4", "39.4", "-122.1", "secret"]) assert.ok(!txt.includes(banned), `share text leaks ${banned}`);
+  });
+
   console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
   process.exit(failures ? 1 : 0);
 })();
