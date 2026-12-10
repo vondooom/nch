@@ -103,7 +103,7 @@ export default function HomeScreen() {
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12);
   const shoot = hero ? shootWindow(tomorrow, hero.refuge.coords.lat, hero.refuge.coords.lon) : null;
 
-  const logHunt = () => router.navigate({ pathname: "/tracker", params: { tab: "log", at: String(Date.now()) } });
+  const logHunt = () => router.navigate({ pathname: "/tracker", params: { tab: "log", activity: "hunt", at: String(Date.now()) } });
   const openRefuge = (id: string) => router.push({ pathname: "/refuges", params: { open: id } });
 
   return (
