@@ -46,7 +46,7 @@ export function ConnectSection() {
       <SectionLabel>Friends</SectionLabel>
       {!ready ? <ConnectGate state={state} /> : null}
       <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="newspaper-outline" title="Friends feed" subtitle={off("Recent hunts you're allowed to see")} onPress={() => router.push("/feed")} muted={!ready} />
+        <ListRow icon="newspaper-outline" title="Friends feed" subtitle={off("Friends' hunts, fishing and camps you're allowed to see")} onPress={() => router.push("/feed")} muted={!ready} />
         <ListRow icon="search" title="Find hunters" subtitle={off("By name or @handle")} onPress={() => router.push("/search")} muted={!ready} />
         <ListRow
           icon="people-outline"

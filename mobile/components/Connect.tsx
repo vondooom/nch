@@ -3,10 +3,10 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { colors, font, radius, spacing, type } from "@/constants/theme";
-import { Button, Card, Chip, Header } from "@/components/ui";
+import { Button, Card, Chip, Header, StatTile } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cardinal } from "@/lib/geo";
-import { FIELD_CONDITIONS, WATER_CONDITIONS } from "@/lib/huntLog";
+import { Activity, ACTIVITIES, ACTIVITY_BY_ID, ActivityMix, FIELD_CONDITIONS, FISH_METHODS, fishSummary, WATER_CONDITIONS } from "@/lib/huntLog";
 import { HuntView } from "@/lib/privacy";
 import { VISIBILITIES, Visibility, VISIBILITY_LABEL } from "@/lib/profile";
 import { CONNECT_OFF_LINE, CONNECT_OFF_SUB, CONNECT_SIGN_IN, connectState, ConnectState, HunterProfile, hunterName } from "@/lib/social";
@@ -90,6 +90,34 @@ export function HunterRow({ p, right, onPress }: { p: HunterProfile; right?: Rea
 const WATER = Object.fromEntries(WATER_CONDITIONS.map((w) => [w.id, w.label]));
 const FIELD = Object.fromEntries(FIELD_CONDITIONS.map((f) => [f.id, f.label]));
 
+/** Hunt / Fish / Camp badge for an entry. */
+export function ActivityBadge({ a }: { a: Activity }) {
+  const x = ACTIVITY_BY_ID[a];
+  return (
+    <View style={[styles.actBadge, a === "fish" && { backgroundColor: colors.water }, a === "camp" && { backgroundColor: colors.wheatSoft }]}>
+      <Ionicons name={x.icon} size={13} color={colors.primaryDark} />
+      <Text style={styles.actBadgeText}>{x.label}</Text>
+    </View>
+  );
+}
+
+/** Three tiles: how many hunts, fishing trips and camps. Pass real counts only. */
+export function ActivityMixTiles({ mix, sub }: { mix: ActivityMix; sub?: Partial<Record<Activity, string>> }) {
+  return (
+    <View style={styles.mixRow}>
+      {ACTIVITIES.map((a) => (
+        <StatTile key={a.id} icon={a.icon} label={a.id === "hunt" ? "Hunts" : a.id === "fish" ? "Fishing" : "Camps"} value={String(mix[a.id])} sub={sub?.[a.id]} />
+      ))}
+    </View>
+  );
+}
+
+const REDACTED_LINE: Record<Activity, string> = {
+  hunt: "Spot, blind and notes stay in their groups.",
+  fish: "The spot and notes stay in their groups.",
+  camp: "Campground, site and notes stay in their groups.",
+};
+
 /** One entry as the viewer is allowed to see it. No detail → no spot, no names, no notes. */
 export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfile }) {
   const weather = [v.sky, v.windMph ? `${Math.round(v.windMph)} mph ${cardinal(v.windDir)}` : "", v.tempF ? `${Math.round(v.tempF)}°F` : ""]
@@ -99,23 +127,32 @@ export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfil
     .filter(Boolean)
     .join(" · ");
   const d = v.detail;
+  // Older servers / payloads may not carry the Build 8 fields.
+  const a: Activity = v.activity ?? "hunt";
+  const tally = a === "fish" ? { n: v.fishCount ?? 0, unit: "fish" } : a === "camp" ? { n: v.nights ?? 0, unit: v.nights === 1 ? "night" : "nights" } : { n: v.birds, unit: "birds" };
+  const catchLine =
+    a === "fish" ? [fishSummary(v.fish), FISH_METHODS.find((m) => m.id === v.fishMethod)?.label].filter(Boolean).join(" · ") : "";
   return (
     <Card style={styles.huntCard}>
       {author ? <HunterRow p={author} /> : null}
       <View style={styles.huntHead}>
         <View style={styles.flex}>
-          <Text style={styles.huntDate}>{v.date}</Text>
+          <View style={styles.dateRow}>
+            <ActivityBadge a={a} />
+            <Text style={styles.huntDate}>{v.date}</Text>
+          </View>
           <Text style={type.h3} numberOfLines={1}>
             {d ? `${d.locationName}${d.blind ? ` · ${d.blind}` : ""}` : v.area}
           </Text>
         </View>
         <View style={styles.birds}>
-          <Text style={styles.birdsNum}>{v.birds}</Text>
-          <Text style={styles.birdsLabel}>birds</Text>
+          <Text style={styles.birdsNum}>{tally.n}</Text>
+          <Text style={styles.birdsLabel}>{tally.unit}</Text>
         </View>
       </View>
+      {catchLine ? <Text style={[type.body, { fontSize: 15 }]}>{catchLine}</Text> : null}
       <Text style={type.caption}>
-        {v.partySize} hunter{v.partySize === 1 ? "" : "s"}
+        {v.partySize} {a === "hunt" ? `hunter${v.partySize === 1 ? "" : "s"}` : v.partySize === 1 ? "person" : "people"}
         {weather ? ` · ${weather}` : ""}
         {conditions ? ` · ${conditions}` : ""}
         {v.bandCount ? ` · ${v.bandCount} band${v.bandCount === 1 ? "" : "s"}` : ""}
@@ -129,7 +166,7 @@ export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfil
       ) : (
         <View style={styles.redacted}>
           <Ionicons name="eye-off-outline" size={12} color={colors.inkFaint} />
-          <Text style={[type.caption, { fontSize: 13 }]}>Spot, blind and notes stay in their groups.</Text>
+          <Text style={[type.caption, { fontSize: 13 }]}>{REDACTED_LINE[a]}</Text>
         </View>
       )}
       <VisibilityBadge v={v.visibility} />
@@ -182,6 +219,10 @@ const styles = StyleSheet.create({
   huntCard: { gap: 4 },
   huntHead: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   huntDate: { color: colors.accent, fontSize: 13, letterSpacing: 0.2 },
+  dateRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginBottom: 2 },
+  actBadge: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: colors.primarySoft, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
+  actBadgeText: { color: colors.primaryDark, fontSize: 12, ...font.semibold },
+  mixRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md },
   birds: { alignItems: "center", minWidth: 48 },
   birdsNum: { ...type.numeral, fontSize: 28, color: colors.accent },
   birdsLabel: { ...type.caption, fontSize: 12, letterSpacing: 0.2 },

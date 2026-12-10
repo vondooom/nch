@@ -5,7 +5,7 @@ import { colors, spacing, type } from "@/constants/theme";
 import { Avatar, BigButton, Button, Card, IconBadge, ListRow, Screen, ScreenHeader, SectionLabel } from "@/components/ui";
 import { ConnectSection } from "@/components/ConnectSection";
 import { useAuth } from "@/lib/auth";
-import { HuntLog, isSeedHunt, loadHunts, total } from "@/lib/huntLog";
+import { activityMix, HuntLog, isSeedHunt, loadLogs, onlyHunts, total } from "@/lib/huntLog";
 import { useMyProfile, VISIBILITY_LABEL } from "@/lib/profile";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { typesLabel, useUserTypes } from "@/lib/userTypes";
@@ -26,7 +26,7 @@ export default function FriendsScreen() {
   useFocusEffect(
     useCallback(() => {
       let live = true;
-      loadHunts().then((h) => live && setHunts(h.filter((x) => !isSeedHunt(x))));
+      loadLogs().then((h) => live && setHunts(h.filter((x) => !isSeedHunt(x))));
       return () => {
         live = false;
       };
@@ -34,7 +34,8 @@ export default function FriendsScreen() {
   );
 
   const display = profile.displayName.trim() || (profile.handle ? `@${profile.handle}` : "You");
-  const birds = hunts.reduce((a, h) => a + total(h.counts), 0);
+  const mix = activityMix(hunts);
+  const birds = onlyHunts(hunts).reduce((a, h) => a + total(h.counts), 0);
 
   return (
     <Screen>
@@ -58,10 +59,13 @@ export default function FriendsScreen() {
         </View>
         <View style={styles.statLine}>
           <Text style={styles.statText}>
-            <Text style={styles.statNum}>{hunts.length}</Text> hunt{hunts.length === 1 ? "" : "s"} logged
+            <Text style={styles.statNum}>{mix.hunt}</Text> hunt{mix.hunt === 1 ? "" : "s"} · {birds} birds
           </Text>
           <Text style={styles.statText}>
-            <Text style={styles.statNum}>{birds}</Text> birds
+            <Text style={styles.statNum}>{mix.fish}</Text> fishing
+          </Text>
+          <Text style={styles.statText}>
+            <Text style={styles.statNum}>{mix.camp}</Text> camp{mix.camp === 1 ? "" : "s"}
           </Text>
         </View>
         {types.length ? <Text style={[type.caption, { marginTop: spacing.xs }]}>{typesLabel(types)}</Text> : null}
@@ -112,7 +116,7 @@ export default function FriendsScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   profileRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  statLine: { flexDirection: "row", gap: spacing.xl, marginTop: spacing.md, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  statLine: { flexDirection: "row", flexWrap: "wrap", columnGap: spacing.lg, rowGap: spacing.xs, marginTop: spacing.md, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   statText: { ...type.body, color: colors.inkMuted },
   statNum: { ...type.numeral, fontSize: 18, color: colors.inkStrong },
   edit: { ...type.label, color: colors.primary, marginTop: spacing.md },

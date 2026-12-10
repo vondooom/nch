@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { colors, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Chip, Screen, SectionLabel } from "@/components/ui";
-import { BackHeader, ConnectGate, ErrorLine, HuntViewCard, useConnectState, VisibilityPicker } from "@/components/Connect";
+import { ActivityMixTiles, BackHeader, ConnectGate, ErrorLine, HuntViewCard, useConnectState, VisibilityPicker } from "@/components/Connect";
 import { TypePicker } from "@/components/HowIHunt";
 import { useGroupStore } from "@/lib/groupStore";
-import { HuntLog, isSeedHunt, loadHunts } from "@/lib/huntLog";
+import { activityMix, campStats, fishStats, HuntLog, isSeedHunt, loadLogs, onlyHunts, total } from "@/lib/huntLog";
 import { PreviewAs, previewContext, viewHunt } from "@/lib/privacy";
 import {
   cleanHandle,
@@ -50,7 +50,7 @@ export default function ProfileScreen() {
   useEffect(() => setPick(types), [types.join(",")]);
 
   useEffect(() => {
-    void loadHunts().then(setHunts);
+    void loadLogs().then(setHunts);
   }, []);
 
   // New phone, same account: fill an empty form from the server copy.
@@ -102,6 +102,13 @@ export default function ProfileScreen() {
   // "How others see your log", run through the same helper the server views use.
   const real = hunts.filter((h) => !isSeedHunt(h));
   const sample = real.length === 0;
+  // Real entries only — sample hunts never count toward your numbers.
+  const mix = activityMix(real);
+  const mixSub = {
+    hunt: `${onlyHunts(real).reduce((a, h) => a + total(h.counts), 0)} birds`,
+    fish: `${fishStats(real).fish} fish`,
+    camp: `${campStats(real).nights} nights`,
+  };
   const preview = useMemo(() => {
     const ctx = previewContext(previewAs);
     const list = (sample ? hunts : real).slice(0, 30);
@@ -117,6 +124,10 @@ export default function ProfileScreen() {
     <Screen>
       <BackHeader eyebrow="Friends" title="My profile" />
       {state !== "ready" ? <ConnectGate state={state} /> : null}
+
+      <SectionLabel>My activity</SectionLabel>
+      <ActivityMixTiles mix={mix} sub={mixSub} />
+      {real.length === 0 ? <Text style={[type.caption, { marginTop: -spacing.sm, marginBottom: spacing.sm }]}>Log a hunt, a fishing trip or a camp and it counts here.</Text> : null}
 
       <Card>
         <Text style={styles.label}>Handle</Text>
@@ -164,7 +175,8 @@ export default function ProfileScreen() {
       <Card>
         <VisibilityPicker value={privacy} onChange={(v) => v && setPrivacy(v)} />
         <Text style={[type.caption, { marginTop: spacing.sm }]}>
-          Default for every hunt. Change any single hunt when you log it. GPS, blind names and notes never leave your groups — friends and the public get the area and the birds.
+          Default for every hunt, fishing trip and camp. Change any single entry when you log it. GPS, blind names, fishing spots, campsites and notes never leave your
+          groups — friends and the public get the county or refuge and the count.
           Clients and guests never see group results.
         </Text>
       </Card>
@@ -182,7 +194,7 @@ export default function ProfileScreen() {
         />
       ) : null}
 
-      <SectionLabel>How others see your log</SectionLabel>
+      <SectionLabel>Recent posts · as others see them</SectionLabel>
       <View style={styles.wrap}>
         <Chip label="Group-mate" active={previewAs === "group"} onPress={() => setPreviewAs("group")} />
         <Chip label="Friend" active={previewAs === "friend"} onPress={() => setPreviewAs("friend")} />
@@ -190,8 +202,8 @@ export default function ProfileScreen() {
       </View>
       <Text style={[type.caption, { marginBottom: spacing.sm }]}>
         {preview.total === 0
-          ? "Log a hunt to preview."
-          : `${preview.visible} of ${preview.total}${sample ? " sample" : ""} hunts visible${preview.visible > preview.shown.length ? ` · showing ${preview.shown.length}` : ""}. Preview only — uses this phone's settings.`}
+          ? "Log something to preview."
+          : `${preview.visible} of ${preview.total}${sample ? " sample" : ""} entries visible${preview.visible > preview.shown.length ? ` · showing ${preview.shown.length}` : ""}. Preview only — uses this phone's settings.`}
       </Text>
       {preview.shown.map((v) => (
         <HuntViewCard key={v.id} v={v} />

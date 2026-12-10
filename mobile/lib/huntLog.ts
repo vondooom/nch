@@ -206,7 +206,7 @@ export function cleanFish(list: unknown): FishCatch[] | undefined {
 }
 
 /** "3 Striped Bass · 1 Sturgeon (52 in)" */
-export function fishSummary(fish: FishCatch[] | undefined): string {
+export function fishSummary(fish: Omit<FishCatch, "id">[] | undefined): string {
   return (fish ?? [])
     .filter((f) => f.count > 0 || f.lengthIn || f.weightLb)
     .map((f) => {

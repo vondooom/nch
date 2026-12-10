@@ -3,7 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { colors, spacing, type } from "@/constants/theme";
 import { Button, Card, Screen, SectionLabel, Stat } from "@/components/ui";
-import { BackHeader, ConnectGate, ErrorLine, HuntViewCard, Loading, useConnectState } from "@/components/Connect";
+import { ActivityMixTiles, BackHeader, ConnectGate, ErrorLine, HuntViewCard, Loading, useConnectState } from "@/components/Connect";
+import { activityMix } from "@/lib/huntLog";
 import { confirm } from "@/lib/confirm";
 import { FeedItem, getHunter, HunterCard, hunterLog, hunterName, requestFollow, respondToFollow, unfollow, unfriend } from "@/lib/social";
 import { typesLabel } from "@/lib/userTypes";
@@ -111,11 +112,17 @@ export default function HunterScreen() {
 
           {!card.isMe ? (
             <>
-              <SectionLabel>Their log</SectionLabel>
+              {log?.length ? (
+                <>
+                  <SectionLabel>What you can see</SectionLabel>
+                  <ActivityMixTiles mix={activityMix(log.map((it) => ({ activity: it.view.activity })))} />
+                </>
+              ) : null}
+              <SectionLabel>Recent posts</SectionLabel>
               <Text style={[type.caption, { marginBottom: spacing.sm }]}>
                 {sharedGroups
                   ? "You share a group, so you see spots and notes on what they share with groups."
-                  : "Area and birds only — spots, blinds and notes stay in their groups."}
+                  : "Area and counts only — spots, blinds, campsites and notes stay in their groups."}
               </Text>
               {!log ? <Loading /> : log.length ? log.map((it) => <HuntViewCard key={it.view.id} v={it.view} />) : <Text style={type.caption}>Nothing you can see yet.</Text>}
             </>
