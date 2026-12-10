@@ -33,6 +33,10 @@ export default function RootLayout() {
             <Stack.Screen name="field-desk" />
             <Stack.Screen name="refuges" />
             <Stack.Screen name="trips/index" />
+            <Stack.Screen name="trips/new" />
+            <Stack.Screen name="trips/[id]" />
+            {/* norcalhunt://trip/<code> → trip/[code]: invite preview + Join. */}
+            <Stack.Screen name="trip/[code]" />
             {/* Build 7 · Connect. norcalhunt://invite/<code> → invite/[code] via expo-router. */}
             <Stack.Screen name="profile" />
             <Stack.Screen name="search" />

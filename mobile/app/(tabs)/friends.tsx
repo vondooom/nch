@@ -4,10 +4,12 @@ import { router, useFocusEffect } from "expo-router";
 import { colors, spacing, type } from "@/constants/theme";
 import { Avatar, BigButton, Button, Card, IconBadge, ListRow, Screen, ScreenHeader, SectionLabel } from "@/components/ui";
 import { ConnectSection } from "@/components/ConnectSection";
+import { TripCard } from "@/components/TripParts";
 import { useAuth } from "@/lib/auth";
 import { activityMix, HuntLog, isSeedHunt, loadLogs, onlyHunts, total } from "@/lib/huntLog";
 import { useMyProfile, VISIBILITY_LABEL } from "@/lib/profile";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { splitTrips, useTrips } from "@/lib/trips";
 import { typesLabel, useUserTypes } from "@/lib/userTypes";
 
 // Friends tab: you, your people, trips, and the group tools (leases, clubs,
@@ -22,6 +24,10 @@ export default function FriendsScreen() {
   const { session, user } = useAuth();
   const { types } = useUserTypes();
   const [hunts, setHunts] = useState<HuntLog[]>([]);
+  const { trips: allTrips, me: tripsMe } = useTrips();
+  const { upcoming } = splitTrips(allTrips);
+  const upcomingCount = upcoming.length;
+  const nextTrips = upcoming.slice(0, 2);
 
   useFocusEffect(
     useCallback(() => {
@@ -72,17 +78,29 @@ export default function FriendsScreen() {
         <Text style={styles.edit}>Edit profile & privacy</Text>
       </Card>
 
-      <SectionLabel>Trips</SectionLabel>
-      <Card>
-        <View style={styles.tripHead}>
-          <IconBadge name="compass-outline" size={48} tone="tan" />
-          <View style={styles.flex}>
-            <Text style={type.h3}>Plan a trip together</Text>
-            <Text style={[type.body, { color: colors.inkMuted }]}>Hunt, fish or camp — who&apos;s going, who brings what.</Text>
+      <SectionLabel right={nextTrips.length ? <Button label="All trips" variant="ghost" onPress={() => router.push("/trips")} /> : undefined}>Trips</SectionLabel>
+      {nextTrips.length ? (
+        <>
+          {nextTrips.map((t) => (
+            <TripCard key={t.id} trip={t} me={tripsMe} onPress={() => router.push({ pathname: "/trips/[id]", params: { id: t.id } })} />
+          ))}
+          <BigButton label="Plan a trip" icon="add" variant="secondary" onPress={() => router.push("/trips/new")} style={{ marginTop: 0 }} />
+        </>
+      ) : (
+        <Card>
+          <View style={styles.tripHead}>
+            <IconBadge name="compass-outline" size={48} tone="tan" />
+            <View style={styles.flex}>
+              <Text style={type.h3}>Plan a trip together</Text>
+              <Text style={[type.body, { color: colors.inkMuted }]}>Hunt, fish or camp — who&apos;s going, who brings what.</Text>
+            </View>
           </View>
-        </View>
-        <BigButton label="Open Trips" icon="arrow-forward" variant="secondary" onPress={() => router.push("/trips")} style={{ marginBottom: 0 }} />
-      </Card>
+          <BigButton label="Plan a trip" icon="add" onPress={() => router.push("/trips/new")} style={{ marginBottom: 0 }} />
+          {upcomingCount === 0 && allTrips.length ? (
+            <Button label="See past trips" variant="ghost" onPress={() => router.push("/trips")} style={{ marginTop: spacing.sm }} />
+          ) : null}
+        </Card>
+      )}
 
       <ConnectSection />
 
