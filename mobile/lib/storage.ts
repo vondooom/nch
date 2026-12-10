@@ -22,6 +22,8 @@ export const KEYS = {
   clubDraws: "nch.clubDraws.v1",
   guestDays: "nch.guestDays.v1",
   profile: "nch.profile.v1",
+  /** Build 8: one-shot stamp of `activity: "hunt"` on every stored log. Set = done. */
+  logsActivityMigration: "nch.migrations.logActivity.v1",
 } as const;
 
 export async function readJSON<T>(key: string, fallback: T): Promise<T> {

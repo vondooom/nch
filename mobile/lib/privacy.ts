@@ -1,6 +1,21 @@
 import type { Blind } from "./blinds";
 import type { GroupRole, GroupType } from "./groups";
-import { Band, Counts, FieldCondition, HuntLog, LocationKind, total, WaterCondition } from "./huntLog";
+import {
+  Activity,
+  activityOf,
+  Band,
+  cleanFish,
+  Counts,
+  FieldCondition,
+  FishMethod,
+  fishCount,
+  HuntLog,
+  isFishMethod,
+  LocationKind,
+  nightsOf,
+  total,
+  WaterCondition,
+} from "./huntLog";
 import { canViewResults } from "./permissions";
 import { DEFAULT_VISIBILITY, effectiveVisibility, Visibility } from "./profile";
 import { REFUGE_BY_ID } from "./refuges";
@@ -31,6 +46,14 @@ import { REFUGE_BY_ID } from "./refuges";
 //      Only the owner and group-mates. Everyone else gets the coarse area
 //      ("Gray Lodge", "Colusa County · rice", "Club ground"), the birds, and
 //      the weather. Free-text fields go too: "parked at gate 3" lives in notes.
+//
+// Fish and camp entries (Build 8) follow exactly the same two rules. What a
+// non-detail viewer gets: the activity, the coarse area (refuge, or the county
+// the owner picked, or a generic "Fishing water" / "Campground"), the catch
+// (species, counts, sizes, method) or the number of nights, and the weather.
+// What they never get: the lake / river / campground name (locationName), the
+// CAMP SITE (kept in `blind`), notes, party names. A friend gets the coarse
+// area only, same as a hunt; group-mates and the owner see the site.
 //
 // Group logs are their own audience: a hunt logged into a group shows in that
 // group's log per the Build 6 role rules (lib/permissions.ts), whatever the
@@ -66,6 +89,13 @@ export type HuntView = {
   id: string;
   authorId: string;
   date: string;
+  activity: Activity;
+  /** Fish entries: species, count, sizes. Coarse — no place in it. */
+  fish: { species: string; count: number; lengthIn?: number; weightLb?: number }[];
+  fishCount: number;
+  fishMethod?: FishMethod;
+  /** Camp entries. */
+  nights: number;
   kind: LocationKind;
   /** Coarse area. Never coordinates, never a blind name. */
   area: string;
@@ -87,6 +117,7 @@ export type HuntView = {
 
 export type HuntDetail = {
   locationName: string;
+  /** Hunt: blind / pond. Camp: the site name. */
   blind: string;
   blindId?: string;
   groupId?: string;
@@ -152,11 +183,21 @@ const BLIND_GROUND: Record<string, string> = { rice: "rice", woodland: "timber",
  * Club and private ground drop to the county + ground type when this phone
  * knows them from the hunt's blind, else a generic label.
  */
-export function coarseArea(h: Pick<HuntLog, "locationKind" | "refugeId" | "coarseArea">, blind?: Pick<Blind, "county" | "type">): string {
+export function coarseArea(
+  h: Pick<HuntLog, "locationKind" | "refugeId" | "coarseArea"> & Partial<Pick<HuntLog, "activity" | "county">>,
+  blind?: Pick<Blind, "county" | "type">,
+): string {
   if (h.coarseArea?.trim()) return h.coarseArea.trim();
   if (h.locationKind === "refuge" || h.refugeId) {
     const r = h.refugeId ? REFUGE_BY_ID[h.refugeId] : undefined;
     return r ? r.short : "Public refuge";
+  }
+  // Fish / camp: the county the owner picked, never the lake, river or site.
+  const activity = activityOf(h);
+  if (activity !== "hunt") {
+    const county = countyLabel(h.county);
+    const what = activity === "fish" ? "fishing" : "camping";
+    return county ? `${county} · ${what}` : activity === "fish" ? "Fishing water" : "Campground";
   }
   const county = countyLabel(blind?.county);
   const ground = blind ? BLIND_GROUND[blind.type] ?? "" : "";
@@ -171,6 +212,12 @@ function baseView(h: HuntLog, authorId: string, visibility: Visibility, area: st
     id: h.id,
     authorId,
     date: h.date,
+    activity: activityOf(h),
+    // Only the coarse catch fields; anything else on a fish row is dropped.
+    fish: (cleanFish(h.fish) ?? []).map(({ species, count, lengthIn, weightLb }) => ({ species, count, lengthIn, weightLb })),
+    fishCount: fishCount({ fish: cleanFish(h.fish) }),
+    fishMethod: isFishMethod(h.fishMethod) ? h.fishMethod : undefined,
+    nights: activityOf(h) === "camp" ? nightsOf(h) : 0,
     kind: h.locationKind,
     area,
     visibility,

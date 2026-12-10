@@ -103,7 +103,13 @@ let noVisibilityColumn = false;
 const missingVisibility = (e: PostgrestError) => /visibility/.test(e.message) && (e.code === "PGRST204" || e.code === "42703" || /column/i.test(e.message));
 
 /**
- * Push real hunts (never the sample seed hunts) to the signed-in account.
+ * Push real logbook entries (never the sample seed hunts) to the signed-in account.
+ * Build 8: fish and camp entries ride in the same hunt_logs row — activity,
+ * catch, nights and county live in `payload` (jsonb), so no column is needed.
+ * The camp site sits in payload.blind and the water / campground in
+ * payload.locationName, which the server's nch_redact_hunt_payload() already
+ * strips for friends and the public. 20261209_trips.sql (not applied) only
+ * adds a generated `activity` column for server-side filtering.
  * Upserts on id, so an edited hunt updates its row instead of duplicating it.
  * team_code is the normalized key; the payload keeps the name as typed.
  * Returns the ids that made it up.

@@ -128,6 +128,109 @@ export function worstLevel(rows: LimitStatus[]): LimitLevel {
   return rows.reduce<LimitLevel>((w, r) => (order.indexOf(r.level) > order.indexOf(w) ? r.level : w), "ok");
 }
 
+// ── Activities (Build 8) ───────────────────────────────────────────────────
+//
+// One logbook, three kinds of entry. Everything shares the HuntLog shape (same
+// store key, same sync row, same privacy rules); fish and camp entries just
+// leave the bird counts empty and fill their own fields. Entries saved before
+// Build 8 have no `activity` and are hunts.
+
+export type Activity = "hunt" | "fish" | "camp";
+
+export const ACTIVITIES: { id: Activity; label: string; noun: string; icon: "locate-outline" | "fish-outline" | "bonfire-outline" }[] = [
+  { id: "hunt", label: "Hunt", noun: "hunt", icon: "locate-outline" },
+  { id: "fish", label: "Fish", noun: "fishing trip", icon: "fish-outline" },
+  { id: "camp", label: "Camp", noun: "camp", icon: "bonfire-outline" },
+];
+
+export const ACTIVITY_BY_ID = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a])) as Record<Activity, (typeof ACTIVITIES)[number]>;
+
+export const isActivity = (v: unknown): v is Activity => v === "hunt" || v === "fish" || v === "camp";
+
+/** Missing or unknown → "hunt" (every pre-Build 8 entry is a hunt). */
+export const activityOf = (h: Pick<HuntLog, "activity">): Activity => (isActivity(h.activity) ? h.activity : "hunt");
+
+export type FishMethod = "bait" | "lure" | "fly" | "trolling" | "other";
+
+export const FISH_METHODS: { id: FishMethod; label: string }[] = [
+  { id: "bait", label: "Bait" },
+  { id: "lure", label: "Lure" },
+  { id: "fly", label: "Fly" },
+  { id: "trolling", label: "Trolling" },
+  { id: "other", label: "Other" },
+];
+
+export const isFishMethod = (v: unknown): v is FishMethod => FISH_METHODS.some((m) => m.id === v);
+
+/** One species on a fishing entry. Length / weight are the biggest one, optional. */
+export type FishCatch = { id: string; species: string; count: number; lengthIn?: number; weightLb?: number };
+
+/** Common NorCal species for the quick-add chips. Anything else can be typed. */
+export const FISH_SPECIES = [
+  "Striped Bass",
+  "Chinook Salmon",
+  "Steelhead",
+  "Rainbow Trout",
+  "Brown Trout",
+  "Largemouth Bass",
+  "Smallmouth Bass",
+  "Sturgeon",
+  "Shad",
+  "Catfish",
+  "Crappie",
+  "Kokanee",
+];
+
+export const fishCount = (h: Pick<HuntLog, "fish">) => (h.fish ?? []).reduce((a, f) => a + (f.count || 0), 0);
+
+export const nightsOf = (h: Pick<HuntLog, "nights">) => Math.max(0, Math.round(Number(h.nights) || 0));
+
+const posNum = (v: unknown) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : undefined;
+};
+
+export function cleanFish(list: unknown): FishCatch[] | undefined {
+  if (!Array.isArray(list)) return undefined;
+  const out = list
+    .filter((f): f is FishCatch => !!f && typeof f === "object" && typeof (f as FishCatch).species === "string")
+    .map((f, i) => ({
+      id: typeof f.id === "string" && f.id ? f.id : `fish-${i}`,
+      species: f.species.trim().slice(0, 40),
+      count: Math.max(0, Math.round(Number(f.count) || 0)),
+      lengthIn: posNum(f.lengthIn),
+      weightLb: posNum(f.weightLb),
+    }))
+    .filter((f) => f.species);
+  return out.length ? out : undefined;
+}
+
+/** "3 Striped Bass · 1 Sturgeon (52 in)" */
+export function fishSummary(fish: FishCatch[] | undefined): string {
+  return (fish ?? [])
+    .filter((f) => f.count > 0 || f.lengthIn || f.weightLb)
+    .map((f) => {
+      const size = [f.lengthIn ? `${f.lengthIn} in` : "", f.weightLb ? `${f.weightLb} lb` : ""].filter(Boolean).join(", ");
+      return `${f.count} ${f.species}${size ? ` (${size})` : ""}`;
+    })
+    .join(" · ");
+}
+
+/** The headline number for an entry: birds, fish, or nights. */
+export function entryTally(h: HuntLog): { n: number; unit: string } {
+  const a = activityOf(h);
+  if (a === "fish") {
+    const n = fishCount(h);
+    return { n, unit: "fish" };
+  }
+  if (a === "camp") {
+    const n = nightsOf(h);
+    return { n, unit: n === 1 ? "night" : "nights" };
+  }
+  const n = total(h.counts);
+  return { n, unit: n === 1 ? "bird" : "birds" };
+}
+
 // ── Hunt log ───────────────────────────────────────────────────────────────
 
 export type LocationKind = "refuge" | "club" | "free";
@@ -186,6 +289,25 @@ export type HuntLog = {
    * place of the spot / blind name. Never coordinates.
    */
   coarseArea?: string;
+
+  // ── Build 8 · hunt / fish / camp ───────────────────────────────────────
+  /** Unset on pre-Build 8 entries = "hunt" (see activityOf). */
+  activity?: Activity;
+  /** Fish entries: what was caught. */
+  fish?: FishCatch[];
+  fishMethod?: FishMethod;
+  /** Camp entries: nights out. */
+  nights?: number;
+  /**
+   * Fish / camp: county the water or campground is in ("Plumas"). It's the
+   * coarse area outsiders see, like a refuge name for a hunt.
+   *
+   * Camp entries keep the SITE NAME in `blind` and the campground / lake in
+   * `locationName`. Both are precise-location fields that lib/privacy.ts and the
+   * live server's nch_redact_hunt_payload() already strip for anyone outside
+   * the owner's groups, so camp sites are protected with no schema change.
+   */
+  county?: string;
 };
 
 export type WaterCondition = "dry" | "low" | "good" | "high" | "flooded" | "frozen";
@@ -269,13 +391,19 @@ function sexSeedCounts(c: Counts): Counts {
 }
 
 export function seedLogs(): HuntLog[] {
-  return SEED.map((s, i) => ({ ...s, counts: sexSeedCounts(s.counts), id: `seed-${i}`, createdAt: Date.parse(`${s.date}T12:00:00`) }));
+  return SEED.map((s, i) => ({ ...s, activity: "hunt" as const, counts: sexSeedCounts(s.counts), id: `seed-${i}`, createdAt: Date.parse(`${s.date}T12:00:00`) }));
 }
 
 /** Bring a stored or pulled hunt up to the current shape. Safe to run twice. */
 export function migrateHunt(h: HuntLog): HuntLog {
+  const activity = activityOf(h);
   return {
     ...h,
+    activity,
+    fish: activity === "fish" ? cleanFish(h.fish) : undefined,
+    fishMethod: activity === "fish" && isFishMethod(h.fishMethod) ? h.fishMethod : undefined,
+    nights: activity === "camp" ? nightsOf(h) : undefined,
+    county: typeof h.county === "string" && h.county.trim() ? h.county.trim().slice(0, 40) : undefined,
     blind: h.blind ?? "",
     notes: h.notes ?? "",
     party: Array.isArray(h.party) ? h.party : [],
@@ -287,17 +415,53 @@ export function migrateHunt(h: HuntLog): HuntLog {
   };
 }
 
-export async function loadHunts(): Promise<HuntLog[]> {
+/**
+ * Build 8 storage migration (KEYS.logsActivityMigration). Stamps
+ * `activity: "hunt"` on every stored entry that has none, writes the list
+ * back once, then sets the flag. Idempotent: an entry that already has an
+ * activity is left alone, and running it again (flag lost, two screens racing)
+ * changes nothing. Reads default the activity anyway (migrateHunt), so a
+ * failed write only means it runs again next launch.
+ */
+export async function migrateLogStorage(): Promise<void> {
+  if (await readJSON<boolean>(KEYS.logsActivityMigration, false)) return;
+  const raw = await readJSON<HuntLog[]>(KEYS.hunts, []);
+  if (Array.isArray(raw) && raw.some((h) => h && !isActivity(h.activity))) {
+    await writeJSON(
+      KEYS.hunts,
+      raw.map((h) => (h && !isActivity(h.activity) ? { ...h, activity: "hunt" } : h)),
+    );
+  }
+  await writeJSON(KEYS.logsActivityMigration, true);
+}
+
+/** Every logbook entry: hunts, fishing and camping. */
+export async function loadLogs(): Promise<HuntLog[]> {
   const seeded = await readJSON<boolean>(KEYS.huntsSeeded, false);
   if (!seeded) {
     const logs = seedLogs();
     await writeJSON(KEYS.hunts, logs);
     await writeJSON(KEYS.huntsSeeded, true);
+    await writeJSON(KEYS.logsActivityMigration, true);
     return sortHunts(logs);
   }
-  return sortHunts((await readJSON<HuntLog[]>(KEYS.hunts, [])).map(migrateHunt));
+  await migrateLogStorage();
+  const raw = await readJSON<HuntLog[]>(KEYS.hunts, []);
+  return sortHunts((Array.isArray(raw) ? raw : []).filter(Boolean).map(migrateHunt));
 }
 
+/**
+ * Hunts only. Bird stats, the Hunt Index, refuges, groups, blinds, the
+ * leaderboard and draws all read this, so a fishing or camping entry never
+ * counts as a zero-bird hunt. Only the Logbook (loadLogs) writes the list.
+ */
+export async function loadHunts(): Promise<HuntLog[]> {
+  return onlyHunts(await loadLogs());
+}
+
+export const onlyHunts = (list: HuntLog[]) => list.filter((h) => activityOf(h) === "hunt");
+
+/** Writes the WHOLE logbook (all activities). Pass the loadLogs() list, never loadHunts(). */
 export async function saveHunts(list: HuntLog[]): Promise<void> {
   await writeJSON(KEYS.hunts, list);
 }
@@ -362,6 +526,82 @@ export function seasonStats(logs: HuntLog[]): SeasonStats {
     refuges: refuges.sort((a, b) => b.perHunter - a.perHunter),
     winds: winds.sort((a, b) => b.perHunter - a.perHunter),
     teams: teams.sort((a, b) => b.perHunter - a.perHunter),
+  };
+}
+
+// ── Fish & camp stats (Build 8) ───────────────────────────────────────────
+
+export type ActivityMix = Record<Activity, number>;
+
+export function activityMix(logs: Pick<HuntLog, "activity">[]): ActivityMix {
+  const mix: ActivityMix = { hunt: 0, fish: 0, camp: 0 };
+  for (const h of logs) mix[activityOf(h)]++;
+  return mix;
+}
+
+export type FishStats = {
+  trips: number;
+  fish: number;
+  avgPerTrip: number;
+  species: { name: string; count: number }[];
+  methods: { name: string; trips: number; fish: number }[];
+  places: { name: string; trips: number; fish: number }[];
+  /** Longest fish logged, if any length was entered. */
+  biggest: { species: string; lengthIn: number; date: string } | null;
+};
+
+export function fishStats(logs: HuntLog[]): FishStats {
+  const trips = logs.filter((h) => activityOf(h) === "fish");
+  const sp = new Map<string, number>();
+  const methods = new Map<string, { trips: number; fish: number }>();
+  const places = new Map<string, { trips: number; fish: number }>();
+  let biggest: FishStats["biggest"] = null;
+  for (const h of trips) {
+    const n = fishCount(h);
+    for (const f of h.fish ?? []) {
+      if (f.count) sp.set(f.species, (sp.get(f.species) ?? 0) + f.count);
+      if (f.lengthIn && (!biggest || f.lengthIn > biggest.lengthIn)) biggest = { species: f.species, lengthIn: f.lengthIn, date: h.date };
+    }
+    const m = FISH_METHODS.find((x) => x.id === h.fishMethod)?.label;
+    if (m) {
+      const g = methods.get(m) ?? { trips: 0, fish: 0 };
+      methods.set(m, { trips: g.trips + 1, fish: g.fish + n });
+    }
+    const p = locationLabel(h);
+    if (p) {
+      const g = places.get(p) ?? { trips: 0, fish: 0 };
+      places.set(p, { trips: g.trips + 1, fish: g.fish + n });
+    }
+  }
+  const fish = trips.reduce((a, h) => a + fishCount(h), 0);
+  return {
+    trips: trips.length,
+    fish,
+    avgPerTrip: trips.length ? fish / trips.length : 0,
+    species: [...sp].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
+    methods: [...methods].map(([name, g]) => ({ name, ...g })).sort((a, b) => b.fish - a.fish),
+    places: [...places].map(([name, g]) => ({ name, ...g })).sort((a, b) => b.fish - a.fish),
+    biggest,
+  };
+}
+
+export type CampStats = { trips: number; nights: number; avgNights: number; places: { name: string; trips: number; nights: number }[] };
+
+export function campStats(logs: HuntLog[]): CampStats {
+  const trips = logs.filter((h) => activityOf(h) === "camp");
+  const places = new Map<string, { trips: number; nights: number }>();
+  for (const h of trips) {
+    const p = locationLabel(h);
+    if (!p) continue;
+    const g = places.get(p) ?? { trips: 0, nights: 0 };
+    places.set(p, { trips: g.trips + 1, nights: g.nights + nightsOf(h) });
+  }
+  const nights = trips.reduce((a, h) => a + nightsOf(h), 0);
+  return {
+    trips: trips.length,
+    nights,
+    avgNights: trips.length ? nights / trips.length : 0,
+    places: [...places].map(([name, g]) => ({ name, ...g })).sort((a, b) => b.nights - a.nights),
   };
 }
 
