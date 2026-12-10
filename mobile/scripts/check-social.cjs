@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Build 7 checks, no device and no server needed:  npm run check:social
 //
-// 1. Supabase gate. With the URL / anon key blank (as app.json and eas.json
-//    ship), isSupabaseConfigured is false, every lib/social.ts call returns a
+// 1. Supabase gate. app.json / eas.json ship the NorCalHunt project URL and its
+//    publishable (never secret) key; this check also simulates a build with
+//    them blank, where isSupabaseConfigured is false, every lib/social.ts call returns a
 //    typed "off" result, sync is a no-op, and supabase-js createClient() is
 //    never reached. Any new exported social call that isn't listed here fails
 //    the check, so it can't slip in ungated.
@@ -19,6 +20,7 @@ const { transform } = require("sucrase");
 
 delete process.env.EXPO_PUBLIC_SUPABASE_URL;
 delete process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+delete process.env.EXPO_PUBLIC_SUPABASE_KEY;
 
 const root = path.join(__dirname, "..");
 const appJson = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8"));
@@ -31,7 +33,8 @@ const STUBS = {
     __esModule: true,
     default: { getItem: async (k) => mem.get(k) ?? null, setItem: async (k, v) => void mem.set(k, v) },
   },
-  "expo-constants": { __esModule: true, default: { expoConfig: { extra: appJson.expo.extra } } },
+  // Simulates an unconfigured build: same extra, URL / keys blanked.
+  "expo-constants": { __esModule: true, default: { expoConfig: { extra: { ...appJson.expo.extra, supabaseUrl: "", supabaseKey: "", supabaseAnonKey: "" } } } },
   "@supabase/supabase-js": {
     __esModule: true,
     createClient: () => {
@@ -78,19 +81,27 @@ async function check(name, fn) {
   const social = lib("social.ts");
   const privacy = lib("privacy.ts");
 
-  console.log("Supabase gate (blank URL / key)");
-  await check("app.json extra.supabaseUrl / supabaseAnonKey are blank", () => {
-    assert.equal(appJson.expo.extra.supabaseUrl, "");
-    assert.equal(appJson.expo.extra.supabaseAnonKey, "");
+  console.log("Supabase config");
+  const NCH_URL = "https://buphicdjkmmswuifmkyo.supabase.co";
+  const publishableOnly = (k) => {
+    assert.ok(/^sb_publishable_[A-Za-z0-9_-]+$/.test(k), `not a publishable key: ${k.slice(0, 16)}…`);
+    assert.ok(!/sb_secret_|service_role/.test(k), "secret key in client config");
+  };
+  await check("app.json extra points at the NorCalHunt project with a publishable key", () => {
+    assert.equal(appJson.expo.extra.supabaseUrl, NCH_URL);
+    publishableOnly(appJson.expo.extra.supabaseKey);
+    assert.equal(appJson.expo.extra.supabaseAnonKey ?? "", "");
   });
-  await check("eas.json env blanks", () => {
+  await check("eas.json env matches app.json (publishable key only)", () => {
     const eas = JSON.parse(fs.readFileSync(path.join(root, "eas.json"), "utf8"));
     for (const [, b] of Object.entries(eas.build)) {
       if (!b.env) continue;
-      assert.equal(b.env.EXPO_PUBLIC_SUPABASE_URL ?? "", "");
+      assert.equal(b.env.EXPO_PUBLIC_SUPABASE_URL, NCH_URL);
+      publishableOnly(b.env.EXPO_PUBLIC_SUPABASE_KEY);
       assert.equal(b.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "", "");
     }
   });
+  console.log("Supabase gate (simulated blank URL / key)");
   await check("isSupabaseConfigured is false", () => assert.equal(supabase.isSupabaseConfigured, false));
 
   const hunt = { id: "hunt-1", date: "2026-11-13", locationKind: "club", refugeId: null, locationName: "X", blind: "B3", party: ["Me"], teamCode: "", sky: "", windDir: 0, windMph: 0, tempF: 0, start: "", end: "", notes: "", counts: {}, createdAt: 1 };

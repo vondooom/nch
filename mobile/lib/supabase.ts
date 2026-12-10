@@ -13,20 +13,29 @@ import { bootProfile, getMyProfile, Visibility } from "./profile";
 // Schema: supabase/schema.sql, then supabase/migrations/20261106_hunt_logs_auth.sql
 // for per-user rows + RLS.
 
-// NorCalHunt has its own Supabase project — not set up yet. app.json `extra`
-// and eas.json ship BLANK on purpose: there is no default URL or key, so with
-// nothing configured isSupabaseConfigured is false, getSupabase() is never
-// called, and every hunt, draw, group and blind stays in AsyncStorage. Point
-// EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY (or app.json extra)
-// at the NorCalHunt project only — never at another app's database.
+// NorCalHunt's own Supabase project. The URL + publishable client key
+// (sb_publishable_…, the successor to the anon JWT; public by design, RLS does
+// the protecting) ship in app.json `extra` and the eas.json build env, and can
+// be overridden with EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_KEY (see
+// .env.example). EXPO_PUBLIC_SUPABASE_ANON_KEY / extra.supabaseAnonKey are
+// still read for older .env files. With both blank, isSupabaseConfigured is
+// false, getSupabase() is never called and everything stays in AsyncStorage.
+// Never put an sb_secret_ / service_role key here — this ships in the app.
 
 const extra = (Constants.expoConfig?.extra ?? {}) as {
   supabaseUrl?: string;
+  supabaseKey?: string;
   supabaseAnonKey?: string;
 };
 
 const url = (process.env.EXPO_PUBLIC_SUPABASE_URL || extra.supabaseUrl || "").trim();
-const anonKey = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || extra.supabaseAnonKey || "").trim();
+const anonKey = (
+  process.env.EXPO_PUBLIC_SUPABASE_KEY ||
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ||
+  extra.supabaseKey ||
+  extra.supabaseAnonKey ||
+  ""
+).trim();
 
 export const isSupabaseConfigured = url.length > 0 && anonKey.length > 0;
 
@@ -35,7 +44,7 @@ let client: SupabaseClient | null = null;
 export function getSupabase(): SupabaseClient {
   if (!isSupabaseConfigured) {
     throw new Error(
-      "Supabase is not configured. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in .env, then restart the dev server.",
+      "Supabase is not configured. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_KEY in .env, then restart the dev server.",
     );
   }
   if (!client) {

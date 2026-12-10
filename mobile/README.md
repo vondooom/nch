@@ -37,4 +37,4 @@ npm run web:export   # static web build → dist/
 
 ## Supabase (not configured)
 
-The app ships with **no** Supabase URL or key (`app.json` `extra` and `eas.json` env are blank), so `isSupabaseConfigured` is false and everything stays in AsyncStorage. Sync/sign-in turn on when a dedicated **NorCalHunt** project is created and its URL + anon key are set as `EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_ANON_KEY` (or `app.json` `extra`). Apply `supabase/schema.sql` then `supabase/migrations/*` in date order to that project only.
+The app ships pointed at the **NorCalHunt** Supabase project: URL + publishable key (`sb_publishable_…`, public by design, RLS protects the data) in `app.json` `extra` (`supabaseUrl` / `supabaseKey`) and the `eas.json` build env (`EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_KEY`); see `.env.example` to override locally. Blank both and `isSupabaseConfigured` is false and everything stays in AsyncStorage. Never put an `sb_secret_` / service_role key in client config. Apply `supabase/schema.sql` then `supabase/migrations/*` in date order to that project only.

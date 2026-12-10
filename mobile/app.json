@@ -93,8 +93,8 @@
       "typedRoutes": true
     },
     "extra": {
-      "supabaseUrl": "",
-      "supabaseAnonKey": "",
+      "supabaseUrl": "https://buphicdjkmmswuifmkyo.supabase.co",
+      "supabaseKey": "sb_publishable_OVySWyCpMYjYeXFU4ZoGtA_yfAIlrYu",
       "router": {}
     },
     "runtimeVersion": {

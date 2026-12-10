@@ -10,7 +10,7 @@ import { getSupabase, isSupabaseConfigured } from "./supabase";
 // hunters' logbooks. Everything here talks to the NorCalHunt server, which
 // doesn't exist yet. Every call checks isSupabaseConfigured FIRST and returns
 // a typed { ok: false, reason: "off" } without touching getSupabase() (which
-// throws when unconfigured). Point EXPO_PUBLIC_SUPABASE_URL / _ANON_KEY at the
+// throws when unconfigured). Point EXPO_PUBLIC_SUPABASE_URL / _KEY at the
 // NorCalHunt project with 20261113_social.sql applied and this lights up.
 //
 // FOLLOW MODEL (public.nch_follows):
