@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, fonts, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Chip, Header, Screen, SectionLabel, Sheet } from "@/components/ui";
 import { TacticalMap } from "@/components/TacticalMap";
 import { NativeMap, nativeMapAvailable } from "@/components/NativeMap";
@@ -340,12 +340,12 @@ export default function MapScreen() {
   return (
     <Screen>
       <Header
-        eyebrow={`GPS & Blind Map · ${refuge.short}`}
-        title="Walk-In Nav"
+        eyebrow={`GPS & blind map · ${refuge.short}`}
+        title="Map"
         right={
           <View style={[styles.gpsPill, { borderColor: fix ? colors.good : colors.warn }]}>
             <View style={[styles.dot, { backgroundColor: simRunning ? colors.accent : fix ? colors.good : colors.warn }]} />
-            <Text style={styles.gpsPillText}>{simRunning ? "SIM" : fix ? `±${Math.round(fix.acc ?? 0)} m` : permission === "denied" ? "NO GPS" : "SEARCHING"}</Text>
+            <Text style={styles.gpsPillText}>{simRunning ? "Sim" : fix ? `±${Math.round(fix.acc ?? 0)} m` : permission === "denied" ? "No GPS" : "Searching…"}</Text>
           </View>
         }
       />
@@ -750,8 +750,8 @@ function AddWaypointSheet({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   blindRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
-  gpsPill: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 6 },
-  gpsPillText: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 13, letterSpacing: 1 },
+  gpsPill: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: colors.surface },
+  gpsPillText: { color: colors.ink, ...font.semibold, fontSize: 13, letterSpacing: 0.2 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   jumpRow: { gap: spacing.sm, paddingBottom: spacing.md },
   mapControls: { position: "absolute", right: 8, top: 48, gap: 8 },
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.md,
-    backgroundColor: colors.bgOverlay,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.borderStrong,
     alignItems: "center",
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: colors.accentDeep,
+    borderColor: colors.accentSoft,
     marginBottom: spacing.md,
   },
   returnCard: { borderColor: colors.borderStrong },
@@ -781,10 +781,10 @@ const styles = StyleSheet.create({
   returnRow: { flexDirection: "row", gap: spacing.lg, alignItems: "center" },
   returnDist: { ...type.numeral, fontSize: 40, lineHeight: 44 },
   arrowWrap: { width: 84, height: 84, borderRadius: 42, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: colors.bgSunken },
-  arrowCaption: { position: "absolute", bottom: 6, color: colors.inkFaint, fontSize: 8, letterSpacing: 1 },
+  arrowCaption: { position: "absolute", bottom: 6, color: colors.inkFaint, fontSize: 10, letterSpacing: 0.2 },
   hud: { flexDirection: "row", flexWrap: "wrap", rowGap: spacing.md },
   hudCell: { width: "50%", paddingRight: spacing.sm },
-  hudLabel: { color: colors.inkFaint, fontSize: 10, letterSpacing: 1.2, textTransform: "uppercase" },
+  hudLabel: { color: colors.inkFaint, fontSize: 12, letterSpacing: 0.2 },
   hudValue: { color: colors.inkStrong, fontFamily: fonts.mono, fontSize: 15, marginTop: 2 },
   btnRow: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.md },
   switchRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, marginTop: spacing.md },
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
   wpDist: { ...type.numeral, fontSize: 18 },
   wpBearing: { flexDirection: "row", alignItems: "center", gap: 4 },
   wpBearingText: { color: colors.inkMuted, fontSize: 12, fontVariant: ["tabular-nums"] },
-  wpFrom: { color: colors.inkFaint, fontSize: 9 },
+  wpFrom: { color: colors.inkFaint, fontSize: 11 },
   kindGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginVertical: spacing.md },
   kindBtn: {
     width: "31%",
@@ -806,7 +806,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   kindText: { color: colors.ink, fontSize: 12, textAlign: "center" },
-  inputLabel: { ...type.caption, textTransform: "uppercase", letterSpacing: 1, marginTop: spacing.md, marginBottom: 4 },
+  inputLabel: { ...type.caption, letterSpacing: 0.2, marginTop: spacing.md, marginBottom: 4 },
   input: {
     backgroundColor: colors.bgSunken,
     borderRadius: radius.md,

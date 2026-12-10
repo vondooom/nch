@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
 import { Button, Chip, Stat } from "@/components/ui";
 import { Input, panelStyles } from "@/components/DrawsPanel";
 import { Assignment } from "@/lib/assignments";
@@ -173,7 +173,7 @@ export function SlateSection({
       ) : null}
       {[...byDate.entries()].map(([d, list]) => (
         <View key={d} style={s.row}>
-          <Text style={[type.caption, { color: d === today ? colors.accent : colors.inkMuted, fontFamily: fonts.headingSemi, letterSpacing: 1 }]}>
+          <Text style={[type.caption, { color: d === today ? colors.accent : colors.inkMuted, ...font.semibold, letterSpacing: 0.2 }]}>
             {d === today ? "TODAY" : d < today ? `${d} · past` : d}
           </Text>
           {list.map((a) => (
@@ -241,7 +241,7 @@ export function SlateSection({
 
 // ── Club blind draw ───────────────────────────────────────────────────────
 
-const HEAT_COLOR: Record<HotBlind["heat"], string> = { hot: colors.danger, warm: colors.warn, cold: "#6fa8dc", none: colors.inkFaint };
+const HEAT_COLOR: Record<HotBlind["heat"], string> = { hot: colors.danger, warm: colors.warn, cold: "#3E7CA6", none: colors.inkFaint };
 
 export function HeatBadge({ heat }: { heat: HotBlind["heat"] }) {
   return (
@@ -552,6 +552,6 @@ const s = StyleSheet.create({
   twoCol: { flexDirection: "row", gap: spacing.sm },
   formBox: { marginTop: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bgSunken },
   badge: { borderWidth: 1, borderRadius: radius.sm, paddingHorizontal: 5, paddingVertical: 1 },
-  badgeText: { fontFamily: fonts.headingSemi, fontSize: 10, letterSpacing: 1 },
+  badgeText: { ...font.semibold, fontSize: 12, letterSpacing: 0.2 },
   pick: { ...type.numeral, fontSize: 18, width: 22, color: colors.accent },
 });

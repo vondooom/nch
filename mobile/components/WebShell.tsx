@@ -19,7 +19,7 @@ export function WebShell({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   full: { flex: 1 },
-  stage: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#050806", padding: 24 },
+  stage: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#E9E1CF", padding: 24 },
   device: {
     width: 430,
     maxHeight: 932,
@@ -28,6 +28,6 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     backgroundColor: colors.bg,
     borderWidth: 1,
-    borderColor: "rgba(224,159,62,0.25)",
+    borderColor: "rgba(176,138,94,0.35)",
   },
 });

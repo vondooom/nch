@@ -191,13 +191,13 @@ export function computeIndex(r: Refuge, w: RefugeWeather, date = new Date()): In
 }
 
 export function ratingColor(rating: Rating | null): string {
-  if (rating == null) return "#6f705f"; // colors.inkFaint — no score
+  if (rating == null) return "#968E7C"; // colors.inkFaint — no score
   switch (rating) {
-    case "Excellent": return "#7fb069";
-    case "Good": return "#e09f3e";
-    case "Fair": return "#d9b44a";
-    case "Slow": return "#c07a3a";
-    default: return "#c5523f";
+    case "Excellent": return "#3F6B2E";
+    case "Good": return "#5E7148";
+    case "Fair": return "#A27A2C";
+    case "Slow": return "#B0683A";
+    default: return "#B4432F";
   }
 }
 

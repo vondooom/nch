@@ -72,11 +72,11 @@ export function NativeMap({ center, mpp, track, waypoints, me, onPressWaypoint, 
               <Circle
                 center={{ latitude: me.lat, longitude: me.lon }}
                 radius={me.acc}
-                strokeColor="rgba(111,168,220,0.6)"
-                fillColor="rgba(111,168,220,0.15)"
+                strokeColor="rgba(62,124,166,0.6)"
+                fillColor="rgba(62,124,166,0.15)"
               />
             ) : null}
-            <Circle center={{ latitude: me.lat, longitude: me.lon }} radius={Math.max(2, mpp * 5)} strokeColor="#f7f2e4" fillColor="#6fa8dc" />
+            <Circle center={{ latitude: me.lat, longitude: me.lon }} radius={Math.max(2, mpp * 5)} strokeColor="#FFFFFF" fillColor="#3E7CA6" />
           </>
         ) : null}
       </MapView>

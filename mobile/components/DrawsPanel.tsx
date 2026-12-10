@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Chip, SectionLabel } from "@/components/ui";
 import {
   Draw,
@@ -340,7 +340,7 @@ export function Input({
 }
 
 export const panelStyles = StyleSheet.create({
-  label: { ...type.caption, textTransform: "uppercase", letterSpacing: 1, fontSize: 10, marginBottom: 4 },
+  label: { ...type.caption, letterSpacing: 0.2, fontSize: 12, marginBottom: 4 },
 });
 
 const styles = StyleSheet.create({
@@ -370,6 +370,6 @@ const styles = StyleSheet.create({
   sumVal: { color: colors.inkMuted, fontSize: 13, fontVariant: ["tabular-nums"] },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.hairline },
   numBox: { width: 54, flexDirection: "row", alignItems: "baseline", justifyContent: "center" },
-  numHash: { color: colors.inkFaint, fontFamily: fonts.headingSemi, fontSize: 14 },
+  numHash: { color: colors.inkFaint, ...font.semibold, fontSize: 14 },
   num: { ...type.numeral, fontSize: 28, color: colors.accent },
 });

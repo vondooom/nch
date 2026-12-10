@@ -57,7 +57,7 @@ export async function startBackgroundTracking(): Promise<string | null> {
     foregroundService: {
       notificationTitle: "NorCalHunt is recording your walk-in",
       notificationBody: "Breadcrumb trail to the blind is live.",
-      notificationColor: "#e09f3e",
+      notificationColor: "#5E7148",
     },
   });
   return null;

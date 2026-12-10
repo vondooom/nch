@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { colors, fonts, spacing, type } from "@/constants/theme";
+import { colors, font, fonts, spacing, type } from "@/constants/theme";
 import { Button, Chip } from "@/components/ui";
 import { Label } from "@/components/GroupSections";
 import { ErrorLine, useConnectState } from "@/components/Connect";
@@ -178,7 +178,7 @@ export function InvitePanel({ g, onChange, onNotice }: { g: HuntGroup; onChange:
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   head: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm, marginTop: spacing.sm },
-  headText: { color: colors.accent, fontFamily: fonts.headingSemi, fontSize: 16, letterSpacing: 0.5 },
+  headText: { color: colors.accent, ...font.semibold, fontSize: 16, letterSpacing: 0.2 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
   inv: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
   code: { color: colors.accent, fontFamily: fonts.mono, fontSize: 15, letterSpacing: 1.5 },

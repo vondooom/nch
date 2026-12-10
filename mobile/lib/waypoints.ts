@@ -7,12 +7,12 @@ export const WAYPOINT_KINDS: Record<
   WaypointKind,
   { label: string; short: string; color: string; icon: keyof typeof Ionicons.glyphMap }
 > = {
-  blind: { label: "Blind / AP", short: "BLIND", color: "#e09f3e", icon: "home" },
-  decoys: { label: "Decoy Spread", short: "SPREAD", color: "#7fb069", icon: "ellipsis-horizontal-circle" },
-  truck: { label: "Truck / Parking", short: "TRUCK", color: "#6fa8dc", icon: "car" },
-  check: { label: "Check Station", short: "CHECK", color: "#c9c3ad", icon: "flag" },
-  bird: { label: "Downed Bird Mark", short: "BIRD", color: "#e5533d", icon: "locate" },
-  tule: { label: "Tule Crossing", short: "TULE", color: "#a3b86c", icon: "git-commit" },
+  blind: { label: "Blind / AP", short: "BLIND", color: "#C27C2C", icon: "home" },
+  decoys: { label: "Decoy Spread", short: "SPREAD", color: "#4F7A3A", icon: "ellipsis-horizontal-circle" },
+  truck: { label: "Truck / Parking", short: "TRUCK", color: "#3E7CA6", icon: "car" },
+  check: { label: "Check Station", short: "CHECK", color: "#7A715F", icon: "flag" },
+  bird: { label: "Downed Bird Mark", short: "BIRD", color: "#B4432F", icon: "locate" },
+  tule: { label: "Tule Crossing", short: "TULE", color: "#7E9A52", icon: "git-commit" },
 };
 
 export const WAYPOINT_ORDER: WaypointKind[] = ["blind", "decoys", "truck", "check", "bird", "tule"];

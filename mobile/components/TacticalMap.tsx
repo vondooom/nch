@@ -87,13 +87,13 @@ export function TacticalMap(p: Props) {
     <View style={[styles.wrap, { height: p.height ?? 360 }]} onLayout={onLayout} {...responder.panHandlers}>
       {w > 0 ? (
         <Svg width={w} height={h}>
-          <Rect x={0} y={0} width={w} height={h} fill="#0b120e" />
+          <Rect x={0} y={0} width={w} height={h} fill="#EEF0E4" />
 
           {gridLines.map((g, i) =>
             g.x != null ? (
-              <Line key={`gx${i}`} x1={g.x} y1={0} x2={g.x} y2={h} stroke={g.major ? "#1f2d24" : "#16211a"} strokeWidth={1} />
+              <Line key={`gx${i}`} x1={g.x} y1={0} x2={g.x} y2={h} stroke={g.major ? "#D7D8C4" : "#E4E5D5"} strokeWidth={1} />
             ) : (
-              <Line key={`gy${i}`} x1={0} y1={g.y} x2={w} y2={g.y} stroke={g.major ? "#1f2d24" : "#16211a"} strokeWidth={1} />
+              <Line key={`gy${i}`} x1={0} y1={g.y} x2={w} y2={g.y} stroke={g.major ? "#D7D8C4" : "#E4E5D5"} strokeWidth={1} />
             ),
           )}
 
@@ -158,23 +158,23 @@ export function TacticalMap(p: Props) {
 
           {me ? (
             <G>
-              {p.me?.acc ? <Circle cx={me.x} cy={me.y} r={Math.max(6, p.me.acc / p.mpp)} fill="#6fa8dc" opacity={0.14} stroke="#6fa8dc" strokeOpacity={0.4} /> : null}
+              {p.me?.acc ? <Circle cx={me.x} cy={me.y} r={Math.max(6, p.me.acc / p.mpp)} fill="#3E7CA6" opacity={0.14} stroke="#3E7CA6" strokeOpacity={0.4} /> : null}
               {p.heading != null ? (
                 <Path
                   d={`M ${me.x} ${me.y} L ${me.x - 14} ${me.y - 34} A 36 36 0 0 1 ${me.x + 14} ${me.y - 34} Z`}
-                  fill="#6fa8dc"
+                  fill="#3E7CA6"
                   opacity={0.35}
                   rotation={p.heading}
                   origin={`${me.x}, ${me.y}`}
                 />
               ) : null}
-              <Circle cx={me.x} cy={me.y} r={7} fill="#6fa8dc" stroke="#f7f2e4" strokeWidth={2.5} />
+              <Circle cx={me.x} cy={me.y} r={7} fill="#3E7CA6" stroke="#FFFFFF" strokeWidth={2.5} />
             </G>
           ) : null}
 
           {/* compass rose, bottom-left */}
           <G>
-            <Circle cx={36} cy={h - 40} r={24} fill={colors.bgOverlay} stroke={colors.borderStrong} />
+            <Circle cx={36} cy={h - 40} r={24} fill={colors.surface} fillOpacity={0.92} stroke={colors.borderStrong} />
             <Path d={`M 36 ${h - 61} L 31 ${h - 40} L 41 ${h - 40} Z`} fill={colors.danger} />
             <Path d={`M 36 ${h - 19} L 31 ${h - 40} L 41 ${h - 40} Z`} fill={colors.inkMuted} />
             <SvgText x={36} y={h - 66} fill={colors.ink} fontSize={10} fontWeight="700" textAnchor="middle">
@@ -185,7 +185,7 @@ export function TacticalMap(p: Props) {
           {/* wind overlay, top-right */}
           {p.windDir != null ? (
             <G>
-              <Rect x={w - 92} y={8} width={84} height={30} rx={6} fill={colors.bgOverlay} stroke={colors.borderStrong} />
+              <Rect x={w - 92} y={8} width={84} height={30} rx={6} fill={colors.surface} fillOpacity={0.92} stroke={colors.borderStrong} />
               {(() => {
                 // Points downwind (from + 180°); drawn as rotated geometry, see rotateAbout.
                 const pt = (dx: number, dy: number) => rotateAbout(w - 74, 23, dx, dy, windArrowDeg(p.windDir!));
@@ -219,5 +219,5 @@ export function TacticalMap(p: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: colors.border, backgroundColor: "#0b120e" },
+  wrap: { borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: colors.border, backgroundColor: "#EEF0E4" },
 });

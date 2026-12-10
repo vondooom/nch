@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Image, Linking, StyleSheet, Text, View } from "react-native";
-import { colors, fonts, spacing, type } from "@/constants/theme";
+import { colors, font, spacing, type } from "@/constants/theme";
 
 // Just enough Markdown for the newsletter archive: ## / ### headings, - and 1.
 // lists, block images (![](…)) and inline links. Relative /media paths resolve
@@ -87,8 +87,8 @@ export function Markdown({ body }: { body: string }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   p: { ...type.body, fontSize: 16, lineHeight: 25, marginBottom: spacing.md },
-  h2: { fontFamily: fonts.heading, fontSize: 22, color: colors.accent, textTransform: "uppercase", marginTop: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.4 },
-  h3: { fontFamily: fonts.headingSemi, fontSize: 18, color: colors.inkStrong, marginTop: spacing.md, marginBottom: spacing.xs },
+  h2: { ...font.bold, fontSize: 22, color: colors.accent, marginTop: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.2 },
+  h3: { ...font.semibold, fontSize: 18, color: colors.inkStrong, marginTop: spacing.md, marginBottom: spacing.xs },
   li: { flexDirection: "row", gap: spacing.sm, paddingRight: spacing.sm },
   marker: { color: colors.accent, fontSize: 16, lineHeight: 25, minWidth: 16 },
   link: { color: colors.accent, textDecorationLine: "underline" },

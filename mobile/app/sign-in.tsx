@@ -146,8 +146,8 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
-  close: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderStrong, width: 46, height: 46, alignItems: "center", justifyContent: "center" },
-  label: { color: colors.inkFaint, fontSize: 11, letterSpacing: 1, textTransform: "uppercase", marginBottom: 4, marginTop: spacing.sm },
+  close: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, width: 46, height: 46, alignItems: "center", justifyContent: "center" },
+  label: { color: colors.inkFaint, fontSize: 13, letterSpacing: 0.2, marginBottom: 4, marginTop: spacing.sm },
   input: {
     backgroundColor: colors.bgSunken,
     borderRadius: radius.md,

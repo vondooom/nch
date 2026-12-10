@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { colors, fonts, radius, spacing, type } from "@/constants/theme";
+import { colors, font, fonts, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Chip, SectionLabel } from "@/components/ui";
 import { Input, panelStyles } from "@/components/DrawsPanel";
 import { InvitePanel } from "@/components/InvitePanel";
@@ -509,14 +509,14 @@ function GroupCard({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  banner: { flexDirection: "row", alignItems: "center", gap: spacing.sm, borderColor: colors.accentDeep, backgroundColor: colors.accentSoft },
+  banner: { flexDirection: "row", alignItems: "center", gap: spacing.sm, borderColor: colors.accentSoft, backgroundColor: colors.accentSoft },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.hairline, marginVertical: spacing.md },
   twoCol: { flexDirection: "row", gap: spacing.sm },
   openCard: { borderColor: colors.borderStrong },
   head: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   titleRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   typeBadge: { borderWidth: 1, borderColor: colors.accentDeep, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 1 },
-  typeBadgeText: { color: colors.accent, fontFamily: fonts.headingSemi, fontSize: 11, letterSpacing: 1 },
+  typeBadgeText: { color: colors.accent, ...font.semibold, fontSize: 13, letterSpacing: 0.2 },
   codeRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   code: { flex: 1, color: colors.accent, fontFamily: fonts.mono, fontSize: 18, letterSpacing: 2 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
