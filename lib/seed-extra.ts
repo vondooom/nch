@@ -509,6 +509,38 @@ export const extraRecipes: Omit<Recipe, "state" | "region">[] = [
     status: "published",
     updatedAt: "2026-12-06T15:00:00.000Z",
   },
+  {
+    id: "recipe-ground-venison-chili",
+    slug: "ground-venison-chili",
+    title: "Venison Chili",
+    lede: "Back in Issue #11, we promised the grind crowd a chili. With frosty mornings all week, it's time.",
+    need: [
+      "Two pounds of ground venison",
+      "A quarter pound of chopped bacon or half a pound of ground pork",
+      "One onion and one bell pepper, diced",
+      "Four garlic cloves, minced",
+      "Three tablespoons of chili powder",
+      "One tablespoon of cumin",
+      "A teaspoon each of smoked paprika and oregano",
+      "Two tablespoons of tomato paste",
+      "One 28-ounce can of crushed tomatoes",
+      "Two 15-ounce cans of beans, drained",
+      "One and a half cups of stock or the bone broth from Issue #26",
+      "Salt and pepper",
+      "A Dutch oven",
+      "An instant-read thermometer",
+    ],
+    method: [
+      { h: "Fat first.", t: "Render the bacon or brown the pork in the Dutch oven. Venison has almost no fat of its own." },
+      { h: "Brown, don't steam.", t: "Add the venison in two batches and let it brown before you break it up." },
+      { h: "Build the base.", t: "Cook the onion and pepper until soft. Add the garlic, tomato paste, and spices and stir for a minute to wake them up." },
+      { h: "Simmer low.", t: "Add the tomatoes, beans, and stock. Cover partway and simmer on low for one to two hours, stirring now and then." },
+      { h: "Finish it.", t: "Taste for salt. Top with cheese, onion, or sour cream." },
+    ],
+    note: "Doneness and safety note: ground venison needs to hit 160 degrees, and a long simmer gets it there easily. Cool leftovers in shallow containers and get them in the fridge within two hours. Eat within three to four days or freeze, and reheat to 165.",
+    status: "published",
+    updatedAt: "2026-12-13T15:00:00.000Z",
+  },
 ];
 
 export const extraLocals: Omit<LocalListing, "state" | "region">[] = [
