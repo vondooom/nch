@@ -1,12 +1,25 @@
-"""Generate app icon / splash / favicon from the NorCalHunt website logo.
+"""RETIRED (Local Hunts rebrand). Do not run.
 
-Recolors the cream-and-ink logo into the app's pre-dawn palette: the cream
-paper becomes deep marsh (#0d1410) and the ink becomes mallard amber, so the
-mark reads in a dark blind without blasting night vision.
+The app icons / splash / favicon are now the Local Hunts brand assets,
+prepared outside this repo (in /workspace/nch/brand) and copied as-is:
 
-    python3 scripts/make-icons.py ../public/media/c287c898-f222-4e06-ba3e-f9d2131869ad.png
+    icon_1024.png        -> assets/icon.png          (1024, RGB, no alpha)
+    adaptive_fg.png      -> assets/adaptive-icon.png (1024, RGBA; bg #F3EAE1 in app.json)
+    favicon_48.png       -> assets/favicon.png
+    local-hunts-logo.png -> assets/splash-icon.png   (+ assets/logo.png, 600px, in-app)
+
+This script used to recolor the old NorCalHunt website logo into the dark
+pre-dawn palette and write over those files. It now refuses to run unless
+given --legacy, so it can't clobber the new brand by accident.
+
+    python3 scripts/make-icons.py --legacy ../public/media/c287c898-f222-4e06-ba3e-f9d2131869ad.png
 """
 import sys
+
+if "--legacy" not in sys.argv:
+    sys.exit("make-icons.py is retired: brand assets in assets/ come from /workspace/nch/brand. Pass --legacy to regenerate the OLD dark icons.")
+sys.argv.remove("--legacy")
+
 from PIL import Image, ImageOps
 
 BG = (13, 20, 16)

@@ -29,7 +29,7 @@ npm run web:export   # static web build → dist/
 - `lib/blinds.ts`, `lib/assignments.ts`, `lib/clubDraws.ts`, `lib/guestDays.ts`, `lib/leaderboard.ts` — blinds + performance / hot blinds, guide slates & lease schedules, club draw, guest days, on-phone board. Shared via `lib/groupStore.ts`.
 - All of the above is LOCAL ONLY. Server shape for later: `supabase/migrations/20261111_guide_groups.sql` and `20261112_user_types_blinds_assignments.sql` (neither applied).
 - `lib/regs.ts` — 2026–27 seasons and limits as published by the desk.
-- `assets/*.png` — generated from the website logo: `python3 scripts/make-icons.py ../public/media/c287c898-f222-4e06-ba3e-f9d2131869ad.png`.
+- `assets/*.png` — Local Hunts brand assets (icon, adaptive foreground, favicon, splash/logo), prepared in `/workspace/nch/brand` and copied in as-is. `scripts/make-icons.py` (the old dark NorCalHunt icon generator) is retired and refuses to run without `--legacy`.
 
 ## Web and maps
 
