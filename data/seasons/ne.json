@@ -458,7 +458,40 @@
     "sourceUrl": "https://outdoornebraska.gov/hunt/hunting-seasons/",
     "sourceQuote": "- Fall youth archery and shotgun: Oct. 1-Nov. 30, 2026 | - Fall archery and shotgun: Oct. 1-Nov. 30, 2026 | - Hunters may purchase up to one fall permit.",
     "checkedDate": "2026-11-23",
-    "notes": "Fall turkey permits are valid statewide for one turkey of either sex; resident permits are unlimited and there is no limit on nonresident fall permits (Turkey Guide). Spring 2027 dates are not yet published (the pages show spring 2026)."
+    "notes": "Fall turkey permits are valid statewide for one turkey of either sex; resident permits are unlimited and there is no limit on nonresident fall permits (Turkey Guide). Spring 2027 dates are on the Hunting Seasons page."
+  },
+  {
+    "id": "ne-turkey-spring-2027",
+    "state": "NE",
+    "species": "turkey",
+    "seasonName": "Spring Turkey",
+    "zone": "Statewide",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-10",
+        "close": "2027-05-31",
+        "note": "spring archery"
+      },
+      {
+        "open": "2027-04-17",
+        "close": "2027-05-31",
+        "note": "spring youth shotgun"
+      },
+      {
+        "open": "2027-04-24",
+        "close": "2027-05-31",
+        "note": "spring shotgun"
+      }
+    ],
+    "bagLimit": "One male or bearded female turkey per permit per calendar day",
+    "possessionLimit": null,
+    "agency": "NGPC",
+    "sourceTitle": "Nebraska Game and Parks, Hunting Seasons page",
+    "sourceUrl": "https://outdoornebraska.gov/hunt/hunting-seasons/",
+    "sourceQuote": "Spring archery: April 10-May 31, 2027 | Spring youth shotgun: April 17-May 31, 2027 | Spring shotgun: April 24-May 31, 2027",
+    "checkedDate": "2026-12-14",
+    "notes": "The Turkey Guide prints the spring bag as one male or bearded female turkey per permit per calendar day, and spring permits as two per person. A hunter may harvest no more than one turkey per calendar day. Permits are valid statewide, except on state and federal sanctuaries or refuges, unless otherwise authorized. Resident turkey permits are unlimited. There is a limit of 10,000 spring permits available to nonresidents. https://outdoornebraska.gov/guides-maps/hunting-guides/turkey-guide/"
   },
   {
     "id": "ne-deer-archery-statewide-2026",
