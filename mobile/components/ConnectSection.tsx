@@ -34,7 +34,7 @@ export function ConnectSection() {
     }
     setNote(null);
     try {
-      await Share.share({ message: `I'm @${profile.handle} on NorCalHunt — search for me on the Friends tab.` });
+      await Share.share({ message: `I'm @${profile.handle} on Local Hunts — search for me on the Friends tab.` });
     } catch (e) {
       setNote(e instanceof Error ? e.message : String(e));
     }

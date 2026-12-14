@@ -269,7 +269,7 @@ export default function MapScreen() {
   async function startGpsTrek() {
     stopSim();
     if (permission === "denied") {
-      setNotice("Location is off for NorCalHunt. Enable it in Settings, or use Simulate Walk-In Trek.");
+      setNotice("Location is off for Local Hunts. Enable it in Settings, or use Simulate Walk-In Trek.");
       return;
     }
     await startTrack("gps");

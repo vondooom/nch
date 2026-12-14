@@ -1,8 +1,8 @@
-# NorCalHunt — TestFlight Setup & Upload (`JSNAXH9XX2`)
+# Local Hunts (formerly NorCalHunt) — TestFlight Setup & Upload (`JSNAXH9XX2`)
 
 Everything is built, prebuilt (`ios/`), and archived at `/tmp/NorCalHunt.xcarchive` on your Mac (`~/norcalhunt/mobile` -> `~/norcalhunt/repo/mobile`), signed with the Siki Holding Corp Apple Developer Team (`JSNAXH9XX2`).
 
-- **App Name:** `NorCalHunt`
+- **App Name:** `Local Hunts` (home-screen name from `app.json`; the App Store Connect record name is set separately — see below). The Xcode workspace/scheme and archive paths below still say `NorCalHunt` until the next `expo prebuild --clean` regenerates `ios/`.
 - **Bundle ID:** `com.norcalhunts.app`
 - **Apple Team ID:** `JSNAXH9XX2` (Siki Holding Corp)
 - **Version / Build:** `1.0.0` (`buildNumber: "1"`)
@@ -19,7 +19,7 @@ Apple does not allow `xcodebuild` or the API to create the initial App Store Con
 2. Open [App Store Connect → Apps](https://appstoreconnect.apple.com/apps) under **Siki Holding Corp**:
    - Click **+ → New App**
    - **Platforms:** iOS
-   - **Name:** `NorCalHunt` (or `NorCalHunt — Waterfowl & Refuges` if taken)
+   - **Name:** `Local Hunts` (or `Local Hunts — Waterfowl & Refuges` if taken). If the record already exists as NorCalHunt, rename it under App Information.
    - **Primary Language:** English (U.S.)
    - **Bundle ID:** `com.norcalhunts.app`
    - **SKU:** `norcalhunt-001`

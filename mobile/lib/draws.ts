@@ -49,7 +49,7 @@ export function drawNights(list: Draw[]): DrawNight[] {
   });
 }
 
-export const DRAWS_LOCAL_LINE = "Draws stay on this phone for now — no cloud upload until the NorCalHunt database is set up.";
+export const DRAWS_LOCAL_LINE = "Draws stay on this phone for now — no cloud upload until the Local Hunts database is set up.";
 
 export async function loadDraws(): Promise<Draw[]> {
   return sortDraws(await readJSON<Draw[]>(KEYS.draws, []));

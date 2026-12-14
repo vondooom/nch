@@ -45,9 +45,9 @@ export async function startBackgroundTracking(): Promise<string | null> {
   if (!backgroundSupported) return "Background tracking needs the iOS or Android app.";
   if (!(await TaskManager.isAvailableAsync())) return "Background tasks aren't available on this device.";
   const fg = await Location.requestForegroundPermissionsAsync();
-  if (fg.status !== "granted") return "Location permission is off. Enable it in Settings → NorCalHunt.";
+  if (fg.status !== "granted") return "Location permission is off. Enable it in Settings → Local Hunts.";
   const bg = await Location.requestBackgroundPermissionsAsync();
-  if (bg.status !== "granted") return "Choose “Always” for NorCalHunt location to keep the trail running in your pocket.";
+  if (bg.status !== "granted") return "Choose “Always” for Local Hunts location to keep the trail running in your pocket.";
   if (await Location.hasStartedLocationUpdatesAsync(BG_LOCATION_TASK)) return null;
   await Location.startLocationUpdatesAsync(BG_LOCATION_TASK, {
     ...TRACKING_OPTIONS,
@@ -55,9 +55,9 @@ export async function startBackgroundTracking(): Promise<string | null> {
     pausesUpdatesAutomatically: false,
     showsBackgroundLocationIndicator: true,
     foregroundService: {
-      notificationTitle: "NorCalHunt is recording your walk-in",
+      notificationTitle: "Local Hunts is recording your walk-in",
       notificationBody: "Breadcrumb trail to the blind is live.",
-      notificationColor: "#5E7148",
+      notificationColor: "#5C432B",
     },
   });
   return null;

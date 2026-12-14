@@ -65,7 +65,7 @@ export async function deleteHuntPhoto(photo?: string | null): Promise<void> {
 /** Explain a denied permission and offer the Settings shortcut. */
 export function explainDenied(source: PhotoSource): void {
   const what = source === "camera" ? "Camera" : "Photos";
-  const msg = `${what} access is turned off for NorCalHunt. You can turn it on in Settings → NorCalHunt → ${what}, or pick a photo from your library instead.`;
+  const msg = `${what} access is turned off for Local Hunts. You can turn it on in Settings → Local Hunts → ${what}, or pick a photo from your library instead.`;
   if (Platform.OS === "web") {
     if (typeof window !== "undefined") window.alert(msg);
     return;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { colors, radius, spacing, type } from "@/constants/theme";
@@ -68,6 +68,8 @@ export default function SignInScreen() {
           </Pressable>
         }
       />
+
+      <Image source={require("../assets/logo.png")} style={styles.logo} resizeMode="contain" accessibilityLabel="Local Hunts" />
 
       {user ? (
         <Card>
@@ -146,6 +148,7 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
+  logo: { width: 168, height: 168, alignSelf: "center", marginBottom: spacing.md, borderRadius: radius.lg },
   close: { padding: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, width: 46, height: 46, alignItems: "center", justifyContent: "center" },
   label: { color: colors.inkFaint, fontSize: 13, letterSpacing: 0.2, marginBottom: 4, marginTop: spacing.sm },
   input: {

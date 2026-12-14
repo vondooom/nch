@@ -516,7 +516,7 @@ function FriendPicker({ trip, onDone }: { trip: Trip; onDone: Done }) {
     const r = await inviteFriendsToTrip(trip.id, people);
     if (!r.ok) return onDone({ ok: false, text: r.error });
     setPicked(new Set());
-    onDone({ ok: true, text: `Invited ${r.trip.members.length - trip.members.length}. They'll see the trip once they open NorCalHunt.` });
+    onDone({ ok: true, text: `Invited ${r.trip.members.length - trip.members.length}. They'll see the trip once they open Local Hunts.` });
   }
 
   return (

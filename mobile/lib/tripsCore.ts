@@ -162,7 +162,7 @@ export const tripLink = (code: string) => `${TRIP_LINK_PREFIX}${code}`;
 /** Text for the share sheet. Deliberately no meet point or notes: the link can travel. */
 export function tripShareText(trip: Pick<Trip, "name" | "type" | "startAt" | "code">): string {
   const when = formatTripDate(trip.startAt);
-  return `Join "${trip.name}" (${TRIP_TYPE_LABEL[trip.type].toLowerCase()}${when ? `, ${when}` : ""}) on NorCalHunt: ${tripLink(trip.code)}\nLink not opening? NorCalHunt → Friends → Trips → Have a trip code, and type ${trip.code}.`;
+  return `Join "${trip.name}" (${TRIP_TYPE_LABEL[trip.type].toLowerCase()}${when ? `, ${when}` : ""}) on Local Hunts: ${tripLink(trip.code)}\nLink not opening? Local Hunts → Friends → Trips → Have a trip code, and type ${trip.code}.`;
 }
 
 export function formatTripDate(iso: string): string {

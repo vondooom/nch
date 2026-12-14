@@ -62,7 +62,7 @@ export function getSupabase(): SupabaseClient {
 
 /** Shown wherever a sync / account CTA would be, while no project is configured. */
 export const SYNC_OFF_LINE =
-  "Everything saves on this phone. Sync turns on once the NorCalHunt database is set up and you sign in.";
+  "Everything saves on this phone. Sync turns on once the Local Hunts database is set up and you sign in.";
 
 export const SIGN_IN_TO_SYNC = "Sign in to sync — your hunts are safe on this phone.";
 

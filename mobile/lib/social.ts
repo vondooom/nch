@@ -23,7 +23,7 @@ import { getSupabase, isSupabaseConfigured } from "./supabase";
 //   - FRIENDS = accepted both ways. Friends see "Friends" entries; a one-way
 //     accepted follow sees only "Public" ones. Following gets you the feed.
 
-export const CONNECT_OFF_LINE = "Connect needs the NorCalHunt server — coming soon.";
+export const CONNECT_OFF_LINE = "Connect needs the Local Hunts server — coming soon.";
 export const CONNECT_OFF_SUB =
   "Your profile and logbook privacy save on this phone now. Search, friends, the feed and group invites turn on once the server's up.";
 export const CONNECT_SIGN_IN = "Sign in to find hunters and share your log.";
@@ -470,7 +470,7 @@ export const inviteLink = (code: string) => `${INVITE_PREFIX}${code}`;
 
 export function inviteShareText(groupName: string, role: GroupRole, code: string, expiresAt: string): string {
   const until = new Date(expiresAt).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  return `Join ${groupName} on NorCalHunt as ${role}: ${inviteLink(code)}\nLink not opening? NorCalHunt → Friends → Have an invite code, and type ${code}. Good till ${until}.`;
+  return `Join ${groupName} on Local Hunts as ${role}: ${inviteLink(code)}\nLink not opening? Local Hunts → Friends → Have an invite code, and type ${code}. Good till ${until}.`;
 }
 
 export type GroupInvite = {

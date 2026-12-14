@@ -172,7 +172,7 @@ export default function FieldDeskScreen() {
           <SeasonLine key={`${s.label}-${s.start}`} s={s} today={todayIso} />
         ))}
         <Text style={[type.caption, { marginTop: spacing.sm }]}>
-          {REFUGES.filter((r) => r.zoneId === zone.id).map((r) => r.short).join(" · ") || "No NorCalHunt refuges mapped in this zone."}
+          {REFUGES.filter((r) => r.zoneId === zone.id).map((r) => r.short).join(" · ") || "No Local Hunts refuges mapped in this zone."}
         </Text>
       </Card>
 

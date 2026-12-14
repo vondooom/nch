@@ -39,7 +39,7 @@ export function tripWhen(t: Pick<Trip, "startAt" | "endAt">): string {
 export async function currentFix(): Promise<{ ok: true; lat: number; lng: number; accuracy?: number } | { ok: false; message: string }> {
   try {
     const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== "granted") return { ok: false, message: "Location is off for NorCalHunt — turn it on in Settings, or just describe the spot." };
+    if (status !== "granted") return { ok: false, message: "Location is off for Local Hunts — turn it on in Settings, or just describe the spot." };
     const pos =
       (await Location.getLastKnownPositionAsync({ maxAge: 2 * 60 * 1000 })) ??
       (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }));

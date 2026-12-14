@@ -78,7 +78,7 @@ export const ROLES_FOR: Record<GroupType, GroupRole[]> = {
 export const defaultRole = (t: GroupType): GroupRole => ROLES_FOR[t][0];
 
 export const GROUPS_LOCAL_LINE =
-  "Groups stay on this phone until the NorCalHunt database is set up. Sharing with other hunters turns on after that.";
+  "Groups stay on this phone until the Local Hunts database is set up. Sharing with other hunters turns on after that.";
 
 // No 0/O/1/I so a code read aloud in a sweat line survives.
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

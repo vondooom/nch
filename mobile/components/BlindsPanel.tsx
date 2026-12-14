@@ -101,7 +101,7 @@ export function BlindsPanel({ hunts, spots, onNotice, emphasis }: { hunts: HuntL
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        onNotice("Location is off for NorCalHunt — type the pin, or turn location on in Settings.");
+        onNotice("Location is off for Local Hunts — type the pin, or turn location on in Settings.");
         return;
       }
       const pos =

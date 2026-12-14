@@ -6,7 +6,7 @@ import { HuntLog, isSeedHunt, locationLabel, seasonOf, SPECIES, speciesCount, to
 // party (California limits are per hunter; the logbook doesn't record who
 // shot what), so a 3-man limit credits each hunter a third.
 
-export const BOARD_LOCAL_LINE = "On-phone board — only hunts logged on this phone. A shared board turns on once the NorCalHunt database is set up.";
+export const BOARD_LOCAL_LINE = "On-phone board — only hunts logged on this phone. A shared board turns on once the Local Hunts database is set up.";
 
 export type BoardRow = { name: string; hunts: number; birds: number; perHunt: number };
 
@@ -68,7 +68,7 @@ export function huntShareText(h: HuntLog): string {
     species.length ? species.join(" · ") : "Skunked — still a good morning.",
     h.sky || h.windMph ? `${h.sky}${h.windMph ? ` · ${h.windMph} mph wind` : ""}${h.tempF ? ` · ${h.tempF}°F` : ""}` : "",
     h.bands?.length ? `🏷 ${h.bands.length} band${h.bands.length === 1 ? "" : "s"}` : "",
-    "— logged with NorCalHunt",
+    "— logged with Local Hunts",
   ]
     .filter(Boolean)
     .join("\n");
@@ -79,7 +79,7 @@ export function boardShareText(b: Board): string {
   const top = b.hunters.slice(0, 5).map((r, i) => `${i + 1}. ${r.name} — ${r.birds} birds (${r.hunts} hunts)`);
   const spots = b.locations.slice(0, 3).map((r) => `${r.name} ${r.perHunt.toFixed(1)}/hunt`);
   return [
-    `🦆 NorCalHunt · ${b.season} season`,
+    `🦆 Local Hunts · ${b.season} season`,
     `${b.hunts} hunts · ${b.birds} birds`,
     top.length ? `\nLeaderboard\n${top.join("\n")}` : "",
     spots.length ? `\nBest spots: ${spots.join(" · ")}` : "",

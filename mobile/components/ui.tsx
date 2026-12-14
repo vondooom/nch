@@ -18,7 +18,7 @@ import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, font, radius, shadow, spacing, touch, type } from "@/constants/theme";
 
-// NorCalHunt design system (Build 8). Calm, big, readable: every screen is
+// Local Hunts design system (Build 8). Calm, big, readable: every screen is
 // built from these pieces so the look stays one thing.
 //
 //   Screen · ScreenHeader (Header) · Card · SectionLabel · BigButton · Button
@@ -119,7 +119,7 @@ export function Card({
 }: {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
-  /** "hero" = dark marsh green block with light type; "soft" = green tint; "warm" = wheat tint. */
+  /** "hero" = dark brown block with light type; "soft" = brown tint; "warm" = wheat tint. */
   tone?: "default" | "hero" | "soft" | "warm";
   onPress?: () => void;
   accessibilityLabel?: string;

@@ -1,4 +1,6 @@
-# NorCalHunt — mobile
+# Local Hunts — mobile
+
+> Display name is **Local Hunts** (formerly NorCalHunt). Kept on purpose: bundle id / package `com.norcalhunts.app`, Expo slug `norcalhunt`, the `norcalhunt://` scheme (`localhunts://` is an extra alias; links we build still use `norcalhunt://`), `nch.*` storage keys, `nch_*` tables, and the NorCalHunt newsletter (norcalhunts.com / dispatches).
 
 Expo SDK 54 · Expo Router · TypeScript. A field app for Northern California waterfowl hunters, built on the same layout as Pear (`app/` routes, `components/`, `constants/theme.ts`, `lib/` stores, `eas.json`, `TESTFLIGHT.md`).
 
@@ -13,7 +15,7 @@ npm run web:export   # static web build → dist/
 
 | Tab | File | What it does |
 |---|---|---|
-| Index | `app/(tabs)/index.tsx` | "How I hunt" strip on top (`components/TypeStrip.tsx`, onboarding card until a type is picked), then the NorCalHunt Index 0–100 for 16 federal + state areas (filter Federal / State and by CDFW zone), zone season status, six sub-scores, live Open-Meteo (NWS fallback) weather, wind/decoy tip, barometer trend, shoot light, CDFW harvest, My Refuges. |
+| Index | `app/(tabs)/index.tsx` | "How I hunt" strip on top (`components/TypeStrip.tsx`, onboarding card until a type is picked), then the Hunt Index 0–100 for 16 federal + state areas (filter Federal / State and by CDFW zone), zone season status, six sub-scores, live Open-Meteo (NWS fallback) weather, wind/decoy tip, barometer trend, shoot light, CDFW harvest, My Refuges. |
 | GPS Map | `app/(tabs)/map.tsx` | BestForNavigation tracking (2 m / 2 s), background task `NORCALHUNT_BG_LOCATION_TASK`, compass, breadcrumb trail, SVG tactical map (native satellite view on iOS/Android), precision waypoints with distance + magnetic bearing, Simulate Walk-In Trek. Pinned group blinds + access routes (`?blind=<id>` deep link). |
 | Logbook | `app/(tabs)/tracker.tsx` | Offline hunt log with species counters, live bag-limit warnings, team/blind group names, season analytics and leaderboard. Optional blind / water / field / sightings / bands / client / guests section. Tools: Draws (multi-line nights, reservations), Groups (lease, guide service, duck club, crew), Blinds, Board (on-phone leaderboard + share card); order and emphasis follow "How I hunt". Optional Supabase sync behind email-code sign-in (`lib/auth.tsx`, `app/sign-in.tsx`); per-user RLS in `supabase/migrations/20261106_hunt_logs_auth.sql` (not applied yet). |
 | Field Desk | `app/(tabs)/intel.tsx` | Legal shoot-time clock for today/tomorrow (NOAA algorithm, Open-Meteo cross-check), 2026–27 season dates, bag limits, field rules, and the NorCalHunt newsletter archive reader. |

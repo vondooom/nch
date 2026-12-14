@@ -8,7 +8,7 @@
 --      OTP sign-in creates and confirms the user when they type the code.
 --   2. Authentication → Email Templates → "Magic Link" (used by signInWithOtp)
 --      AND "Confirm signup": put the 6-digit code in the body, e.g.
---        <h2>Your NorCalHunt code</h2><p>{{ .Token }}</p>
+--        <h2>Your Local Hunts code</h2><p>{{ .Token }}</p>   (app is now "Local Hunts")
 --      If the template only has {{ .ConfirmationURL }} the hunter gets a link,
 --      not a code, and the app's code screen can't finish sign-in.
 --   3. Authentication → Settings: Email OTP length 6, expiry ~600–3600s.

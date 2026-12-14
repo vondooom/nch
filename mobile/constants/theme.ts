@@ -1,8 +1,10 @@
-// NorCalHunt · design tokens (Build 8)
+// Local Hunts (formerly NorCalHunt) · design tokens (Build 8 layout, Local Hunts palette)
 //
 // Calm and clean, built for people who aren't phone people: a warm off-white
-// page, soft cards with a tan hairline, deep marsh green for the one thing you
-// should tap, wheat/tan for accents, and big dark-ink type.
+// page, soft cards with a tan hairline, the logo's saddle brown for the one
+// thing you should tap, logo tan for accents, and big dark-brown ink type.
+// Palette sampled from assets/logo.png: ink ≈ #191611, "HUNTS" ≈ #5C442C,
+// cream paper #F3EAE1. Green survives only as a signal color (good / tule).
 //
 // Token NAMES from the old dark theme are kept (bg, ink, accent, onAccent…) and
 // remapped, so every screen that reads them picks up the new look. New code
@@ -17,18 +19,18 @@ const palette = {
   paper: "#F7F4EC",       // page
   card: "#FFFDF8",        // cards
   cardWarm: "#FBF9F3",
-  sand: "#F1ECE0",        // inset fields, wells
+  sand: "#F3EAE1",        // inset fields, wells (logo cream)
   sandDeep: "#E9E1CF",
   line: "#E6DCC8",        // soft tan hairline
   lineStrong: "#D8CBB0",
-  ink: "#2B2A26",
-  inkBody: "#36342E",
-  inkMuted: "#6E675A",
+  ink: "#2A2118",         // logo ink, warmed
+  inkBody: "#3A3028",
+  inkMuted: "#6E6253",
   inkFaint: "#968E7C",
-  marsh: "#5E7148",       // primary
-  marshDeep: "#2F4A2C",   // hero blocks
-  marshSoft: "#ECEFE3",
-  tan: "#B08A5E",
+  brown: "#5C432B",       // primary (logo "HUNTS")
+  brownDeep: "#3B2A1A",   // hero blocks
+  brownSoft: "#F0E7DA",
+  tan: "#8B6B3E",         // logo tan rules / accents
   wheat: "#D9B77E",
   wheatSoft: "#F5ECDB",
   good: "#4F7A3A",
@@ -47,7 +49,7 @@ export const colors = {
   bg: palette.paper,              // page background
   bgElevated: palette.card,       // card
   bgSunken: palette.sand,         // inset fields, wells
-  bgOverlay: "rgba(43,42,38,0.38)",
+  bgOverlay: "rgba(42,33,24,0.38)",
 
   // text
   ink: palette.inkBody,           // body text
@@ -56,23 +58,23 @@ export const colors = {
   inkFaint: palette.inkFaint,     // captions, timestamps
 
   // accents (old names)
-  accent: palette.marsh,          // primary accent — marsh green
-  accentDeep: palette.marshDeep,  // pressed, emphasis, progress fills
-  accentSoft: palette.marshSoft,  // green tint surface
-  onAccent: "#FFFFFF",            // type on a green fill
+  accent: palette.brown,          // primary accent — saddle brown
+  accentDeep: palette.brownDeep,  // pressed, emphasis, progress fills
+  accentSoft: palette.brownSoft,  // brown tint surface
+  onAccent: "#FFFFFF",            // type on a brown fill
   rust: palette.tan,              // section markers
 
   // semantic (new names)
-  primary: palette.marsh,
-  primaryDark: palette.marshDeep,
-  primarySoft: palette.marshSoft,
+  primary: palette.brown,
+  primaryDark: palette.brownDeep,
+  primarySoft: palette.brownSoft,
   onPrimary: "#FFFFFF",
   surface: palette.card,
   surfaceWarm: palette.cardWarm,
   tan: palette.tan,
   wheat: palette.wheat,
   wheatSoft: palette.wheatSoft,
-  onDark: "#F7F4EC",              // type on the dark green hero
+  onDark: "#F7F4EC",              // type on the dark brown hero
   onDarkMuted: "rgba(247,244,236,0.72)",
 
   // signal
@@ -145,9 +147,9 @@ export const shadow: Record<"card" | "raised" | "none", ViewStyle> = {
     default: { boxShadow: "0 2px 10px rgba(91,74,46,0.06)" } as ViewStyle,
   })!,
   raised: Platform.select<ViewStyle>({
-    ios: { shadowColor: "#2F4A2C", shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+    ios: { shadowColor: "#3B2A1A", shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
     android: { elevation: 4 },
-    default: { boxShadow: "0 6px 16px rgba(47,74,44,0.18)" } as ViewStyle,
+    default: { boxShadow: "0 6px 16px rgba(59,42,26,0.18)" } as ViewStyle,
   })!,
 };
 

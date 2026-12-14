@@ -135,7 +135,7 @@ export function GroupsPanel({
     setJoinCode("");
     setJoinName("");
     setOpenId(g.id);
-    onNotice(`Saved code ${code} as ${ROLE_LABEL[joinRole].toLowerCase()}. It links up with the group once the NorCalHunt database is set up — until then tag your own hunts here.`);
+    onNotice(`Saved code ${code} as ${ROLE_LABEL[joinRole].toLowerCase()}. It links up with the group once the Local Hunts database is set up — until then tag your own hunts here.`);
   }
 
   return (
@@ -325,7 +325,7 @@ function GroupCard({
                   <Pressable
                     onPress={() =>
                       void Share.share({
-                        message: `Join "${g.name}" on NorCalHunt with code ${g.inviteCode}. (Group sharing turns on once the NorCalHunt database is set up — save the code for now.)`,
+                        message: `Join "${g.name}" on Local Hunts with code ${g.inviteCode}. (Group sharing turns on once the Local Hunts database is set up — save the code for now.)`,
                       })
                     }
                     hitSlop={8}
@@ -338,7 +338,7 @@ function GroupCard({
               <Text style={type.caption}>The group code doesn&apos;t connect phones yet — it&apos;s saved for later.</Text>
             </>
           ) : null}
-          {g.serverId ? <Text style={type.caption}>On the NorCalHunt server — invite links work.</Text> : null}
+          {g.serverId ? <Text style={type.caption}>On the Local Hunts server — invite links work.</Text> : null}
           <InvitePanel g={g} onChange={onChange} onNotice={onNotice} />
 
           {!g.owner ? (

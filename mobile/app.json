@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "NorCalHunt",
+    "name": "Local Hunts",
     "slug": "norcalhunt",
-    "scheme": "norcalhunt",
+    "scheme": ["norcalhunt", "localhunts"],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "backgroundColor": "#F7F4EC",
+    "backgroundColor": "#F3EAE1",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0d1410"
+      "backgroundColor": "#F3EAE1"
     },
     "ios": {
       "supportsTablet": false,
@@ -21,12 +21,12 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["location"],
-        "NSLocationWhenInUseUsageDescription": "NorCalHunt uses your high-precision GPS location to navigate refuges in the dark, mark blind and decoy waypoints, calculate exact legal shoot times, and track your walk-in path.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "NorCalHunt uses continuous background GPS tracking so your walk-in breadcrumb trail to the blind, downed bird marks, and truck return bearing stay accurate even when your phone is in your waders.",
-        "NSLocationAlwaysUsageDescription": "NorCalHunt uses background location to record your walk-in trail and blind waypoints in pre-dawn conditions.",
-        "NSMotionUsageDescription": "NorCalHunt reads the compass so the map and bearing arrows point the way you are facing in the marsh.",
-        "NSCameraUsageDescription": "NorCalHunt uses the camera so you can attach a photo of your birds or blind to a hunt in your logbook. Photos stay on your phone.",
-        "NSPhotoLibraryUsageDescription": "NorCalHunt lets you pick a photo from your library to attach to a hunt in your logbook. Photos stay on your phone."
+        "NSLocationWhenInUseUsageDescription": "Local Hunts uses your high-precision GPS location to navigate refuges in the dark, mark blind and decoy waypoints, calculate exact legal shoot times, and track your walk-in path.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Local Hunts uses continuous background GPS tracking so your walk-in breadcrumb trail to the blind, downed bird marks, and truck return bearing stay accurate even when your phone is in your waders.",
+        "NSLocationAlwaysUsageDescription": "Local Hunts uses background location to record your walk-in trail and blind waypoints in pre-dawn conditions.",
+        "NSMotionUsageDescription": "Local Hunts reads the compass so the map and bearing arrows point the way you are facing in the marsh.",
+        "NSCameraUsageDescription": "Local Hunts uses the camera so you can attach a photo of your birds or blind to a hunt in your logbook. Photos stay on your phone.",
+        "NSPhotoLibraryUsageDescription": "Local Hunts lets you pick a photo from your library to attach to a hunt in your logbook. Photos stay on your phone."
       }
     },
     "android": {
@@ -34,7 +34,7 @@
       "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0d1410"
+        "backgroundColor": "#F3EAE1"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -56,9 +56,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "NorCalHunt uses your high-precision GPS location to navigate refuges in the dark, mark blind and decoy waypoints, calculate exact legal shoot times, and track your walk-in path.",
-          "locationAlwaysAndWhenInUsePermission": "NorCalHunt uses continuous background GPS tracking so your walk-in breadcrumb trail to the blind, downed bird marks, and truck return bearing stay accurate even when your phone is in your waders.",
-          "locationAlwaysPermission": "NorCalHunt uses background location to record your walk-in trail and blind waypoints in pre-dawn conditions.",
+          "locationWhenInUsePermission": "Local Hunts uses your high-precision GPS location to navigate refuges in the dark, mark blind and decoy waypoints, calculate exact legal shoot times, and track your walk-in path.",
+          "locationAlwaysAndWhenInUsePermission": "Local Hunts uses continuous background GPS tracking so your walk-in breadcrumb trail to the blind, downed bird marks, and truck return bearing stay accurate even when your phone is in your waders.",
+          "locationAlwaysPermission": "Local Hunts uses background location to record your walk-in trail and blind waypoints in pre-dawn conditions.",
           "isIosBackgroundLocationEnabled": true,
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true
@@ -67,23 +67,23 @@
       [
         "expo-sensors",
         {
-          "motionPermission": "NorCalHunt reads the compass so the map and bearing arrows point the way you are facing in the marsh."
+          "motionPermission": "Local Hunts reads the compass so the map and bearing arrows point the way you are facing in the marsh."
         }
       ],
       [
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "imageWidth": 220,
+          "imageWidth": 280,
           "resizeMode": "contain",
-          "backgroundColor": "#0d1410"
+          "backgroundColor": "#F3EAE1"
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "NorCalHunt lets you pick a photo from your library to attach to a hunt in your logbook. Photos stay on your phone.",
-          "cameraPermission": "NorCalHunt uses the camera so you can attach a photo of your birds or blind to a hunt in your logbook. Photos stay on your phone.",
+          "photosPermission": "Local Hunts lets you pick a photo from your library to attach to a hunt in your logbook. Photos stay on your phone.",
+          "cameraPermission": "Local Hunts uses the camera so you can attach a photo of your birds or blind to a hunt in your logbook. Photos stay on your phone.",
           "microphonePermission": false
         }
       ],

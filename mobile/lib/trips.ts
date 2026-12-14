@@ -324,7 +324,7 @@ function markMissing() {
 
 export type SyncResult = { ok: true; pushed: number; dropped: number; trips: number } | { ok: false; reason: "off" | "signed_out" | "missing_tables" | "busy" | "error"; message: string };
 
-const LOCAL_ONLY = "Trips are saved on this phone. Sharing them with friends turns on once the NorCalHunt server has trips.";
+const LOCAL_ONLY = "Trips are saved on this phone. Sharing them with friends turns on once the Local Hunts server has trips.";
 export const TRIPS_LOCAL_LINE = LOCAL_ONLY;
 
 let syncTimer: ReturnType<typeof setTimeout> | null = null;

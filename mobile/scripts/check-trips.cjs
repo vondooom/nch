@@ -345,6 +345,7 @@ const noLeak = (v, secrets) => {
   await check("trip codes: format, parse from link / path / typed", () => {
     for (let i = 0; i < 50; i++) assert.match(core.makeTripCode(), core.TRIP_CODE_RE);
     assert.equal(core.parseTripInput("norcalhunt://trip/abcd-efgh"), "ABCD-EFGH");
+    assert.equal(core.parseTripInput("localhunts://trip/abcd-efgh"), "ABCD-EFGH");
     assert.equal(core.parseTripInput("https://x.y/trip/ABCDEFGH?x=1"), "ABCD-EFGH");
     assert.equal(core.parseTripInput(" abcd efgh "), "ABCD-EFGH");
     assert.equal(core.parseTripInput("ABC-DEF"), null, "group code isn't a trip code");
@@ -617,7 +618,13 @@ const noLeak = (v, secrets) => {
     assert.match(readApp("_layout.tsx"), /name="trip\/\[code\]"/);
     for (const r of ["trips/index", "trips/new", "trips/[id]"]) assert.ok(readApp("_layout.tsx").includes(`name="${r}"`), `${r} not in the stack`);
     const json = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8"));
-    assert.equal(json.expo.scheme, "norcalhunt");
+    // norcalhunt stays first (existing links + TRIP_LINK_PREFIX); localhunts is an extra alias.
+    const schemes = [].concat(json.expo.scheme);
+    assert.equal(schemes[0], "norcalhunt");
+    assert.ok(schemes.includes("localhunts"), "localhunts alias scheme missing");
+    assert.equal(json.expo.slug, "norcalhunt");
+    assert.equal(json.expo.ios.bundleIdentifier, "com.norcalhunts.app");
+    assert.equal(json.expo.android.package, "com.norcalhunts.app");
   });
   await check("invite preview screen only reads the preview — no meet point, pins, notes, checklist or names", () => {
     const src = readApp("trip/[code].tsx");
