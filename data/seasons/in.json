@@ -379,6 +379,34 @@
     "notes": "Open counties are listed in the guide, not recorded here. Years as printed in the source."
   },
   {
+    "id": "in-turkey-spring-2027",
+    "state": "IN",
+    "species": "turkey",
+    "seasonName": "Wild Turkey, Spring",
+    "zone": null,
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-17",
+        "close": "2027-04-18",
+        "note": "youth"
+      },
+      {
+        "open": "2027-04-21",
+        "close": "2027-05-09",
+        "note": "spring"
+      }
+    ],
+    "bagLimit": "1 bearded or male turkey per hunter in youth/spring season",
+    "possessionLimit": null,
+    "agency": "IDNR (Indiana)",
+    "sourceTitle": "Indiana DNR, Hunting & Trapping Seasons (April 2026-March 2027)",
+    "sourceUrl": "https://www.in.gov/dnr/fish-and-wildlife/files/fw-hunting_trapping_seasons.pdf",
+    "sourceQuote": "Youth | April 17 & 18, 2027 | 1 bearded or male turkey per hunter in youth/spring season | Spring | April 21 – May 9 2027",
+    "checkedDate": "2026-12-14",
+    "notes": "The season card does not print an area on the youth or spring rows. The bag is one wrapped line in the bag column: 1 bearded or male turkey per hunter in youth/spring season. The spring date line prints April 21 to May 9 2027, with no comma before the year. A separate turkey license is needed for the spring and fall turkey season."
+  },
+  {
     "id": "in-deer-youth-2026",
     "state": "IN",
     "species": "deer",
