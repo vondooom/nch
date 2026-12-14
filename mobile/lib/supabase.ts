@@ -108,7 +108,7 @@ const missingVisibility = (e: PostgrestError) => /visibility/.test(e.message) &&
  * catch, nights and county live in `payload` (jsonb), so no column is needed.
  * The camp site sits in payload.blind and the water / campground in
  * payload.locationName, which the server's nch_redact_hunt_payload() already
- * strips for friends and the public. 20261209_trips.sql (not applied) only
+ * strips for friends and the public. 20261209_trips.sql (applied) only
  * adds a generated `activity` column for server-side filtering.
  * Upserts on id, so an edited hunt updates its row instead of duplicating it.
  * team_code is the normalized key; the payload keeps the name as typed.

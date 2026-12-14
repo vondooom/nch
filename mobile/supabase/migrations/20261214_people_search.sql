@@ -1,6 +1,6 @@
 -- ============================================================================
--- NOT APPLIED. DO NOT APPLY without Chris OK.
--- Do not `supabase db push`, psql, or paste this into any project's SQL editor.
+-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo (2026-12-14). Any further change needs Chris OK.
+-- Do not re-run it (`supabase db push`, psql, SQL editor) without Chris OK.
 -- For the dedicated NorCalHunt Supabase project ONLY.
 --
 -- Apply order on the NorCalHunt project:

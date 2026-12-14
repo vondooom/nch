@@ -1,6 +1,6 @@
 -- ============================================================================
--- NOT APPLIED. DO NOT APPLY without Chris OK.
--- For a FUTURE, dedicated NorCalHunt Supabase project ONLY. Never run this
+-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo (verified 2026-12-14). Any further change needs Chris OK.
+-- For the dedicated NorCalHunt Supabase project ONLY. Never run this
 -- against any other app's project (the borrowed project the app used to point
 -- at is not NorCalHunt's and must not be touched).
 --

@@ -92,7 +92,11 @@ require.extensions[".ts"] = (module, filename) => {
   const sql = raw.replace(/--[^\n]*/g, ""); // code only, comments stripped
   const fnDecl = "public.nch_people_search(text, integer)";
 
-  await check("marked NOT APPLIED", () => assert.match(raw, /NOT APPLIED/));
+  await check("header marks it APPLIED to the NorCalHunt project only", () => {
+    assert.match(raw, /^-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo \(2026-12-14\)\. Any further change needs Chris OK\./m);
+    assert.match(raw, /For the dedicated NorCalHunt Supabase project ONLY/);
+    assert.doesNotMatch(raw, /NOT APPLIED/);
+  });
   await check("REVOKE ALL from public and anon", () =>
     assert.match(sql, new RegExp(`revoke all on function ${fnDecl.replace(/[().]/g, "\\$&")} from public, anon;`)));
   await check("GRANT EXECUTE to authenticated only", () => {

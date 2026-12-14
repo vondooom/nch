@@ -5,7 +5,7 @@ Everything is built, prebuilt (`ios/`), and archived at `/tmp/NorCalHunt.xcarchi
 - **App Name:** `Local Hunts` (home-screen name from `app.json`; the App Store Connect record name is set separately — see below). The Xcode workspace/scheme and archive paths below still say `NorCalHunt` until the next `expo prebuild --clean` regenerates `ios/`.
 - **Bundle ID:** `com.norcalhunts.app`
 - **Apple Team ID:** `JSNAXH9XX2` (Siki Holding Corp)
-- **Version / Build:** `1.0.0` (`buildNumber: "1"`)
+- **Version / Build:** `1.0.0` (`buildNumber: "9"`, Android `versionCode` 5)
 - **Encryption Flag:** `ITSAppUsesNonExemptEncryption = false` (already set in `app.json`, skips the export-compliance prompt on TestFlight)
 - **Background Location:** `UIBackgroundModes = ["location"]` + iOS location & compass strings pre-configured
 

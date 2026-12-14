@@ -1,5 +1,6 @@
 -- ============================================================================
--- DO NOT APPLY without Chris OK.
+-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo (verified 2026-12-14). Any further change needs Chris OK.
+-- Never apply this to any other project.
 -- ============================================================================
 -- NorCalHunt Build 4 · per-user hunt logs behind Supabase Auth (email OTP).
 --

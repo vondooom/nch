@@ -1,5 +1,6 @@
 -- ============================================================================
--- DO NOT APPLY without Chris OK.
+-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo (verified 2026-12-14). Any further change needs Chris OK.
+-- Never apply this to any other project.
 -- DO NOT APPLY until 20261106_hunt_logs_auth.sql (hunt_logs auth lockdown)
 -- has been applied and verified first. This file depends on hunt_logs.user_id
 -- and on the anon policies on hunt_logs being gone.

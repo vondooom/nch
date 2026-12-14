@@ -1,6 +1,7 @@
 -- ============================================================================
--- NOT APPLIED. DO NOT APPLY without Chris OK.
--- Do not `supabase db push`, psql, or paste this into any project's SQL editor.
+-- APPLIED to NorCalHunt project buphicdjkmmswuifmkyo (2026-12-09). Any further change needs Chris OK.
+-- Never apply this to any other project.
+-- Do not re-run it (`supabase db push`, psql, SQL editor) without Chris OK.
 --
 -- Apply order on the NorCalHunt project:
 --   supabase/schema.sql
@@ -64,7 +65,7 @@ commit;
 
 
 -- ============================================================================
--- 2. TRIPS (NOT APPLIED). Plan a hunt / fish / camp trip with friends: who's
+-- 2. TRIPS (APPLIED 2026-12-09). Plan a hunt / fish / camp trip with friends: who's
 --    going, when and where to meet, who's bringing what, updates, and pins.
 --
 --    nch_trips          one row per trip (owner_id = the organizer)
