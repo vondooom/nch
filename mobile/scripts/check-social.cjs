@@ -118,6 +118,7 @@ async function check(name, fn) {
     fetchMyServerProfile: () => social.fetchMyServerProfile(),
     applyDefaultPrivacy: () => social.applyDefaultPrivacy("public"),
     searchHunters: () => social.searchHunters("chris"),
+    searchPeople: () => social.searchPeople("chris"),
     getHunter: () => social.getHunter({ userId: uid }),
     requestFollow: () => social.requestFollow(uid),
     respondToFollow: () => social.respondToFollow(uid, true),
@@ -135,7 +136,7 @@ async function check(name, fn) {
     redeemInvite: () => social.redeemInvite("ABCDE-FGHJK"),
   };
   // Pure helpers: no network, nothing to gate.
-  const PURE = new Set(["connectState", "hunterName", "invitableRoles", "cleanInviteInput", "parseInviteInput", "inviteLink", "inviteShareText", "inviteStatus"]);
+  const PURE = new Set(["connectState", "hunterName", "invitableRoles", "cleanInviteInput", "parseInviteInput", "inviteLink", "inviteShareText", "inviteStatus", "normalizePeopleQuery", "isNetworkError", "followButtonFor"]);
 
   await check("every exported social function is covered here", () => {
     const fns = Object.entries(social).filter(([, v]) => typeof v === "function").map(([k]) => k);

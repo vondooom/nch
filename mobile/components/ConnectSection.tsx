@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { spacing, type } from "@/constants/theme";
 import { Card, ListRow, SectionLabel } from "@/components/ui";
 import { ConnectGate, useConnectState } from "@/components/Connect";
+import { PeopleSearch } from "@/components/PeopleSearch";
 import { useMyProfile } from "@/lib/profile";
 import { myFollows } from "@/lib/social";
 
@@ -33,7 +34,7 @@ export function ConnectSection() {
     }
     setNote(null);
     try {
-      await Share.share({ message: `I'm @${profile.handle} on NorCalHunt. Friends → Find hunters.` });
+      await Share.share({ message: `I'm @${profile.handle} on NorCalHunt — search for me on the Friends tab.` });
     } catch (e) {
       setNote(e instanceof Error ? e.message : String(e));
     }
@@ -44,10 +45,9 @@ export function ConnectSection() {
   return (
     <View>
       <SectionLabel>Friends</SectionLabel>
-      {!ready ? <ConnectGate state={state} /> : null}
+      {!ready ? <ConnectGate state={state} /> : <PeopleSearch />}
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="newspaper-outline" title="Friends feed" subtitle={off("Friends' hunts, fishing and camps you're allowed to see")} onPress={() => router.push("/feed")} muted={!ready} />
-        <ListRow icon="search" title="Find hunters" subtitle={off("By name or @handle")} onPress={() => router.push("/search")} muted={!ready} />
         <ListRow
           icon="people-outline"
           title="Requests & friends"

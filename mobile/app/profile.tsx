@@ -189,7 +189,7 @@ export default function ProfileScreen() {
           label="Share my handle"
           icon="share-outline"
           variant="ghost"
-          onPress={() => void Share.share({ message: `I'm @${profile.handle} on NorCalHunt. Friends → Find hunters.` }).catch(() => {})}
+          onPress={() => void Share.share({ message: `I'm @${profile.handle} on NorCalHunt — search for me on the Friends tab.` }).catch(() => {})}
           style={{ marginTop: spacing.sm }}
         />
       ) : null}

@@ -508,7 +508,7 @@ function FriendPicker({ trip, onDone }: { trip: Trip; onDone: Done }) {
   if (!friends) return <Loading />;
   const onTrip = new Set(trip.members.map((m) => m.userId));
   const avail = friends.filter((f) => !onTrip.has(f.userId));
-  if (!friends.length) return <Text style={type.body}>No friends yet. Friends are people you follow who follow you back — find them under Friends → Find hunters. Or share the trip link.</Text>;
+  if (!friends.length) return <Text style={type.body}>No friends yet. Friends are people you follow who follow you back — search for them on the Friends tab. Or share the trip link.</Text>;
   if (!avail.length) return <Text style={type.body}>All your friends are already on this trip.</Text>;
 
   async function invite() {

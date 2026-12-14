@@ -30,7 +30,7 @@ export const CONNECT_SIGN_IN = "Sign in to find hunters and share your log.";
 
 // ── result type ──────────────────────────────────────────────────────────
 
-export type Fail = { ok: false; reason: "off" | "signed_out" | "error"; message: string };
+export type Fail = { ok: false; reason: "off" | "signed_out" | "error" | "offline" | "unavailable"; message: string };
 export type Result<T> = { ok: true; data: T } | Fail;
 
 const OFF: Fail = { ok: false, reason: "off", message: CONNECT_OFF_LINE };
@@ -135,6 +135,82 @@ export function searchHunters(q: string): Promise<Result<HunterProfile[]>> {
     const { data, error } = await sb.rpc("nch_search_hunters", { q: query, lim: 25 });
     if (error) return err(error.message);
     return ok(((data ?? []) as ProfileRow[]).map(toProfile).filter((p) => p.userId !== uid));
+  });
+}
+
+// ── people search (Friends tab) ──────────────────────────────────────────
+//
+// nch_people_search (20261214) returns public columns only: user_id, handle,
+// display_name, home_area. Until that migration is deployed this falls back to
+// nch_search_hunters (20261113, RLS-respecting, security invoker) and keeps
+// only those same four columns. If neither exists: "Search isn't available
+// yet". The follow state for the buttons comes from nch_follows, where RLS
+// only returns rows the caller is part of.
+
+export const PEOPLE_SEARCH_MIN = 2;
+export const PEOPLE_SEARCH_LIMIT = 20;
+export const PEOPLE_SEARCH_DEBOUNCE_MS = 300;
+export const PEOPLE_SEARCH_OFFLINE = "Search needs a connection";
+export const PEOPLE_SEARCH_UNAVAILABLE = "Search isn't available yet";
+
+export type PersonHit = HunterProfile & { iFollow: FollowStatus | null; followsMe: FollowStatus | null };
+
+/** Trim, drop a leading @, cap at 40. "" when it's too short to search. */
+export function normalizePeopleQuery(q: string): string {
+  const s = q.trim().replace(/^@+/, "").trim().slice(0, 40);
+  return s.length >= PEOPLE_SEARCH_MIN ? s : "";
+}
+
+/** fetch() failing outright (no network), as supabase-js reports it. */
+export function isNetworkError(message: string | undefined | null): boolean {
+  return !!message && /network request failed|failed to fetch|networkerror|load failed|internet connection appears to be offline|network is unreachable/i.test(message);
+}
+
+/** PostgREST / Postgres "that function doesn't exist" (not deployed yet). */
+const isMissingFn = (e: { code?: string; message?: string } | null) =>
+  !!e && (e.code === "PGRST202" || e.code === "42883" || /could not find the function/i.test(e.message ?? ""));
+
+export type FollowButton = { label: "Friends" | "Following" | "Requested" | "Add friend" | "Follow"; canPress: boolean };
+
+/** What the result row's button says. Only "Add friend" / "Follow" do anything; the rest are status. */
+export function followButtonFor(h: Pick<PersonHit, "iFollow" | "followsMe">): FollowButton {
+  if (h.iFollow === "accepted") return { label: h.followsMe === "accepted" ? "Friends" : "Following", canPress: false };
+  if (h.iFollow === "pending") return { label: "Requested", canPress: false };
+  // Following back someone who follows you makes you friends.
+  return { label: h.followsMe === "accepted" ? "Add friend" : "Follow", canPress: true };
+}
+
+/** Friends tab search. Signed-in only; never returns the caller. */
+export function searchPeople(q: string): Promise<Result<PersonHit[]>> {
+  const query = normalizePeopleQuery(q);
+  if (!query) return Promise.resolve(ok([]));
+  return withSession(async (sb, uid) => {
+    let res = await sb.rpc("nch_people_search", { q: query, lim: PEOPLE_SEARCH_LIMIT });
+    if (isMissingFn(res.error)) res = await sb.rpc("nch_search_hunters", { q: query, lim: PEOPLE_SEARCH_LIMIT });
+    if (res.error) {
+      if (isMissingFn(res.error)) return { ok: false, reason: "unavailable", message: PEOPLE_SEARCH_UNAVAILABLE };
+      if (isNetworkError(res.error.message)) return { ok: false, reason: "offline", message: PEOPLE_SEARCH_OFFLINE };
+      return err(res.error.message);
+    }
+    // Public columns only, whichever function answered.
+    const people = ((res.data ?? []) as Partial<ProfileRow>[])
+      .filter((r): r is Partial<ProfileRow> & { user_id: string } => typeof r.user_id === "string" && r.user_id !== uid)
+      .slice(0, PEOPLE_SEARCH_LIMIT)
+      .map((r) => ({ userId: r.user_id, handle: r.handle ?? "", displayName: r.display_name ?? "", homeArea: r.home_area ?? "", userTypes: [] as UserTypeId[] }));
+    if (!people.length) return ok([]);
+    const ids = people.map((p) => p.userId).join(",");
+    const f = await sb
+      .from("nch_follows")
+      .select("follower_id, followee_id, status")
+      .or(`and(follower_id.eq.${uid},followee_id.in.(${ids})),and(followee_id.eq.${uid},follower_id.in.(${ids}))`);
+    if (f.error) return isNetworkError(f.error.message) ? { ok: false, reason: "offline", message: PEOPLE_SEARCH_OFFLINE } : err(f.error.message);
+    const mine = new Map<string, FollowStatus>();
+    const theirs = new Map<string, FollowStatus>();
+    for (const r of (f.data ?? []) as { follower_id: string; followee_id: string; status: FollowStatus }[]) {
+      if (r.follower_id === uid) mine.set(r.followee_id, r.status);
+      else theirs.set(r.follower_id, r.status);
+    }
+    return ok(people.map((p) => ({ ...p, iFollow: mine.get(p.userId) ?? null, followsMe: theirs.get(p.userId) ?? null })));
   });
 }
 
