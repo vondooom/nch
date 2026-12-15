@@ -32,6 +32,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sb.auth
       .getSession()
       .then(({ data }) => live && setSession(data.session))
+      // Unreadable stored session: treat as signed out instead of an unhandled rejection.
+      .catch(() => live && setSession(null))
       .finally(() => live && setLoading(false));
     const { data: sub } = sb.auth.onAuthStateChange((_event, s) => setSession(s));
     // Token refresh only while the app is in front (Supabase's RN guidance).

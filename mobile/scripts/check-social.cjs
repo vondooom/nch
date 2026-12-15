@@ -117,7 +117,6 @@ async function check(name, fn) {
     saveServerProfile: () => social.saveServerProfile(profile, []),
     fetchMyServerProfile: () => social.fetchMyServerProfile(),
     applyDefaultPrivacy: () => social.applyDefaultPrivacy("public"),
-    searchHunters: () => social.searchHunters("chris"),
     searchPeople: () => social.searchPeople("chris"),
     getHunter: () => social.getHunter({ userId: uid }),
     requestFollow: () => social.requestFollow(uid),

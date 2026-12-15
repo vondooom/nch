@@ -127,25 +127,14 @@ export function applyDefaultPrivacy(v: Visibility): Promise<Result<null>> {
   });
 }
 
-/** Name or handle. Server-side search (nch_search_hunters) — nothing is cached or invented here. */
-export function searchHunters(q: string): Promise<Result<HunterProfile[]>> {
-  const query = q.trim().replace(/^@/, "").slice(0, 40);
-  if (query.length < 2) return Promise.resolve(ok([]));
-  return withSession(async (sb, uid) => {
-    const { data, error } = await sb.rpc("nch_search_hunters", { q: query, lim: 25 });
-    if (error) return err(error.message);
-    return ok(((data ?? []) as ProfileRow[]).map(toProfile).filter((p) => p.userId !== uid));
-  });
-}
-
 // ── people search (Friends tab) ──────────────────────────────────────────
 //
 // nch_people_search (20261214) returns public columns only: user_id, handle,
-// display_name, home_area. Until that migration is deployed this falls back to
-// nch_search_hunters (20261113, RLS-respecting, security invoker) and keeps
-// only those same four columns. If neither exists: "Search isn't available
-// yet". The follow state for the buttons comes from nch_follows, where RLS
-// only returns rows the caller is part of.
+// display_name, home_area, and never the caller. It's the only search RPC the
+// app calls (nch_search_hunters is a deprecated alias kept for old builds,
+// narrowed to the same columns in 20261215_security_lockdown). If it isn't
+// there: "Search isn't available yet". The follow state for the buttons comes
+// from nch_follows, where RLS only returns rows the caller is part of.
 
 export const PEOPLE_SEARCH_MIN = 2;
 export const PEOPLE_SEARCH_LIMIT = 20;
@@ -185,14 +174,13 @@ export function searchPeople(q: string): Promise<Result<PersonHit[]>> {
   const query = normalizePeopleQuery(q);
   if (!query) return Promise.resolve(ok([]));
   return withSession(async (sb, uid) => {
-    let res = await sb.rpc("nch_people_search", { q: query, lim: PEOPLE_SEARCH_LIMIT });
-    if (isMissingFn(res.error)) res = await sb.rpc("nch_search_hunters", { q: query, lim: PEOPLE_SEARCH_LIMIT });
+    const res = await sb.rpc("nch_people_search", { q: query, lim: PEOPLE_SEARCH_LIMIT });
     if (res.error) {
       if (isMissingFn(res.error)) return { ok: false, reason: "unavailable", message: PEOPLE_SEARCH_UNAVAILABLE };
       if (isNetworkError(res.error.message)) return { ok: false, reason: "offline", message: PEOPLE_SEARCH_OFFLINE };
       return err(res.error.message);
     }
-    // Public columns only, whichever function answered.
+    // Public columns only, even if the server ever sends more.
     const people = ((res.data ?? []) as Partial<ProfileRow>[])
       .filter((r): r is Partial<ProfileRow> & { user_id: string } => typeof r.user_id === "string" && r.user_id !== uid)
       .slice(0, PEOPLE_SEARCH_LIMIT)

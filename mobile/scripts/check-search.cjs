@@ -6,10 +6,13 @@
 //    columns only (no email / phone / auth.users), LIKE wildcards escaped,
 //    limit capped at 20, caller excluded, fixed search_path, idempotent.
 // 2. lib/social.ts searchPeople(): runs the real TypeScript (via sucrase) against
-//    a fake supabase client. Covers the min length, the fallback to
-//    nch_search_hunters when the new RPC isn't deployed, "unavailable" when
-//    neither is, "offline" on network errors, the caller and non-public
-//    columns dropped, and follow state.
+//    a fake supabase client. Covers the min length, nch_people_search as the
+//    only RPC (no fallback to nch_search_hunters), "unavailable" when it isn't
+//    deployed, "offline" on network errors, the caller and non-public columns
+//    dropped, and follow state.
+// 4. Migration 20261215_security_lockdown.sql: nch_search_hunters narrowed to
+//    the same four public columns, authenticated-only, wrapper over
+//    nch_people_search; guard triggers; anon revokes.
 // 3. UI: debounce present, no request while offline, offline / unavailable
 //    messages, Friends tab wiring.
 // Never connects anywhere and never reads keys.
@@ -190,24 +193,30 @@ require.extensions[".ts"] = (module, filename) => {
     assert.equal(social.followButtonFor(r.data[1]).label, "Add friend");
     assert.match(followFilter, new RegExp(`follower_id\\.eq\\.${ME}`));
   });
-  await check("new RPC not deployed → falls back to nch_search_hunters", async () => {
+  await check("only nch_people_search is called; extra server columns are dropped", async () => {
     rpcCalls.length = 0;
     fake = {
       ...fake,
       follows: [],
-      rpc: async (fn) =>
-        fn === "nch_people_search"
-          ? { data: null, error: { code: "PGRST202", message: "Could not find the function public.nch_people_search" } }
-          : { data: [{ user_id: A, handle: "chris", display_name: "Chris", home_area: "", user_types: ["refuge_rat"], logbook_privacy: "public", updated_at: "x" }], error: null },
+      rpc: async () => ({ data: [{ user_id: A, handle: "chris", display_name: "Chris", home_area: "", user_types: ["refuge_rat"], logbook_privacy: "public", updated_at: "x" }], error: null }),
     };
     const r = await social.searchPeople("chr");
-    assert.deepEqual(rpcCalls.map((c) => c.fn), ["nch_people_search", "nch_search_hunters"]);
+    assert.deepEqual(rpcCalls.map((c) => c.fn), ["nch_people_search"]);
     assert.equal(r.ok, true);
     assert.equal(r.data.length, 1);
     assert.deepEqual(r.data[0].userTypes, []);
+    assert.ok(!JSON.stringify(r.data).match(/logbook|updated_at|refuge_rat/), "non-public column leaked");
     assert.equal(social.followButtonFor(r.data[0]).label, "Follow");
   });
-  await check("neither RPC deployed → unavailable (\"Search isn't available yet\")", async () => {
+  await check("RPC not deployed → unavailable, no fallback to nch_search_hunters", async () => {
+    rpcCalls.length = 0;
+    fake = { ...fake, rpc: async () => ({ data: null, error: { code: "PGRST202", message: "Could not find the function public.nch_people_search" } }) };
+    const r = await social.searchPeople("chr");
+    assert.deepEqual(rpcCalls.map((c) => c.fn), ["nch_people_search"]);
+    assert.equal(r.ok, false);
+    assert.equal(r.reason, "unavailable");
+  });
+  await check("not deployed → unavailable (\"Search isn't available yet\")", async () => {
     fake = { ...fake, rpc: async () => ({ data: null, error: { code: "PGRST202", message: "Could not find the function" } }) };
     const r = await social.searchPeople("chr");
     assert.equal(r.ok, false);
@@ -255,6 +264,31 @@ require.extensions[".ts"] = (module, filename) => {
   await check("Friends tab shows the search box (signed-in only)", () => {
     assert.match(read("components/ConnectSection.tsx"), /!ready \? <ConnectGate state=\{state\} \/> : <PeopleSearch \/>/);
     assert.match(ui, /if \(!ready\) return null;/);
+  });
+
+  // ── 4. security lockdown migration ────────────────────────────────────
+  console.log("Lockdown migration (20261215)");
+  const lock = read("supabase/migrations/20261215_security_lockdown.sql");
+  await check("nch_search_hunters: same four public columns as nch_people_search", () => {
+    assert.match(lock, /drop function if exists public\.nch_search_hunters\(text, integer\);/);
+    assert.match(lock, /create function public\.nch_search_hunters\(q text, lim integer default 20\)\s*returns table \(user_id uuid, handle text, display_name text, home_area text\)/);
+    assert.match(lock, /from public\.nch_people_search\(q, lim\) s;/);
+    assert.ok(!/setof public\.nch_profiles|select p\.\*/i.test(lock), "still returns whole profile rows");
+  });
+  await check("nch_search_hunters: authenticated-only, fixed search_path", () => {
+    assert.match(lock, /security invoker set search_path = ''/);
+    assert.match(lock, /revoke all on function public\.nch_search_hunters\(text, integer\) from public, anon;/);
+    assert.match(lock, /grant execute on function public\.nch_search_hunters\(text, integer\) to authenticated;/);
+    assert.ok(!/^grant [^;\n]*nch_search_hunters[^;\n]* to [^;\n]*anon/im.test(lock), "granted to anon");
+  });
+  await check("guard triggers + anon revokes, one transaction", () => {
+    for (const t of ["nch_trip_members_guard", "nch_follows_guard", "nch_group_invites_guard", "nch_trip_pins_guard", "blinds_guard"]) {
+      assert.match(lock, new RegExp(`drop trigger if exists ${t} on`));
+      assert.match(lock, new RegExp(`create trigger ${t} before update on`));
+    }
+    assert.match(lock, /revoke all on all tables\s+in schema public from anon;/);
+    assert.match(lock, /^begin;/m);
+    assert.match(lock, /^commit;/m);
   });
 
   console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
