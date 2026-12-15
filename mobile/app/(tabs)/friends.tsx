@@ -115,7 +115,7 @@ export default function FriendsScreen() {
       <SectionLabel>Account</SectionLabel>
       <Card>
         {session ? (
-          <Text style={type.body}>Signed in as {user?.email ?? "your account"}. Sign out from the Logbook.</Text>
+          <Text style={type.body}>Signed in as {user?.email ?? "your account"}.</Text>
         ) : (
           <>
             <Text style={[type.body, { marginBottom: spacing.md }]}>
@@ -126,6 +126,15 @@ export default function FriendsScreen() {
             {isSupabaseConfigured ? <Button label="Sign in" icon="log-in-outline" onPress={() => router.push("/sign-in")} /> : null}
           </>
         )}
+      </Card>
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow
+          icon="settings-outline"
+          title="Settings"
+          subtitle={session ? "Account, blocked hunters, privacy, delete account" : "Privacy, terms, support"}
+          onPress={() => router.push("/settings")}
+          last
+        />
       </Card>
     </Screen>
   );

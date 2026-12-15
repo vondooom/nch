@@ -80,6 +80,12 @@ async function boot() {
   set({ types: cleanTypes(types), promptDismissed: dismissed, loaded: true });
 }
 
+/** Account deleted: back to a fresh install (storage is cleared by lib/localData.ts). */
+export function resetUserTypesStore() {
+  booted = true;
+  set({ types: [], promptDismissed: false, loaded: true });
+}
+
 export async function setUserTypes(types: UserTypeId[]) {
   const clean = cleanTypes(types);
   set({ types: clean });

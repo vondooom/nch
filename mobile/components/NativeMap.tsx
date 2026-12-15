@@ -1,5 +1,5 @@
 import MapView, { Circle, Marker, Polyline, PROVIDER_DEFAULT } from "react-native-maps";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { colors } from "@/constants/theme";
 import { LatLon } from "@/lib/geo";
 import { TrackPoint } from "@/lib/track";
@@ -9,7 +9,10 @@ import { Waypoint, WAYPOINT_KINDS } from "@/lib/waypoints";
 // Metro resolves NativeMap.web.tsx for the web bundle, so react-native-maps is
 // never pulled into `expo export --platform web`.
 
-export const nativeMapAvailable = true;
+// Android's default provider is Google Maps, which crashes without a Maps API
+// key (none is configured in app.json). Until one is, Android uses the
+// built-in tactical map only.
+export const nativeMapAvailable = Platform.OS === "ios";
 
 type Props = {
   center: LatLon;

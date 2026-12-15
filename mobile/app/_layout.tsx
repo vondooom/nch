@@ -43,6 +43,8 @@ export default function RootLayout() {
             <Stack.Screen name="requests" />
             <Stack.Screen name="feed" />
             <Stack.Screen name="hunter/[id]" />
+            {/* Build 10 · account, blocked hunters, legal links, delete account. */}
+            <Stack.Screen name="settings" />
             <Stack.Screen name="invite/index" />
             <Stack.Screen name="invite/[code]" />
           </Stack>

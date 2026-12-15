@@ -94,6 +94,12 @@ export function bootProfile(): Promise<void> {
 
 export const getMyProfile = () => state.profile;
 
+/** Account deleted: forget the in-memory profile (storage is cleared by lib/localData.ts). */
+export function resetProfileStore() {
+  booting = Promise.resolve();
+  set({ profile: EMPTY, loaded: true });
+}
+
 /** Save locally. Returns the cleaned profile that was stored. */
 export async function saveMyProfile(patch: Partial<MyProfile>): Promise<MyProfile> {
   await bootProfile();

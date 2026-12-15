@@ -2,8 +2,11 @@ import { createContext, ReactNode, useContext, useEffect, useMemo, useState } fr
 import { AppState } from "react-native";
 import { isAuthSessionMissingError, type Session, type User } from "@supabase/supabase-js";
 import { getSupabase, isSupabaseConfigured, SYNC_OFF_LINE } from "./supabase";
+import { wipeLocalData } from "./localData";
+import { deleteMyAccount } from "./moderation";
 
-// Supabase Auth, email one-time code. The session persists in AsyncStorage
+// Supabase Auth, email one-time code (plus password sign-in for existing
+// accounts that have one — the App Review account). The session persists in AsyncStorage
 // (see getSupabase), so a hunter signs in once per phone. Signed out, the
 // logbook still works — it just stays on the phone.
 
@@ -14,7 +17,11 @@ type Auth = {
   /** Emails a 6-digit code. Creates the account on first use. */
   signInWithEmail: (email: string) => Promise<void>;
   verifyOtp: (email: string, token: string) => Promise<void>;
+  /** Existing accounts that have a password (e.g. the App Review account). No sign-up. */
+  signInWithPassword: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Deletes the account on the server, then signs out and wipes this phone's data. */
+  deleteAccount: () => Promise<void>;
 };
 
 const OFF = SYNC_OFF_LINE;
@@ -65,6 +72,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!isSupabaseConfigured) throw new Error(OFF);
         const { error } = await getSupabase().auth.verifyOtp({ email: email.trim(), token: token.trim(), type: "email" });
         if (error) throw new Error(error.message);
+      },
+      async signInWithPassword(email, password) {
+        if (!isSupabaseConfigured) throw new Error(OFF);
+        const { error } = await getSupabase().auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw new Error(/invalid login credentials/i.test(error.message) ? "Wrong email or password." : error.message);
+      },
+      async deleteAccount() {
+        if (!isSupabaseConfigured) throw new Error(OFF);
+        const r = await deleteMyAccount();
+        if (!r.ok) throw new Error(r.message);
+        // The login is gone server-side; drop the local session (refresh token is dead anyway).
+        await getSupabase()
+          .auth.signOut({ scope: "local" })
+          .catch(() => {});
+        await wipeLocalData();
+        setSession(null);
       },
       async signOut() {
         if (!isSupabaseConfigured) return;

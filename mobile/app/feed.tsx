@@ -5,7 +5,8 @@ import { spacing, type } from "@/constants/theme";
 import { Button, Chip, Screen } from "@/components/ui";
 import { BackHeader, ConnectGate, ErrorLine, HuntViewCard, Loading, useConnectState } from "@/components/Connect";
 import { Activity, ACTIVITIES } from "@/lib/huntLog";
-import { FeedItem, friendFeed } from "@/lib/social";
+import { ModerationMenu } from "@/components/Moderation";
+import { FeedItem, friendFeed, hunterName } from "@/lib/social";
 
 // Recent hunts, fishing and camps from hunters you follow — only what each one
 // lets you see, redacted through lib/privacy.ts (coarse area unless you share
@@ -55,7 +56,19 @@ export default function FeedScreen() {
           ) : null}
           {items?.length && !shown?.length ? <Text style={type.body}>Nothing in this filter yet.</Text> : null}
           {shown?.map((it) => (
-            <HuntViewCard key={`${it.author.userId}-${it.view.id}`} v={it.view} author={it.author} />
+            <HuntViewCard
+              key={`${it.author.userId}-${it.view.id}`}
+              v={it.view}
+              author={it.author}
+              menu={
+                <ModerationMenu
+                  userId={it.author.userId}
+                  name={hunterName(it.author)}
+                  target={{ type: "hunt", id: it.view.id }}
+                  onBlockChange={(b) => b && setItems((list) => list?.filter((x) => x.author.userId !== it.author.userId) ?? list)}
+                />
+              }
+            />
           ))}
           {items?.length ? <Button label="Refresh" icon="refresh" variant="ghost" onPress={() => void load()} style={{ marginTop: spacing.sm }} /> : null}
         </>

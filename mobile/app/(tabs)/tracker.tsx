@@ -69,6 +69,7 @@ import { cardinal, distanceMeters, LatLon } from "@/lib/geo";
 import { shootWindow } from "@/lib/sun";
 import { useWeather } from "@/lib/useWeather";
 import { newId } from "@/lib/waypoints";
+import { useLocalDataEpoch } from "@/lib/localData";
 import { confirm } from "@/lib/confirm";
 import { isSupabaseConfigured, onLegacySchema, pullMyHunts, pushHunts, SIGN_IN_TO_SYNC, SYNC_OFF_LINE } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
@@ -200,6 +201,8 @@ export default function TrackerScreen() {
   const { map: weather } = useWeather();
   const { session, user, signOut } = useAuth();
 
+  // Re-run after an account deletion wipes the phone (lib/localData.ts).
+  const dataEpoch = useLocalDataEpoch();
   useEffect(() => {
     loadLogs().then(setHunts);
     loadSpots().then(setStoredSpots);
@@ -207,7 +210,7 @@ export default function TrackerScreen() {
       setTeamCode(c);
       setDraft((d) => ({ ...d, teamCode: c }));
     });
-  }, []);
+  }, [dataEpoch]);
 
   // `hunts` is the whole logbook (hunt, fish, camp). Bird stats, spots, groups,
   // blinds and the leaderboard only ever see the hunts.

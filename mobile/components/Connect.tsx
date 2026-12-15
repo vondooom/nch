@@ -119,7 +119,7 @@ const REDACTED_LINE: Record<Activity, string> = {
 };
 
 /** One entry as the viewer is allowed to see it. No detail → no spot, no names, no notes. */
-export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfile }) {
+export function HuntViewCard({ v, author, menu }: { v: HuntView; author?: HunterProfile; /** e.g. the Report / Block menu, next to the author. */ menu?: ReactNode }) {
   const weather = [v.sky, v.windMph ? `${Math.round(v.windMph)} mph ${cardinal(v.windDir)}` : "", v.tempF ? `${Math.round(v.tempF)}°F` : ""]
     .filter(Boolean)
     .join(" · ");
@@ -134,7 +134,7 @@ export function HuntViewCard({ v, author }: { v: HuntView; author?: HunterProfil
     a === "fish" ? [fishSummary(v.fish), FISH_METHODS.find((m) => m.id === v.fishMethod)?.label].filter(Boolean).join(" · ") : "";
   return (
     <Card style={styles.huntCard}>
-      {author ? <HunterRow p={author} /> : null}
+      {author ? <HunterRow p={author} right={menu} /> : null}
       <View style={styles.huntHead}>
         <View style={styles.flex}>
           <View style={styles.dateRow}>

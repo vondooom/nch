@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { colors, spacing, type } from "@/constants/theme";
-import { Button, Card, Screen, SectionLabel, Stat } from "@/components/ui";
-import { ActivityMixTiles, BackHeader, ConnectGate, ErrorLine, HuntViewCard, Loading, useConnectState } from "@/components/Connect";
+import { Button, Card, goBack, Header, Screen, SectionLabel, Stat } from "@/components/ui";
+import { ActivityMixTiles, ConnectGate, ErrorLine, HuntViewCard, Loading, useConnectState } from "@/components/Connect";
+import { ModerationMenu } from "@/components/Moderation";
 import { activityMix } from "@/lib/huntLog";
 import { confirm } from "@/lib/confirm";
+import { isBlockedByMe } from "@/lib/moderation";
 import { FeedItem, getHunter, HunterCard, hunterLog, hunterName, requestFollow, respondToFollow, unfollow, unfriend } from "@/lib/social";
 import { typesLabel } from "@/lib/userTypes";
 
@@ -19,6 +21,7 @@ export default function HunterScreen() {
   const [log, setLog] = useState<FeedItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -27,6 +30,10 @@ export default function HunterScreen() {
     setCard(r.data);
     if (r.data?.isMe) return;
     if (r.data) {
+      const b = await isBlockedByMe(r.data.userId);
+      const isBlocked = b.ok && b.data;
+      setBlocked(isBlocked);
+      if (isBlocked) return setLog([]);
       const l = await hunterLog(r.data.userId);
       if (l.ok) setLog(l.data);
       else setError(l.message);
@@ -51,7 +58,24 @@ export default function HunterScreen() {
 
   return (
     <Screen>
-      <BackHeader eyebrow="Hunter" title={card ? hunterName(card) : "Hunter"} />
+      <Header
+        eyebrow="Hunter"
+        title={card ? hunterName(card) : "Hunter"}
+        onBack={() => goBack("/friends")}
+        right={
+          card && !card.isMe ? (
+            <ModerationMenu
+              userId={card.userId}
+              name={hunterName(card)}
+              blocked={blocked}
+              onBlockChange={(b) => {
+                setBlocked(b);
+                void load();
+              }}
+            />
+          ) : undefined
+        }
+      />
       {state !== "ready" ? (
         <ConnectGate state={state} />
       ) : card === undefined ? (
@@ -74,6 +98,8 @@ export default function HunterScreen() {
             </View>
             {card.isMe ? (
               <Button label="Edit my profile" icon="create-outline" onPress={() => router.push("/profile")} />
+            ) : blocked ? (
+              <Text style={[type.body, { color: colors.inkMuted }]}>You blocked this hunter. Unblock from the ••• menu or Settings.</Text>
             ) : (
               <View style={{ gap: spacing.sm }}>
                 {rel?.followsMe === "pending" ? (
@@ -110,7 +136,7 @@ export default function HunterScreen() {
           </Card>
           <ErrorLine msg={error} />
 
-          {!card.isMe ? (
+          {!card.isMe && !blocked ? (
             <>
               {log?.length ? (
                 <>

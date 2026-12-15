@@ -46,6 +46,9 @@ import {
   useTrips,
   viewTripAs,
 } from "@/lib/trips";
+import { ModerationMenu } from "@/components/Moderation";
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // One trip, for people on it. Everything below the header — meet-point pin,
 // notes, who's coming, the gear list, updates, pins — is members-only; the
@@ -359,6 +362,9 @@ function Updates({ trip, me, owner, run }: { trip: Trip; me: string; owner: bool
             </Text>
             <Text style={type.body}>{u.text}</Text>
           </View>
+          {u.author !== me && UUID_RE.test(u.author) ? (
+            <ModerationMenu userId={u.author} name={memberName(trip, u.author)} target={{ type: "trip", id: `${trip.id}:${u.id}` }} />
+          ) : null}
           {u.author === me || owner ? (
             <Pressable
               onPress={async () => {

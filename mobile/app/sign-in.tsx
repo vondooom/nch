@@ -1,21 +1,26 @@
 import { useState } from "react";
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { colors, radius, spacing, type } from "@/constants/theme";
 import { Button, Card, Header, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
+import { LINKS } from "@/lib/links";
 import { isSupabaseConfigured, SYNC_OFF_LINE } from "@/lib/supabase";
 
 // Email one-time code sign-in. Two steps: send the code, type the code.
+// A quiet "Sign in with password" link covers accounts that have a password
+// (the App Review account) — sign-in only, no password sign-up.
 
 const looksLikeEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
 
 export default function SignInScreen() {
-  const { user, signInWithEmail, verifyOtp } = useAuth();
+  const { user, signInWithEmail, verifyOtp, signInWithPassword } = useAuth();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"email" | "code">("email");
+  const [mode, setMode] = useState<"code" | "password">("code");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -57,6 +62,35 @@ export default function SignInScreen() {
     }
   }
 
+  async function passwordSignIn() {
+    if (!looksLikeEmail(email)) {
+      setMsg("That email doesn't look right — check for a typo.");
+      return;
+    }
+    if (!password) {
+      setMsg("Enter your password.");
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    try {
+      await signInWithPassword(email, password);
+      setPassword("");
+      close();
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const switchMode = () => {
+    setMode((m) => (m === "code" ? "password" : "code"));
+    setStep("email");
+    setPassword("");
+    setMsg(null);
+  };
+
   return (
     <Screen>
       <Header
@@ -85,8 +119,9 @@ export default function SignInScreen() {
       ) : (
         <Card>
           <Text style={[type.body, { color: colors.inkMuted, marginBottom: spacing.md }]}>
-            No password. We email you a 6-digit code, you type it in, done. Logs stay on this phone until you sign in. After you sign in,
-            your hunts sync to your account.
+            {mode === "code"
+              ? "No password. We email you a 6-digit code, you type it in, done. Logs stay on this phone until you sign in. After you sign in, your hunts sync to your account."
+              : "For accounts that already have a password."}
           </Text>
 
           <Text style={styles.label}>Email</Text>
@@ -104,12 +139,32 @@ export default function SignInScreen() {
             autoCorrect={false}
             autoComplete="email"
             textContentType="emailAddress"
-            returnKeyType="send"
-            onSubmitEditing={send}
+            returnKeyType={mode === "code" ? "send" : "next"}
+            onSubmitEditing={mode === "code" ? send : undefined}
             editable={!busy}
           />
 
-          {step === "code" ? (
+          {mode === "password" ? (
+            <>
+              <Text style={styles.label}>Password</Text>
+              <TextInput
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Password"
+                placeholderTextColor={colors.inkFaint}
+                style={styles.input}
+                secureTextEntry
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="current-password"
+                textContentType="password"
+                returnKeyType="go"
+                onSubmitEditing={passwordSignIn}
+                editable={!busy}
+              />
+              <Button label="Sign in" icon="log-in-outline" onPress={passwordSignIn} disabled={busy} style={{ marginTop: spacing.md }} />
+            </>
+          ) : step === "code" ? (
             <>
               <Text style={styles.label}>6-digit code</Text>
               <TextInput
@@ -136,8 +191,26 @@ export default function SignInScreen() {
 
           {busy ? <ActivityIndicator color={colors.accent} style={{ marginTop: spacing.md }} /> : null}
           {msg ? <Text style={[type.caption, { marginTop: spacing.md, fontSize: 13 }]}>{msg}</Text> : null}
+
+          <Pressable onPress={switchMode} hitSlop={8} style={styles.altLink} accessibilityRole="button" disabled={busy}>
+            <Text style={styles.altText}>{mode === "code" ? "Sign in with password" : "Use an email code instead"}</Text>
+          </Pressable>
         </Card>
       )}
+
+      {!user ? (
+        <Text style={[type.caption, styles.terms]}>
+          By signing in you agree to the{" "}
+          <Text style={styles.link} onPress={() => void Linking.openURL(LINKS.terms)} accessibilityRole="link">
+            Terms
+          </Text>{" "}
+          and{" "}
+          <Text style={styles.link} onPress={() => void Linking.openURL(LINKS.privacy)} accessibilityRole="link">
+            Privacy Policy
+          </Text>
+          . No tolerance for objectionable content or abusive users.
+        </Text>
+      ) : null}
 
       <View style={styles.privacy}>
         <Ionicons name="lock-closed" size={12} color={colors.inkFaint} />
@@ -162,5 +235,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   code: { fontSize: 26, letterSpacing: 8, textAlign: "center", fontVariant: ["tabular-nums"] },
+  altLink: { alignSelf: "center", marginTop: spacing.md, paddingVertical: 4 },
+  altText: { color: colors.inkFaint, fontSize: 13, textDecorationLine: "underline" },
+  terms: { textAlign: "center", fontSize: 12, marginTop: spacing.md, paddingHorizontal: spacing.md },
+  link: { color: colors.accent, textDecorationLine: "underline" },
   privacy: { flexDirection: "row", alignItems: "center", gap: 6, justifyContent: "center", marginTop: spacing.lg },
 });

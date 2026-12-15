@@ -39,6 +39,7 @@ import {
 import { backgroundSupported, startBackgroundTracking, stopBackgroundTracking } from "@/lib/locationTask";
 import { useGps } from "@/lib/useGps";
 import { useWeather } from "@/lib/useWeather";
+import { useLocalDataEpoch } from "@/lib/localData";
 import { loadWaypoints, newId, saveWaypoints, Waypoint, WAYPOINT_KINDS, WAYPOINT_ORDER, WaypointKind } from "@/lib/waypoints";
 import { formatElapsed } from "@/lib/sun";
 import { confirm } from "@/lib/confirm";
@@ -78,9 +79,10 @@ export default function MapScreen() {
   const { fix, heading, headingSource, permission, error: gpsError, injectFix } = useGps(gpsWanted);
 
   const [waypoints, setWaypoints] = useState<Waypoint[]>([]);
+  const dataEpoch = useLocalDataEpoch();
   useEffect(() => {
     loadWaypoints().then(setWaypoints);
-  }, []);
+  }, [dataEpoch]);
   const commitWaypoints = (next: Waypoint[]) => {
     setWaypoints(next);
     void saveWaypoints(next);

@@ -38,6 +38,12 @@ export function bootGroupStore(): Promise<void> {
   return booting;
 }
 
+/** Account deleted: empty every group list in memory (storage is cleared by lib/localData.ts). */
+export function resetGroupStore() {
+  booting = Promise.resolve();
+  set({ groups: [], blinds: [], assignments: [], clubDraws: [], guestDays: [], loaded: true });
+}
+
 type Updater<T> = T[] | ((prev: T[]) => T[]);
 const apply = <T,>(u: Updater<T>, prev: T[]) => (typeof u === "function" ? (u as (p: T[]) => T[])(prev) : u);
 

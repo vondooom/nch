@@ -19,6 +19,17 @@ export type Fix = TrackPoint;
 export type PermissionState = "unknown" | "granted" | "denied" | "unavailable";
 export type HeadingSource = "compass" | "magnetometer" | "course" | null;
 
+// expo-location's web build throws from remove() (LocationEventEmitter.
+// removeSubscription is missing), which would unmount the Map on web when
+// GPS hands over to the simulator. A failed unsubscribe is harmless.
+function unsubscribe(s: { remove: () => void }) {
+  try {
+    s.remove();
+  } catch {
+    // already gone
+  }
+}
+
 export function useGps(enabled: boolean) {
   const [fix, setFix] = useState<Fix | null>(null);
   const [heading, setHeading] = useState<number | null>(null);
@@ -60,7 +71,7 @@ export function useGps(enabled: boolean) {
           setFix(p);
           void appendPoints([p], "gps");
         });
-        if (cancelled) pos.remove();
+        if (cancelled) unsubscribe(pos);
         else subs.push(pos);
 
         if (Platform.OS === "web") return;
@@ -99,7 +110,7 @@ export function useGps(enabled: boolean) {
 
     return () => {
       cancelled = true;
-      subs.forEach((s) => s.remove());
+      subs.forEach(unsubscribe);
     };
   }, [enabled]);
 

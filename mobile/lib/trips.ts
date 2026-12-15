@@ -97,6 +97,15 @@ export function __resetTripsForTests() {
   state = { trips: [], me: LOCAL_ME, loaded: false, server: isSupabaseConfigured ? "unknown" : "off", syncing: false };
 }
 
+/** Account deleted: forget every trip and queued change in memory (storage is cleared by lib/localData.ts). */
+export function resetTripsStore() {
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = null;
+  stored = { ...EMPTY };
+  booting = null;
+  set({ trips: [], me: LOCAL_ME, loaded: false, server: isSupabaseConfigured ? "signed_out" : "off", syncing: false });
+}
+
 export const getTripsState = () => state;
 export const getTrip = (id: string) => state.trips.find((t) => t.id === id);
 
