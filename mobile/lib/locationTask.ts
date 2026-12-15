@@ -9,6 +9,13 @@ import { appendPoints, TrackPoint } from "./track";
 // including a headless relaunch by iOS to deliver queued locations — so this
 // module is imported from index.ts before the router. On web there is no task
 // manager; the map falls back to the foreground watcher / simulator.
+//
+// Android has no background location: the trail records only while the app is
+// open, via the foreground watcher in useGps. The manifest drops
+// ACCESS_BACKGROUND_LOCATION, FOREGROUND_SERVICE_LOCATION and expo-location's
+// LocationTaskService (see app.json + plugins/withNoAndroidLocationService.js),
+// so nothing here may request background permission or start location updates
+// on Android. iOS is unchanged.
 
 export const BG_LOCATION_TASK = "NORCALHUNT_BG_LOCATION_TASK";
 
@@ -29,7 +36,7 @@ export function toTrackPoint(l: Location.LocationObject): TrackPoint {
   };
 }
 
-export const backgroundSupported = Platform.OS === "ios" || Platform.OS === "android";
+export const backgroundSupported = Platform.OS === "ios";
 
 if (backgroundSupported) {
   TaskManager.defineTask<{ locations: Location.LocationObject[] }>(BG_LOCATION_TASK, async ({ data, error }) => {
@@ -40,9 +47,28 @@ if (backgroundSupported) {
   });
 }
 
-/** Ask for Always permission and start the background task. Returns why not, if not. */
+// An Android install upgraded from a build that had background tracking may
+// still have the task persisted by expo-task-manager, which re-registers it
+// on launch. Drop it once, best-effort; this never starts anything.
+if (Platform.OS === "android") {
+  void (async () => {
+    try {
+      if (await TaskManager.isTaskRegisteredAsync(BG_LOCATION_TASK)) {
+        await TaskManager.unregisterTaskAsync(BG_LOCATION_TASK);
+      }
+    } catch {
+      // Task manager unavailable or nothing registered — nothing to clean up.
+    }
+  })();
+}
+
+/** iOS only: ask for Always permission and start the background task. Returns why not, if not. */
 export async function startBackgroundTracking(): Promise<string | null> {
-  if (!backgroundSupported) return "Background tracking needs the iOS or Android app.";
+  if (!backgroundSupported) {
+    return Platform.OS === "android"
+      ? "On Android, trails record while the app is open."
+      : "Background tracking needs the iOS app.";
+  }
   if (!(await TaskManager.isAvailableAsync())) return "Background tasks aren't available on this device.";
   const fg = await Location.requestForegroundPermissionsAsync();
   if (fg.status !== "granted") return "Location permission is off. Enable it in Settings → Local Hunts.";
@@ -63,6 +89,7 @@ export async function startBackgroundTracking(): Promise<string | null> {
   return null;
 }
 
+/** No-op off iOS (Android never starts the background task). */
 export async function stopBackgroundTracking() {
   if (!backgroundSupported) return;
   try {

@@ -303,6 +303,7 @@ export default function MapScreen() {
   }
 
   async function toggleBackground(on: boolean) {
+    if (!backgroundSupported) return;
     if (!on) {
       await stopBackgroundTracking();
       setBackground(false);
@@ -467,7 +468,7 @@ export default function MapScreen() {
       <Card>
         <Text style={type.caption}>
           {track.recording
-            ? `Recording · ${track.points.length} points · ${track.source === "sim" ? "simulated" : track.background ? "foreground + background GPS" : "foreground GPS"}`
+            ? `Recording · ${track.points.length} points · ${track.source === "sim" ? "simulated" : track.background && backgroundSupported ? "foreground + background GPS" : "foreground GPS"}`
             : track.points.length
               ? `Saved trail · ${track.points.length} points · ${formatDistance(dist)}`
               : "BestForNavigation GPS · logs a point every 2 m / 2 s."}
@@ -493,8 +494,10 @@ export default function MapScreen() {
               thumbColor={Platform.OS === "android" ? colors.ink : undefined}
             />
           </View>
+        ) : Platform.OS === "android" ? (
+          <Text style={[type.caption, { marginTop: spacing.sm }]}>On Android, trails record while the app is open.</Text>
         ) : (
-          <Text style={[type.caption, { marginTop: spacing.sm }]}>Background tracking runs in the iOS/Android app; the browser records while this tab is open.</Text>
+          <Text style={[type.caption, { marginTop: spacing.sm }]}>Background tracking runs in the iOS app; the browser records while this tab is open.</Text>
         )}
         {track.points.length > 0 && !track.recording ? (
           <Button label="Clear trail" icon="trash" variant="ghost" onPress={clearTrail} style={{ marginTop: spacing.sm }} />

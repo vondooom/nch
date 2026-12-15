@@ -1,9 +1,10 @@
+import { Platform } from "react-native";
 import { distanceMeters, pathLength } from "./geo";
 import { KEYS, readJSON, writeJSON } from "./storage";
 
 // The walk-in breadcrumb trail. One store, fed by three producers:
 //   · the foreground GPS watcher (map tab open)
-//   · the background task (phone in the wader pocket)
+//   · the background task (phone in the wader pocket) — iOS only
 //   · the "Simulate Walk-In Trek" mode (web / simulator / indoors)
 // Points are persisted to AsyncStorage so the trail survives an app kill and
 // the trip back to the truck can follow it.
@@ -65,6 +66,8 @@ export function loadTrack(): Promise<void> {
         readJSON<Partial<Meta>>(KEYS.trackMeta, {}),
       ]);
       state = { ...EMPTY, ...meta, points };
+      // No background tracking on Android; ignore a flag saved by an older build.
+      if (Platform.OS === "android") state.background = false;
       emit();
     })();
   }
@@ -92,7 +95,7 @@ export async function startTrack(source: TrackSource, background = false, resume
     {
       recording: true,
       source,
-      background,
+      background: Platform.OS === "android" ? false : background,
       startedAt: resume && state.startedAt ? state.startedAt : Date.now(),
       stoppedAt: null,
       points: resume ? state.points : [],
@@ -102,7 +105,7 @@ export async function startTrack(source: TrackSource, background = false, resume
 }
 
 export function setBackground(background: boolean) {
-  set({ background }, true);
+  set({ background: Platform.OS === "android" ? false : background }, true);
 }
 
 export function stopTrack() {
