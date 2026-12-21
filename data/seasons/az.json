@@ -263,5 +263,61 @@
     "sourceQuote": "ARCHERY-ONLY NONPERMIT-TAG REQUIRED DEER | Aug 21 - Sep 10, 2026, Dec 11 - Dec 31, 2026, and Jan 1 - Jan 31, 2027 (4,34,137,168) 7 and 9 Any antlered deer 140 | Archery deer | nonpermit-tags are only valid for one calendar year and require mandatory harvest reporting.",
     "checkedDate": "2026-11-23",
     "notes": "Over-the-counter. Each unit has a harvest limit and closes when reached; some units open only Dec and Jan. All other AZ deer hunts are by draw."
+  },
+  {
+    "id": "az-turkey-youth-nonpermit-spring-2027",
+    "state": "AZ",
+    "species": "turkey",
+    "seasonName": "Youth-Only Nonpermit-tag Required (Limited Weapon-Shotgun Shooting Shot) Spring Turkey, Merriam's",
+    "zone": "1, 4A, 4B, 5A, 5B, 6A, 6B, 8, 10, 12A, 23 and 27",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-16",
+        "close": "2027-04-22",
+        "note": "youth only"
+      },
+      {
+        "open": "2027-05-07",
+        "close": "2027-05-20",
+        "note": "youth only"
+      }
+    ],
+    "bagLimit": "One (1) turkey per calendar year",
+    "possessionLimit": null,
+    "agency": "AZGFD",
+    "sourceTitle": "2027 Spring Regulations (AZGFD)",
+    "sourceUrl": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/08084903/2027-Spring-Regulations.pdf",
+    "sourceQuote": "YOUTH-ONLY NONPERMIT-TAG REQUIRED (LIMITED WEAPON-SHOTGUN SHOOTING SHOT) SPRING TURKEY | Apr 16 - Apr 22, 2027 and May 7 - May 20, 2027 (3,10,44) 1, 4A, 4B, 5A, 5B, 6A, 6B, 8, 10, 12A, 23 and 27 Bearded turkey | Bag Limit One (1) turkey per calendar year.",
+    "checkedDate": "2026-12-21",
+    "notes": "Over-the-counter youth nonpermit-tag. Legal wildlife is printed as bearded turkey. Notes 3, 10, and 44 are printed on the row. Limited weapon shotgun hunts with permit counts are by draw and are not listed here."
+  },
+  {
+    "id": "az-turkey-archery-nonpermit-spring-2027",
+    "state": "AZ",
+    "species": "turkey",
+    "seasonName": "Archery-Only Nonpermit-tag Required Spring Turkey, Merriam's",
+    "zone": "1, 4A, 4B, 6A, 12A, and 27; and 11M",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-05-07",
+        "close": "2027-05-20",
+        "note": "archery only, units 1, 4A, 4B, 6A, 12A, and 27"
+      },
+      {
+        "open": "2027-04-16",
+        "close": "2027-05-20",
+        "note": "archery only, unit 11M"
+      }
+    ],
+    "bagLimit": "One (1) turkey per calendar year",
+    "possessionLimit": null,
+    "agency": "AZGFD",
+    "sourceTitle": "2027 Spring Regulations (AZGFD)",
+    "sourceUrl": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/08084903/2027-Spring-Regulations.pdf",
+    "sourceQuote": "ARCHERY-ONLY NONPERMIT-TAG REQUIRED SPRING TURKEY | May 7 - May 20, 2027 (3,4) 1, 4A, 4B, 6A, 12A, and 27 Bearded turkey | Apr 16 - May 20, 2027 (4,10) 11M Bearded turkey | Bag Limit One (1) turkey per calendar year.",
+    "checkedDate": "2026-12-21",
+    "notes": "Over-the-counter archery nonpermit-tag. Legal wildlife is printed as bearded turkey. Notes 3, 4, and 10 are printed on the rows. Limited weapon shotgun hunts with permit counts are by draw and are not listed here."
   }
 ]

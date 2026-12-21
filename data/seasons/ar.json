@@ -247,64 +247,8 @@
     "seasonYear": "2026-27",
     "periods": [
       {
-        "open": "2027-04-10",
-        "close": "2027-04-11",
-        "note": "youth turkey hunt (ages 6-15), one legal turkey"
-      },
-      {
-        "open": "2027-04-19",
-        "close": "2027-05-09",
-        "note": "regular season"
-      }
-    ],
-    "bagLimit": "Two legal turkeys",
-    "possessionLimit": null,
-    "agency": "AGFC",
-    "sourceTitle": "Turkey Dates, Rules & Regulations (AGFC)",
-    "sourceUrl": "https://www.agfc.com/hunting/turkey/turkey-dates-rules-regulations/",
-    "sourceQuote": "2027 Regular Turkey Season Dates & Bag Limits | Zone 1 April 19-May 9, 2027 | Two legal turkeys | Zones 1, 1A, 2 and 2A: April 10-11, 2027, One legal turkey.",
-    "checkedDate": "2026-11-23",
-    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). AGFC proposed on Nov. 5, 2026 (news release dated 11-06-2026) to move 2027 turkey dates about one week earlier; not adopted as of 2026-11-23. Re-check before publishing."
-  },
-  {
-    "id": "ar-turkey-zone1a-2027",
-    "state": "AR",
-    "species": "turkey",
-    "seasonName": "Spring Turkey, Zone 1A",
-    "zone": "Zone 1A (private land)",
-    "seasonYear": "2026-27",
-    "periods": [
-      {
-        "open": "2027-04-10",
-        "close": "2027-04-11",
-        "note": "youth turkey hunt (ages 6-15), one legal turkey"
-      },
-      {
-        "open": "2027-04-19",
-        "close": "2027-04-27",
-        "note": "regular season"
-      }
-    ],
-    "bagLimit": "One legal turkey",
-    "possessionLimit": null,
-    "agency": "AGFC",
-    "sourceTitle": "Turkey Dates, Rules & Regulations (AGFC)",
-    "sourceUrl": "https://www.agfc.com/hunting/turkey/turkey-dates-rules-regulations/",
-    "sourceQuote": "2027 Regular Turkey Season Dates & Bag Limits | Zone 1A April 19-27, 2027 | One legal turkey | Zones 1, 1A, 2 and 2A: April 10-11, 2027, One legal turkey.",
-    "checkedDate": "2026-11-23",
-    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). AGFC proposed on Nov. 5, 2026 (news release dated 11-06-2026) to move 2027 turkey dates about one week earlier; not adopted as of 2026-11-23. Re-check before publishing."
-  },
-  {
-    "id": "ar-turkey-zone2-2027",
-    "state": "AR",
-    "species": "turkey",
-    "seasonName": "Spring Turkey, Zone 2",
-    "zone": "Zone 2 (private land)",
-    "seasonYear": "2026-27",
-    "periods": [
-      {
-        "open": "2027-04-10",
-        "close": "2027-04-11",
+        "open": "2027-04-03",
+        "close": "2027-04-04",
         "note": "youth turkey hunt (ages 6-15), one legal turkey"
       },
       {
@@ -316,23 +260,23 @@
     "bagLimit": "Two legal turkeys",
     "possessionLimit": null,
     "agency": "AGFC",
-    "sourceTitle": "Turkey Dates, Rules & Regulations (AGFC)",
-    "sourceUrl": "https://www.agfc.com/hunting/turkey/turkey-dates-rules-regulations/",
-    "sourceQuote": "2027 Regular Turkey Season Dates & Bag Limits | Zone 2 April 12-May 2, 2027 | Two legal turkeys | Zones 1, 1A, 2 and 2A: April 10-11, 2027, One legal turkey.",
-    "checkedDate": "2026-11-23",
-    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). AGFC proposed on Nov. 5, 2026 (news release dated 11-06-2026) to move 2027 turkey dates about one week earlier; not adopted as of 2026-11-23. Re-check before publishing."
+    "sourceTitle": "Commission Resets Turkey Season Dates (AGFC, Dec. 17, 2026)",
+    "sourceUrl": "https://www.agfc.com/news/commission-resets-turkey-season-dates/",
+    "sourceQuote": "Zone 1: April 12-May 2, 2027 | Statewide Youth Turkey Hunt: April 3-4, 2027 | No other regulatory changes were passed regarding the season dates and limits",
+    "checkedDate": "2026-12-21",
+    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). The Commission reset 2027 dates on Dec. 17, 2026, one week earlier than the dates in the 2026-27 guidebook. The release says no other regulatory changes were passed regarding dates and limits, so the limits already recorded are kept. Wildlife management areas that previously had turkey seasons without drawn permits follow the surrounding zone; WMA dates are not listed separately."
   },
   {
-    "id": "ar-turkey-zone2a-2027",
+    "id": "ar-turkey-zone1a-2027",
     "state": "AR",
     "species": "turkey",
-    "seasonName": "Spring Turkey, Zone 2A",
-    "zone": "Zone 2A (private land)",
+    "seasonName": "Spring Turkey, Zone 1A",
+    "zone": "Zone 1A (private land)",
     "seasonYear": "2026-27",
     "periods": [
       {
-        "open": "2027-04-10",
-        "close": "2027-04-11",
+        "open": "2027-04-03",
+        "close": "2027-04-04",
         "note": "youth turkey hunt (ages 6-15), one legal turkey"
       },
       {
@@ -344,11 +288,67 @@
     "bagLimit": "One legal turkey",
     "possessionLimit": null,
     "agency": "AGFC",
-    "sourceTitle": "Turkey Dates, Rules & Regulations (AGFC)",
-    "sourceUrl": "https://www.agfc.com/hunting/turkey/turkey-dates-rules-regulations/",
-    "sourceQuote": "2027 Regular Turkey Season Dates & Bag Limits | Zone 2A April 12-20, 2027 | One legal turkey | Zones 1, 1A, 2 and 2A: April 10-11, 2027, One legal turkey.",
-    "checkedDate": "2026-11-23",
-    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). AGFC proposed on Nov. 5, 2026 (news release dated 11-06-2026) to move 2027 turkey dates about one week earlier; not adopted as of 2026-11-23. Re-check before publishing."
+    "sourceTitle": "Commission Resets Turkey Season Dates (AGFC, Dec. 17, 2026)",
+    "sourceUrl": "https://www.agfc.com/news/commission-resets-turkey-season-dates/",
+    "sourceQuote": "Zone 1A: April 12-20, 2027 | Statewide Youth Turkey Hunt: April 3-4, 2027 | No other regulatory changes were passed regarding the season dates and limits",
+    "checkedDate": "2026-12-21",
+    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). The Commission reset 2027 dates on Dec. 17, 2026, one week earlier than the dates in the 2026-27 guidebook. The release says no other regulatory changes were passed regarding dates and limits, so the limits already recorded are kept. Wildlife management areas that previously had turkey seasons without drawn permits follow the surrounding zone; WMA dates are not listed separately."
+  },
+  {
+    "id": "ar-turkey-zone2-2027",
+    "state": "AR",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Zone 2",
+    "zone": "Zone 2 (private land)",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-03",
+        "close": "2027-04-04",
+        "note": "youth turkey hunt (ages 6-15), one legal turkey"
+      },
+      {
+        "open": "2027-04-05",
+        "close": "2027-04-25",
+        "note": "regular season"
+      }
+    ],
+    "bagLimit": "Two legal turkeys",
+    "possessionLimit": null,
+    "agency": "AGFC",
+    "sourceTitle": "Commission Resets Turkey Season Dates (AGFC, Dec. 17, 2026)",
+    "sourceUrl": "https://www.agfc.com/news/commission-resets-turkey-season-dates/",
+    "sourceQuote": "Zones 2 and 3: April 5-25, 2027 | Statewide Youth Turkey Hunt: April 3-4, 2027 | No other regulatory changes were passed regarding the season dates and limits",
+    "checkedDate": "2026-12-21",
+    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). The Commission reset 2027 dates on Dec. 17, 2026, one week earlier than the dates in the 2026-27 guidebook. The release says no other regulatory changes were passed regarding dates and limits, so the limits already recorded are kept. Wildlife management areas that previously had turkey seasons without drawn permits follow the surrounding zone; WMA dates are not listed separately."
+  },
+  {
+    "id": "ar-turkey-zone2a-2027",
+    "state": "AR",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Zone 2A",
+    "zone": "Zone 2A (private land)",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-03",
+        "close": "2027-04-04",
+        "note": "youth turkey hunt (ages 6-15), one legal turkey"
+      },
+      {
+        "open": "2027-04-05",
+        "close": "2027-04-13",
+        "note": "regular season"
+      }
+    ],
+    "bagLimit": "One legal turkey",
+    "possessionLimit": null,
+    "agency": "AGFC",
+    "sourceTitle": "Commission Resets Turkey Season Dates (AGFC, Dec. 17, 2026)",
+    "sourceUrl": "https://www.agfc.com/news/commission-resets-turkey-season-dates/",
+    "sourceQuote": "Zone 2A: April 5-13, 2027 | Statewide Youth Turkey Hunt: April 3-4, 2027 | No other regulatory changes were passed regarding the season dates and limits",
+    "checkedDate": "2026-12-21",
+    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). The Commission reset 2027 dates on Dec. 17, 2026, one week earlier than the dates in the 2026-27 guidebook. The release says no other regulatory changes were passed regarding dates and limits, so the limits already recorded are kept. Wildlife management areas that previously had turkey seasons without drawn permits follow the surrounding zone; WMA dates are not listed separately."
   },
   {
     "id": "ar-turkey-zone3-2027",
@@ -359,6 +359,11 @@
     "seasonYear": "2026-27",
     "periods": [
       {
+        "open": "2027-04-03",
+        "close": "2027-04-04",
+        "note": "youth turkey hunt (ages 6-15), one legal turkey"
+      },
+      {
         "open": "2027-04-05",
         "close": "2027-04-25",
         "note": "regular season"
@@ -367,11 +372,11 @@
     "bagLimit": "Two legal turkeys",
     "possessionLimit": null,
     "agency": "AGFC",
-    "sourceTitle": "Turkey Dates, Rules & Regulations (AGFC)",
-    "sourceUrl": "https://www.agfc.com/hunting/turkey/turkey-dates-rules-regulations/",
-    "sourceQuote": "2027 Regular Turkey Season Dates & Bag Limits | Zone 3 April 5-25, 2027 | Two legal turkeys",
-    "checkedDate": "2026-11-23",
-    "notes": "Zone 3 has no youth hunt listed. Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). AGFC proposed on Nov. 5, 2026 (news release dated 11-06-2026) to move 2027 turkey dates about one week earlier; not adopted as of 2026-11-23. Re-check before publishing."
+    "sourceTitle": "Commission Resets Turkey Season Dates (AGFC, Dec. 17, 2026)",
+    "sourceUrl": "https://www.agfc.com/news/commission-resets-turkey-season-dates/",
+    "sourceQuote": "Zones 2 and 3: April 5-25, 2027 | Statewide Youth Turkey Hunt: April 3-4, 2027 | No other regulatory changes were passed regarding the season dates and limits",
+    "checkedDate": "2026-12-21",
+    "notes": "Statewide bag limit is two legal turkeys; one per day; no more than one in the first seven days of the regular season. Each WMA is its own zone (not recorded). The Commission reset 2027 dates on Dec. 17, 2026, one week earlier than the dates in the 2026-27 guidebook. The release says no other regulatory changes were passed regarding dates and limits, so the limits already recorded are kept. Wildlife management areas that previously had turkey seasons without drawn permits follow the surrounding zone; WMA dates are not listed separately."
   },
   {
     "id": "ar-deer-zone1-2026",
