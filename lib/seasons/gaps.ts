@@ -305,7 +305,7 @@ export const unlistedBigGame: Record<string, { species: string; line: string; li
     },
     {
       species: "Turkey",
-      line: "Fall firearms turkey is closed in some counties. Spring turkey 2027 is not published yet, so it is not listed here.",
+      line: "Fall firearms turkey is closed in some counties.",
     },
     {
       species: "Elk",
@@ -517,10 +517,6 @@ export const unlistedBigGame: Record<string, { species: string; line: string; li
     },
   ],
   massachusetts: [
-    {
-      species: "Turkey",
-      line: "Spring turkey 2027 is not published yet, so it is not listed here.",
-    },
     {
       species: "Dove",
       line: "No dove season is listed in the sources used here.",

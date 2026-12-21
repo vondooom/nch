@@ -339,5 +339,51 @@
     "sourceQuote": "Deer: Archery Sep 15, 2026 - Nov 13, 2026 Nov 25, 2026 - Jan 15, 2027 | You may take two antlered deer during the archery and firearms deer seasons combined. | Deer: Firearms: Alternative Methods Dec 26, 2026 - Jan 05, 2027 | Deer: Firearms: November Portion Nov 14, 2026 - Nov 24, 2026 | Deer: Firearms: Youth Portions Oct 24, 2026 - Oct 25, 2026 Nov 27, 2026 - Nov 29, 2026 | Only one antlered deer may be taken during firearms deer season (all portions combined).",
     "checkedDate": "2026-11-23",
     "notes": "Antlerless portions (Oct. 9-11 and Dec. 5-13, 2026) are open only in select counties, and antlerless permit limits are set by county (not recorded). Nonresident antlered limit is one."
+  },
+  {
+    "id": "mo-turkey-spring-2027",
+    "state": "MO",
+    "species": "turkey",
+    "seasonName": "Spring Turkey",
+    "zone": null,
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-19",
+        "close": "2027-05-09",
+        "note": null
+      }
+    ],
+    "bagLimit": "Missouri residents and nonresident landowners may harvest two male turkeys or turkeys with visible beard during the season",
+    "possessionLimit": null,
+    "agency": "MDC",
+    "sourceTitle": "Turkey: Spring (MDC)",
+    "sourceUrl": "https://mdc.mo.gov/hunting-trapping/seasons/turkey-spring",
+    "sourceQuote": "April 19, 2027 - May 9, 2027 | Missouri residents and nonresident landowners may harvest two male turkeys or turkeys with visible beard during the season, with the following restrictions: | You may take only one turkey during the first week | You may not take two turkeys on the same day. | Nonresident hunters may harvest one bearded turkey.",
+    "checkedDate": "2026-12-21",
+    "notes": "If a resident or nonresident landowner does not take one during the first week, the page says that person may take two turkeys during the second and third week. Hours are half hour before sunrise to 1 p.m. Central Daylight Time on public lands and from 1/2 hour before sunrise to sunset on private lands. The page does not print an area."
+  },
+  {
+    "id": "mo-turkey-spring-youth-2027",
+    "state": "MO",
+    "species": "turkey",
+    "seasonName": "Spring Turkey, Youth (ages 6-15)",
+    "zone": null,
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-10",
+        "close": "2027-04-11",
+        "note": "youth ages 6-15"
+      }
+    ],
+    "bagLimit": "one male turkey or turkey with visible beard",
+    "possessionLimit": null,
+    "agency": "MDC",
+    "sourceTitle": "Turkey: Spring: Youth (ages 6-15) (MDC)",
+    "sourceUrl": "https://mdc.mo.gov/hunting-trapping/seasons/turkey-spring-youth-ages-6-15",
+    "sourceQuote": "April 10, 2027 - April 11, 2027 | Youth hunters who are age 6-15 on opening day may hunt. | During the spring youth season, one male turkey or turkey with visible beard",
+    "checkedDate": "2026-12-21",
+    "notes": "Youth may also hunt during the regular spring season. Resident youth who are successful during the youth season can harvest their second bird during the first week of the regular season. Nonresident youth may harvest one bearded turkey either during the youth season or the regular season, not both. The page does not print an area."
   }
 ]

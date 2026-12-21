@@ -112,7 +112,53 @@
     "sourceUrl": "https://www.mass.gov/info-details/2026-hunting-and-freshwater-fishing-season-summary",
     "sourceQuote": "Wild turkey | Zones 1-13 | April 27 – May 23, 2026 | Oct. 5 – Nov. 28, 2026",
     "checkedDate": "2026-11-23",
-    "notes": "The spring dates shown are spring 2026 (2025-26); spring 2027 dates are not yet on the page. Bag not printed in the summary; null. Hunting prohibited on Sundays. Years as printed on the season summary page, except where noted."
+    "notes": "The spring dates shown are spring 2026 (2025-26). Spring 2027 dates are in the 2027 Hunting seasons section of the same page. Bag not printed in the summary; null. Hunting prohibited on Sundays. Years as printed on the season summary page, except where noted."
+  },
+  {
+    "id": "ma-turkey-spring-2027",
+    "state": "MA",
+    "species": "turkey",
+    "seasonName": "Spring wild turkey season",
+    "zone": "Zones 1-13",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-26",
+        "close": "2027-05-22",
+        "note": null
+      }
+    ],
+    "bagLimit": "two bearded wild turkeys",
+    "possessionLimit": "two bearded wild turkeys",
+    "agency": "MassWildlife",
+    "sourceTitle": "MassWildlife, 2026 Hunting and freshwater fishing season summary (Mass.gov), 2027 Hunting seasons",
+    "sourceUrl": "https://www.mass.gov/info-details/2026-hunting-and-freshwater-fishing-season-summary",
+    "sourceQuote": "Wild turkey | Zones 1-13 | April 26 – May 22, 2027",
+    "checkedDate": "2026-12-21",
+    "notes": "The season summary does not print a bag. 321 CMR 3.02(9) says a person shall not kill, take, or possess more than three wild turkeys in any calendar year, and that during the spring season the bag limit and possession limit shall be two bearded wild turkeys. https://www.mass.gov/regulations/321-CMR-300-hunting"
+  },
+  {
+    "id": "ma-turkey-youth-2027",
+    "state": "MA",
+    "species": "turkey",
+    "seasonName": "Youth Turkey Hunt",
+    "zone": "Zones 1-13",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-24",
+        "close": "2027-04-24",
+        "note": null
+      }
+    ],
+    "bagLimit": null,
+    "possessionLimit": null,
+    "agency": "MassWildlife",
+    "sourceTitle": "MassWildlife, 2026 Hunting and freshwater fishing season summary (Mass.gov), 2027 Hunting seasons",
+    "sourceUrl": "https://www.mass.gov/info-details/2026-hunting-and-freshwater-fishing-season-summary",
+    "sourceQuote": "Youth Turkey Hunt (Zones 1-13) | April 24, 2027",
+    "checkedDate": "2026-12-21",
+    "notes": "The season summary prints one date and no bag. 321 CMR 3.02(9) says a minor 12 through 14 who participates in the mentored youth turkey hunt and the regular spring season may not kill more than two bearded turkeys, which shall be in addition to the bag limit of the adult mentor. https://www.mass.gov/regulations/321-CMR-300-hunting"
   },
   {
     "id": "ma-pheasant-2026",
