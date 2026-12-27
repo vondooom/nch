@@ -541,6 +541,35 @@ export const extraRecipes: Omit<Recipe, "state" | "region">[] = [
     status: "published",
     updatedAt: "2026-12-13T15:00:00.000Z",
   },
+  {
+    id: "recipe-christmas-roast-duck",
+    slug: "christmas-roast-duck",
+    title: "Christmas Roast Duck",
+    lede: "This is what those plucked birds from Issue #23 were made for. Figure one mallard for two people, or one teal each.",
+    need: [
+      "Two plucked mallards (or four teal)",
+      "Salt and pepper",
+      "One tablespoon of oil",
+      "One orange, quartered",
+      "A few sprigs of thyme",
+      "One minced shallot",
+      "Half a cup of stock or the bone broth from Issue #26",
+      "A third of a cup of cranberry sauce",
+      "One tablespoon of butter",
+      "A cast-iron skillet",
+      "An instant-read thermometer",
+    ],
+    method: [
+      { h: "Prep the birds.", t: "Check for shot, pat them very dry, rub with oil, and salt well. Tuck orange and thyme inside. Let them sit out while the oven heats to 450 degrees, about 30 minutes." },
+      { h: "Roast hot.", t: "Set them breast-side up in the skillet. Start checking teal at 10 minutes and mallards at 18." },
+      { h: "Rest, then carve.", t: "Give teal 5 minutes and mallards 10. Discard the orange and thyme." },
+      { h: "Finish the legs.", t: "If the legs lag behind, cut them off and put them back in the oven until they hit 165." },
+      { h: "Make the sauce.", t: "Pour off most of the fat. Soften the shallot in the skillet, add the stock and cranberry sauce, simmer until it thickens, and stir in the butter. The handle is hot, so use a mitt." },
+    ],
+    note: "Doneness and safety note: USDA guidance for game birds is 165 degrees, breast and legs, and that takes longer than the starting times above. Many hunters pull the breast earlier and serve it pink, but cook it to 165 for kids, older folks, or anyone pregnant or with a weak immune system. Warn the table about stray pellets, and refrigerate leftovers within two hours.",
+    status: "published",
+    updatedAt: "2026-12-20T15:00:00.000Z",
+  },
 ];
 
 export const extraLocals: Omit<LocalListing, "state" | "region">[] = [
