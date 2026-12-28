@@ -205,10 +205,10 @@ export function cleanFish(list: unknown): FishCatch[] | undefined {
   return out.length ? out : undefined;
 }
 
-/** "3 Striped Bass · 1 Sturgeon (52 in)" */
+/** "3 Striped Bass · 1 Sturgeon (52 in)". A species left at 0 wasn't caught, so it isn't listed, even with a size typed in. */
 export function fishSummary(fish: Omit<FishCatch, "id">[] | undefined): string {
   return (fish ?? [])
-    .filter((f) => f.count > 0 || f.lengthIn || f.weightLb)
+    .filter((f) => f.count > 0)
     .map((f) => {
       const size = [f.lengthIn ? `${f.lengthIn} in` : "", f.weightLb ? `${f.weightLb} lb` : ""].filter(Boolean).join(", ");
       return `${f.count} ${f.species}${size ? ` (${size})` : ""}`;
@@ -546,7 +546,7 @@ export type FishStats = {
   species: { name: string; count: number }[];
   methods: { name: string; trips: number; fish: number }[];
   places: { name: string; trips: number; fish: number }[];
-  /** Longest fish logged, if any length was entered. */
+  /** Longest fish caught (count above 0), if any length was entered. */
   biggest: { species: string; lengthIn: number; date: string } | null;
 };
 
@@ -560,7 +560,7 @@ export function fishStats(logs: HuntLog[]): FishStats {
     const n = fishCount(h);
     for (const f of h.fish ?? []) {
       if (f.count) sp.set(f.species, (sp.get(f.species) ?? 0) + f.count);
-      if (f.lengthIn && (!biggest || f.lengthIn > biggest.lengthIn)) biggest = { species: f.species, lengthIn: f.lengthIn, date: h.date };
+      if (f.count && f.lengthIn && (!biggest || f.lengthIn > biggest.lengthIn)) biggest = { species: f.species, lengthIn: f.lengthIn, date: h.date };
     }
     const m = FISH_METHODS.find((x) => x.id === h.fishMethod)?.label;
     if (m) {

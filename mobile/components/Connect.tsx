@@ -131,7 +131,7 @@ export function HuntViewCard({ v, author, menu }: { v: HuntView; author?: Hunter
   const a: Activity = v.activity ?? "hunt";
   const tally = a === "fish" ? { n: v.fishCount ?? 0, unit: "fish" } : a === "camp" ? { n: v.nights ?? 0, unit: v.nights === 1 ? "night" : "nights" } : { n: v.birds, unit: "birds" };
   const catchLine =
-    a === "fish" ? [fishSummary(v.fish), FISH_METHODS.find((m) => m.id === v.fishMethod)?.label].filter(Boolean).join(" · ") : "";
+    a === "fish" ? [fishSummary(v.fish) || "No fish", FISH_METHODS.find((m) => m.id === v.fishMethod)?.label].filter(Boolean).join(" · ") : "";
   return (
     <Card style={styles.huntCard}>
       {author ? <HunterRow p={author} right={menu} /> : null}

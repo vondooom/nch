@@ -439,10 +439,7 @@ export default function TrackerScreen() {
   async function saveOther(activity: "fish" | "camp") {
     const fish = activity === "fish" ? cleanFish(draft.fish) : undefined;
     const nights = activity === "camp" ? nightsOf(draft) : undefined;
-    if (activity === "fish" && !fish?.some((f) => f.count > 0) && !draft.notes.trim()) {
-      setNotice("Add a fish or a note before saving — skunked days deserve a note.");
-      return;
-    }
+    // Zero fish is a real result too: a skunked trip saves with no catch and no note.
     if (activity === "camp" && !nights && !draft.notes.trim() && !draft.locationName.trim()) {
       setNotice("Add where you camped, the nights, or a note before saving.");
       return;
@@ -1062,61 +1059,67 @@ function LogForm({
           </Card>
         </>
       ) : activity === "fish" ? (
-        <Card style={{ paddingVertical: spacing.sm }}>
-          {fish.length === 0 ? <Text style={[type.body, { color: colors.inkMuted, marginVertical: spacing.sm }]}>Tap a species to add it. Skunked? Add a note instead.</Text> : null}
-          {fish.map((f, i) => (
-            <View key={f.id} style={styles.duckBlock}>
-              <View style={styles.counterRow}>
-                <Pressable
-                  onPress={() => setFish(fish.filter((_, j) => j !== i))}
-                  hitSlop={8}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Remove ${f.species}`}
-                  style={{ marginRight: spacing.sm }}
-                >
-                  <Ionicons name="close-circle-outline" size={22} color={colors.inkFaint} />
-                </Pressable>
-                <Text style={[styles.counterName, { color: colors.inkStrong }]} numberOfLines={1}>
-                  {f.species}
-                </Text>
-                <Counter value={f.count} label={f.species} onChange={(v) => setFish(fish.map((x, j) => (j === i ? { ...x, count: v } : x)))} />
+        <>
+          <Card style={{ paddingVertical: spacing.sm }}>
+            {fish.length === 0 ? <Text style={[type.body, { color: colors.inkMuted, marginVertical: spacing.sm }]}>Tap a species to add it.</Text> : null}
+            {fish.map((f, i) => (
+              <View key={f.id} style={styles.duckBlock}>
+                <View style={styles.counterRow}>
+                  <Pressable
+                    onPress={() => setFish(fish.filter((_, j) => j !== i))}
+                    hitSlop={8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove ${f.species}`}
+                    style={{ marginRight: spacing.sm }}
+                  >
+                    <Ionicons name="close-circle-outline" size={22} color={colors.inkFaint} />
+                  </Pressable>
+                  <Text style={[styles.counterName, { color: colors.inkStrong }]} numberOfLines={1}>
+                    {f.species}
+                  </Text>
+                  <Counter value={f.count} label={f.species} onChange={(v) => setFish(fish.map((x, j) => (j === i ? { ...x, count: v } : x)))} />
+                </View>
+                <View style={styles.twoCol}>
+                  <DecimalField
+                    label="Biggest · length (in)"
+                    value={f.lengthIn}
+                    onChange={(n) => setFish(fish.map((x, j) => (j === i ? { ...x, lengthIn: n } : x)))}
+                  />
+                  <DecimalField label="Weight (lb)" value={f.weightLb} onChange={(n) => setFish(fish.map((x, j) => (j === i ? { ...x, weightLb: n } : x)))} />
+                </View>
               </View>
-              <View style={styles.twoCol}>
-                <DecimalField
-                  label="Biggest · length (in)"
-                  value={f.lengthIn}
-                  onChange={(n) => setFish(fish.map((x, j) => (j === i ? { ...x, lengthIn: n } : x)))}
-                />
-                <DecimalField label="Weight (lb)" value={f.weightLb} onChange={(n) => setFish(fish.map((x, j) => (j === i ? { ...x, weightLb: n } : x)))} />
-              </View>
+            ))}
+            <Text style={[styles.fieldLabel, { marginTop: spacing.md }]}>Add a species</Text>
+            <View style={styles.chipRow}>
+              {quickFish.map((n) => (
+                <Chip key={n} label={n} icon="add" onPress={() => addFish(n)} />
+              ))}
             </View>
-          ))}
-          <Text style={[styles.fieldLabel, { marginTop: spacing.md }]}>Add a species</Text>
-          <View style={styles.chipRow}>
-            {quickFish.map((n) => (
-              <Chip key={n} label={n} icon="add" onPress={() => addFish(n)} />
-            ))}
-          </View>
-          <View style={styles.addRow}>
-            <TextInput
-              value={newFish}
-              onChangeText={setNewFish}
-              placeholder="Other species"
-              placeholderTextColor={colors.inkFaint}
-              style={[styles.input, styles.flex]}
-              onSubmitEditing={() => addFish(newFish)}
-              returnKeyType="done"
-              autoCapitalize="words"
-            />
-            <Button label="Add" icon="add" variant="ghost" onPress={() => addFish(newFish)} />
-          </View>
-          <Text style={styles.fieldLabel}>Method</Text>
-          <View style={styles.chipRow}>
-            {FISH_METHODS.map((m) => (
-              <Chip key={m.id} label={m.label} active={draft.fishMethod === m.id} onPress={() => patch({ fishMethod: draft.fishMethod === m.id ? undefined : m.id })} />
-            ))}
-          </View>
-        </Card>
+            <View style={styles.addRow}>
+              <TextInput
+                value={newFish}
+                onChangeText={setNewFish}
+                placeholder="Other species"
+                placeholderTextColor={colors.inkFaint}
+                style={[styles.input, styles.flex]}
+                onSubmitEditing={() => addFish(newFish)}
+                returnKeyType="done"
+                autoCapitalize="words"
+              />
+              <Button label="Add" icon="add" variant="ghost" onPress={() => addFish(newFish)} />
+            </View>
+            <Text style={styles.fieldLabel}>Method</Text>
+            <View style={styles.chipRow}>
+              {FISH_METHODS.map((m) => (
+                <Chip key={m.id} label={m.label} active={draft.fishMethod === m.id} onPress={() => patch({ fishMethod: draft.fishMethod === m.id ? undefined : m.id })} />
+              ))}
+            </View>
+          </Card>
+
+          {fishCount(draft) === 0 ? (
+            <Text style={[type.caption, { marginBottom: spacing.sm }]}>No fish? Leave it at 0 and save — a skunked trip still counts in your log and averages.</Text>
+          ) : null}
+        </>
       ) : (
         <Card>
           <Field label="Site (optional)" value={draft.blind} onChange={(v) => patch({ blind: v })} placeholder="e.g. Site 14" autoCapitalize="words" />
@@ -1970,7 +1973,7 @@ function Stats({ hunts: logs, onClearSamples }: { hunts: HuntLog[]; onClearSampl
         <View style={styles.tileRow}>
           <StatTile icon="fish-outline" label="Fish" value={String(f.fish)} />
           <StatTile label="Trips" value={String(f.trips)} />
-          <StatTile label="Avg / trip" value={f.avgPerTrip.toFixed(1)} />
+          <StatTile label="Avg / trip" value={f.fish ? f.avgPerTrip.toFixed(1) : "0"} />
         </View>
         {f.trips === 0 ? (
           <Card>
@@ -1987,14 +1990,11 @@ function Stats({ hunts: logs, onClearSamples }: { hunts: HuntLog[]; onClearSampl
                 <Text style={type.caption}>{f.biggest.date}</Text>
               </Card>
             ) : null}
-            {f.species.length ? (
-              <>
-                <SectionLabel>Top species</SectionLabel>
-                <Card>
-                  <HBars rows={f.species.slice(0, 10).map((x) => ({ label: x.name, value: x.count, display: String(x.count) }))} />
-                </Card>
-              </>
-            ) : null}
+            <SectionLabel>Top species</SectionLabel>
+            <Card>
+              {f.species.length === 0 ? <Text style={type.body}>No fish in this view yet.</Text> : null}
+              <HBars rows={f.species.slice(0, 10).map((x) => ({ label: x.name, value: x.count, display: String(x.count) }))} />
+            </Card>
             {f.methods.length ? (
               <>
                 <SectionLabel>Method · fish caught</SectionLabel>

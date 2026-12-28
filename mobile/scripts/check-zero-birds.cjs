@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zero-bird ("skunked") hunt checks, no device and no server needed:
+// Zero-bird and zero-fish ("skunked") checks, no device and no server needed:
 //   npm run check:zero
 //
 // 1. The hunt save path in the Logbook doesn't demand birds or a note.
@@ -7,6 +7,8 @@
 //    lib/supabase.ts (against a fake client) with counts = {}.
 // 3. Stats, blinds, leaderboard, share text and the friends view show 0
 //    birds with no NaN / Infinity, and never as "hot" or "best".
+// 4. The same for a 0-fish trip: saves with no note, stores, syncs, and reads
+//    "No fish" — with no "biggest" and no effect on any bird number.
 //
 // Runs the real TypeScript from lib/ (via sucrase, like check-social) with
 // React Native / Expo / supabase-js swapped for stubs. Never sets real keys.
@@ -179,6 +181,97 @@ function finite(v, at = "value") {
     assert.ok(v);
     assert.equal(v.birds, 0);
     assert.equal(v.activity, "hunt");
+  });
+
+  const noFish = {
+    ...zero, id: "fish-zero", activity: "fish", locationKind: "free", refugeId: null, locationName: "Lake Almanor", county: "Plumas",
+    blind: "", blindId: undefined, fish: undefined, fishMethod: undefined, createdAt: 3,
+  };
+  // Species tapped, size typed, then the count taken back down to 0.
+  const backToZero = { ...noFish, id: "fish-back-to-zero", fishMethod: "lure", fish: [{ id: "f1", species: "Striped Bass", count: 0, lengthIn: 40, weightLb: 20 }] };
+  const twoFish = { ...noFish, id: "fish-two", date: "2026-11-15", locationName: "Knights Landing", fish: [{ id: "f2", species: "Striped Bass", count: 2, lengthIn: 22 }] };
+  const tracker = fs.readFileSync(path.join(root, "app/(tabs)/tracker.tsx"), "utf8");
+
+  console.log("Zero fish: save and sync");
+  await check("saveOther() has no fish-count or note gate; the camp gate is still there", () => {
+    const from = tracker.indexOf("async function saveOther(");
+    const body = tracker.slice(from, tracker.indexOf("commit(next)", from));
+    assert.ok(from > 0 && body.length > 0);
+    // The one early exit left is camp's.
+    assert.equal(body.match(/\breturn\b/g)?.length, 1);
+    assert.match(body, /if \(activity === "camp" && [^{]*\{\s*setNotice\([^)]*\);\s*return;/);
+  });
+  await check("the form says a skunked trip saves as is, and never asks for a note", () => {
+    assert.match(tracker, /fishCount\(draft\) === 0 \?[\s\S]{0,120}No fish\? Leave it at 0 and save/);
+    assert.doesNotMatch(tracker, /Add a note instead|deserve a note/);
+  });
+  await check("offline: 0-fish trips are stored and read back", async () => {
+    await log.saveHunts([noFish, backToZero]);
+    const back = await log.loadLogs();
+    assert.deepEqual(back.map((h) => h.id).sort(), ["fish-back-to-zero", "fish-zero"]);
+    for (const h of back) {
+      assert.equal(h.activity, "fish");
+      assert.equal(h.notes, "");
+      assert.equal(log.fishCount(h), 0);
+      assert.equal(h.synced, false);
+    }
+  });
+  await check("sync: they push and pull back intact", async () => {
+    server.clear();
+    assert.deepEqual((await supabase.pushHunts(await log.loadLogs())).sort(), ["fish-back-to-zero", "fish-zero"]);
+    assert.equal(server.get("fish-zero").payload.activity, "fish");
+    const back = await supabase.pullMyHunts();
+    assert.equal(back.length, 2);
+    for (const h of back) {
+      assert.equal(h.activity, "fish");
+      assert.equal(log.fishCount(h), 0);
+      assert.equal(h.synced, true);
+    }
+  });
+
+  console.log("Zero fish: display");
+  await check("logbook tally reads 0 fish; a species left at 0 isn't listed as caught", () => {
+    for (const h of [noFish, backToZero]) {
+      assert.deepEqual(log.entryTally(h), { n: 0, unit: "fish" });
+      assert.equal(log.fishSummary(h.fish), "");
+    }
+    assert.equal(log.fishSummary([...backToZero.fish, { species: "Kokanee", count: 1 }]), "1 Kokanee");
+    assert.equal(log.fishSummary(twoFish.fish), "2 Striped Bass (22 in)");
+  });
+  await check("logbook and friends cards say \"No fish\" rather than a blank line", () => {
+    assert.match(tracker, /fishSummary\(h\.fish\) \|\| "No fish"/);
+    assert.match(fs.readFileSync(path.join(root, "components/Connect.tsx"), "utf8"), /fishSummary\(v\.fish\) \|\| "No fish"/);
+  });
+  await check("fishing stats: finite, no species, no \"biggest\" from an uncaught fish", () => {
+    const only = log.fishStats([noFish, backToZero]);
+    finite(only);
+    assert.equal(only.trips, 2);
+    assert.equal(only.fish, 0);
+    assert.equal(only.avgPerTrip, 0);
+    assert.deepEqual(only.species, []);
+    assert.equal(only.biggest, null);
+    assert.deepEqual(only.places, [{ name: "Lake Almanor", trips: 2, fish: 0 }]);
+  });
+  await check("fishing stats: the zero counts in the average, the real catch is biggest", () => {
+    const both = log.fishStats([backToZero, twoFish]);
+    assert.equal(both.avgPerTrip, 1);
+    assert.equal(both.biggest.lengthIn, 22);
+    assert.equal(both.places[0].name, "Knights Landing");
+  });
+  await check("fishing stats screen: \"No fish\" line, and a plain 0 average", () => {
+    assert.match(tracker, /f\.species\.length === 0 \? <Text[^>]*>No fish in this view yet\./);
+    assert.match(tracker, /value=\{f\.fish \? f\.avgPerTrip\.toFixed\(1\) : "0"\}/);
+  });
+  await check("a 0-fish trip never reaches bird stats or the leaderboard", () => {
+    assert.deepEqual(log.onlyHunts([noFish, zero, backToZero]).map((h) => h.id), ["hunt-zero"]);
+  });
+  await check("friends' view shows the trip with 0 fish", () => {
+    const v = privacy.viewHunt(privacy.previewContext("friend"), noFish, { visibility: "friends", groupIds: [] });
+    assert.ok(v);
+    assert.equal(v.activity, "fish");
+    assert.equal(v.fishCount, 0);
+    assert.deepEqual(v.fish, []);
+    assert.equal(v.area, "Plumas County · fishing");
   });
 
   console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
