@@ -556,10 +556,6 @@ export const unlistedBigGame: Record<string, { species: string; line: string; li
       line: "The October muzzleloader antlerless permit season and expanded archery are not listed here.",
     },
     {
-      species: "Turkey",
-      line: "Spring turkey 2027 is not published yet, so it is not listed here.",
-    },
-    {
       species: "Dove",
       line: "No dove season is listed in the sources used here.",
     },
