@@ -372,6 +372,75 @@
     "notes": "Years as printed in the source."
   },
   {
+    "id": "vt-turkey-youth-2027",
+    "state": "VT",
+    "species": "turkey",
+    "seasonName": "Youth Turkey Hunting Weekend",
+    "zone": null,
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-24",
+        "close": "2027-04-25",
+        "note": null
+      }
+    ],
+    "bagLimit": "one bearded turkey",
+    "possessionLimit": null,
+    "agency": "Vermont Fish and Wildlife",
+    "sourceTitle": "Vermont Fish and Wildlife, Vermont Turkey Hunting 2027 on eRegulations",
+    "sourceUrl": "https://www.eregulations.com/vermont/hunting/turkey-hunting/",
+    "sourceQuote": "Youth Turkey Hunting Weekend—April 24 – 25, 2027 | The youth hunter may take one bearded turkey during Youth Turkey Hunting Weekend and may also hunt during the Spring Season and take two bearded turkeys during that season.",
+    "checkedDate": "2026-12-28",
+    "notes": "The weekend section does not print a unit list. The Vermont Fish and Wildlife wild turkey page links to this guide."
+  },
+  {
+    "id": "vt-turkey-novice-2027",
+    "state": "VT",
+    "species": "turkey",
+    "seasonName": "Novice Turkey Hunting Weekend",
+    "zone": null,
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-04-24",
+        "close": "2027-04-25",
+        "note": "concurrent with Youth Turkey Weekend"
+      }
+    ],
+    "bagLimit": "One bearded turkey per novice",
+    "possessionLimit": null,
+    "agency": "Vermont Fish and Wildlife",
+    "sourceTitle": "Vermont Fish and Wildlife, Vermont Turkey Hunting 2027 on eRegulations",
+    "sourceUrl": "https://www.eregulations.com/vermont/hunting/turkey-hunting/",
+    "sourceQuote": "Novice Turkey Hunting Weekend — April 24 – 25, 2027 | (concurrent with Youth Turkey Weekend) | One bearded turkey per novice. A novice may also hunt during the spring season and take two bearded turkeys during that season.",
+    "checkedDate": "2026-12-28",
+    "notes": "The weekend section does not print a unit list. The Vermont Fish and Wildlife wild turkey page links to this guide."
+  },
+  {
+    "id": "vt-turkey-spring-2027",
+    "state": "VT",
+    "species": "turkey",
+    "seasonName": "Spring Season",
+    "zone": "All Wildlife Management Units (WMUs)",
+    "seasonYear": "2026-27",
+    "periods": [
+      {
+        "open": "2027-05-01",
+        "close": "2027-05-31",
+        "note": null
+      }
+    ],
+    "bagLimit": "Two bearded turkeys for the spring season",
+    "possessionLimit": null,
+    "agency": "Vermont Fish and Wildlife",
+    "sourceTitle": "Vermont Fish and Wildlife, Vermont Turkey Hunting 2027 on eRegulations",
+    "sourceUrl": "https://www.eregulations.com/vermont/hunting/turkey-hunting/",
+    "sourceQuote": "Spring Season | May 1 – 31, 2027 | Two bearded turkeys for the spring season. | All Wildlife Management Units (WMUs) are open to hunting during the spring season.",
+    "checkedDate": "2026-12-28",
+    "notes": "The Vermont Fish and Wildlife wild turkey page links to this guide."
+  },
+  {
     "id": "vt-deer-archery-2026",
     "state": "VT",
     "species": "deer",
