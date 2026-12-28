@@ -107,7 +107,8 @@ const addDays = (iso: string, d: number) => {
 
 /**
  * Recent form for each blind going into a draw: birds/hunter over the last
- * `days` days before `day`. "Hot" = top third among blinds that were hunted.
+ * `days` days before `day`. "Hot" = top third among blinds that were hunted;
+ * a blind that was hunted for zero birds is always "cold", never hot by default.
  */
 export function hotBlinds(blinds: Blind[], hunts: HuntLog[], day: string, days = 14): HotBlind[] {
   const from = addDays(day, -days);
@@ -118,7 +119,7 @@ export function hotBlinds(blinds: Blind[], hunts: HuntLog[], day: string, days =
   });
   const hunted = rows.filter((r) => r.recentHunts > 0).sort((a, b) => b.perHunter - a.perHunter);
   const third = Math.max(1, Math.ceil(hunted.length / 3));
-  hunted.forEach((r, i) => (r.heat = i < third ? "hot" : i >= hunted.length - third && hunted.length > 2 ? "cold" : "warm"));
+  hunted.forEach((r, i) => (r.heat = !r.recentBirds ? "cold" : i < third ? "hot" : i >= hunted.length - third && hunted.length > 2 ? "cold" : "warm"));
   return rows.sort((a, b) => b.perHunter - a.perHunter || b.recentHunts - a.recentHunts);
 }
 

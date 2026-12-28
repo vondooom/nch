@@ -12,7 +12,8 @@
     "check:social": "node scripts/check-social.cjs",
     "check:trips": "node scripts/check-trips.cjs",
     "data:dispatches": "node scripts/build-dispatches.mjs",
-    "check:search": "node scripts/check-search.cjs"
+    "check:search": "node scripts/check-search.cjs",
+    "check:zero": "node scripts/check-zero-birds.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/barlow-condensed": "^0.4.1",

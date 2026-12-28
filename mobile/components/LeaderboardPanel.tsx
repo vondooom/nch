@@ -65,6 +65,7 @@ export function LeaderboardPanel({ hunts, onNotice }: { hunts: HuntLog[]; onNoti
 
       <SectionLabel>Species</SectionLabel>
       <Card>
+        {board.species.length === 0 ? <Text style={type.body}>No birds this season yet.</Text> : null}
         <Rows rows={board.species.slice(0, 8).map((r) => ({ name: r.name, value: String(r.count) }))} />
       </Card>
 

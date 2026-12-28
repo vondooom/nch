@@ -352,10 +352,7 @@ export default function TrackerScreen() {
   async function saveDraft() {
     const activity = activityOf(draft);
     if (activity !== "hunt") return saveOther(activity);
-    if (total(draft.counts) === 0 && !draft.notes.trim()) {
-      setNotice("Add birds or a note before saving — skunked hunts deserve a note.");
-      return;
-    }
+    // Zero birds is a real result: a skunked hunt saves with no species and no note.
     const party = draft.party.map((p) => p.trim()).filter(Boolean);
     const locationName = draft.refugeId
       ? REFUGE_BY_ID[draft.refugeId].name
@@ -1026,6 +1023,10 @@ function LogForm({
               </View>
             ))}
           </Card>
+
+          {birds === 0 ? (
+            <Text style={[type.caption, { marginBottom: spacing.sm }]}>No birds? Leave everything at 0 and save — a skunked hunt still counts in your log and averages.</Text>
+          ) : null}
 
           <SectionLabel>Pacific Flyway daily limits</SectionLabel>
           <Card style={worst === "over" ? { borderColor: colors.danger } : worst === "at" || worst === "near" ? { borderColor: colors.warn } : undefined}>
@@ -2078,6 +2079,7 @@ function Stats({ hunts: logs, onClearSamples }: { hunts: HuntLog[]; onClearSampl
         <>
           <SectionLabel>Top species</SectionLabel>
           <Card>
+            {s.species.length === 0 ? <Text style={type.body}>No birds in this view yet.</Text> : null}
             <HBars rows={s.species.slice(0, 10).map((x) => ({ label: x.name, value: x.count, display: String(x.count) }))} />
           </Card>
 
@@ -2089,7 +2091,7 @@ function Stats({ hunts: logs, onClearSamples }: { hunts: HuntLog[]; onClearSampl
           <SectionLabel>Wind direction vs. birds per hunter</SectionLabel>
           <Card>
             <HBars rows={s.winds.map((x) => ({ label: x.dir === "Calm" ? "Calm" : `From ${x.dir}`, value: x.perHunter, display: `${x.perHunter.toFixed(1)} · ${x.hunts}×` }))} highlightFirst />
-            {s.winds[0] ? (
+            {s.winds[0]?.perHunter ? (
               <Text style={[type.caption, { marginTop: spacing.sm }]}>
                 Your best mornings came on a {s.winds[0].dir === "Calm" ? "calm" : `${s.winds[0].dir} wind`} — {s.winds[0].perHunter.toFixed(1)} birds per hunter.
               </Text>

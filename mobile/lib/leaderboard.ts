@@ -77,7 +77,8 @@ export function huntShareText(h: HuntLog): string {
 /** Season card: top lines of the on-phone board. */
 export function boardShareText(b: Board): string {
   const top = b.hunters.slice(0, 5).map((r, i) => `${i + 1}. ${r.name} — ${r.birds} birds (${r.hunts} hunts)`);
-  const spots = b.locations.slice(0, 3).map((r) => `${r.name} ${r.perHunt.toFixed(1)}/hunt`);
+  // A spot with zero birds is on the board but isn't a "best spot".
+  const spots = b.locations.filter((r) => r.birds > 0).slice(0, 3).map((r) => `${r.name} ${r.perHunt.toFixed(1)}/hunt`);
   return [
     `🦆 Local Hunts · ${b.season} season`,
     `${b.hunts} hunts · ${b.birds} birds`,
